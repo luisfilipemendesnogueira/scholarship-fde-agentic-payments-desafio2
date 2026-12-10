@@ -22,6 +22,8 @@ updates:
 
   - package-ecosystem: github-actions
     directory: /
+    exclude-paths:
+      - "requirements.txt"
     schedule:
       interval: weekly
       day: monday
