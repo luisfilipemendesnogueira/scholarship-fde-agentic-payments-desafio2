@@ -30,6 +30,11 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked --dev
 
+      - name: Check exported dependencies
+        run: |
+          uv export --locked --all-groups --no-hashes --no-emit-project --no-header --output-file /tmp/requirements-ci.txt
+          diff -u requirements.txt /tmp/requirements-ci.txt
+
       - name: Check lint
         run: uv run --locked ruff check .
 
@@ -119,3 +124,23 @@ jobs:
           --severity ERROR
           --error
           .
+
+  dependency-review:
+    name: Dependency review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Review dependency changes
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+          comment-summary-in-pr: never
