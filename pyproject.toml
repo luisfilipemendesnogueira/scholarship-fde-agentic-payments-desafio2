@@ -7,6 +7,7 @@ dependencies = []
 [dependency-groups]
 dev = [
     "ruff>=0.17.6",
+    "zizmor==1.33.1",
 ]
 
 [tool.ruff]
