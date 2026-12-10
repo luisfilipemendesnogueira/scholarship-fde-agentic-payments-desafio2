@@ -1,0 +1,64 @@
+name: PR organization
+
+on:
+  pull_request_target: # zizmor: ignore[dangerous-triggers] Analisa somente metadados; não baixa nem executa código do PR.
+    types: [opened, edited, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  pr-title:
+    name: PR title
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      pull-requests: read
+
+    steps:
+      - name: Validate PR title
+        uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            docs
+            refactor
+            perf
+            test
+            build
+            ci
+            chore
+            revert
+          requireScope: false
+
+  pr-size:
+    name: PR size
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      pull-requests: write
+      issues: write
+
+    steps:
+      - name: Label PR size
+        uses: codelytv/pr-size-labeler@19c335e7695ba922de938806dd129f0a9b992644 # v1.12.0
+        with:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          xs_label: "size/xs"
+          xs_max_size: "10"
+          s_label: "size/s"
+          s_max_size: "100"
+          m_label: "size/m"
+          m_max_size: "400"
+          l_label: "size/l"
+          l_max_size: "800"
+          xl_label: "size/xl"
+          fail_if_xl: "false"
+          message_if_xl: >
+            Este PR ultrapassa 800 linhas.
+            Considere separar mudanças independentes para facilitar a revisão.
+          files_to_ignore: |
+            uv.lock
+            requirements.txt
