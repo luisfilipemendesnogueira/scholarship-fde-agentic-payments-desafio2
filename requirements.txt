@@ -121,7 +121,7 @@ packaging==26.4
     #   semgrep
 peewee==3.19.0
     # via semgrep
-protobuf==6.33.6
+protobuf==7.36.2
     # via
     #   googleapis-common-protos
     #   opentelemetry-proto
