@@ -1,0 +1,7 @@
+rules:
+  - id: python-no-eval
+    languages: [python]
+    severity: ERROR
+    message: Não execute expressões Python com eval; use uma interpretação restrita ao dado esperado.
+    pattern: eval($EXPRESSION)
+  
