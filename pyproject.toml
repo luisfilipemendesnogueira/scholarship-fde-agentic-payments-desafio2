@@ -20,3 +20,11 @@ select = ["E4", "E7", "E9", "F", "I"]
 
 [tool.ruff.format]
 quote-style = "double"
+
+[tool.uv]
+# Semgrep 1.187.0 exige mcp 1.29.0, afetado por GHSA-qx49-fqc8-xw99.
+# Usamos a versão corrigida e validamos as análises utilizadas na CI.
+# Revisar e remover quando o Semgrep permitir uma versão corrigida.
+override-dependencies = [
+    "mcp==1.30.0",
+]
