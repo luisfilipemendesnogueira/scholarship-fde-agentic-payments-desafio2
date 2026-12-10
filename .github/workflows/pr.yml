@@ -80,3 +80,42 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_COMMENTS: "false"
+
+  semgrep:
+    name: Code security
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv and select Python
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.9"
+          require-checksums: true
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: uv sync --locked --dev
+
+      - name: Report security findings
+        run: >
+          uv run --locked semgrep scan
+          --metrics=off
+          --config p/default
+          --config .semgrep/
+          .
+
+      - name: Block on error-severity findings
+        run: >
+          uv run --locked semgrep scan
+          --metrics=off
+          --config p/default
+          --config .semgrep/
+          --severity ERROR
+          --error
+          .
