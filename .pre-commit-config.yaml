@@ -45,3 +45,10 @@ repos:
         entry: uv run --locked zizmor
         language: system
         files: ^\.github/workflows/.*\.ya?ml$
+
+      - id: mypy
+        name: Python types
+        entry: uv run --locked mypy
+        language: system
+        pass_filenames: false
+        files: ^src/.*\.pyi?$
