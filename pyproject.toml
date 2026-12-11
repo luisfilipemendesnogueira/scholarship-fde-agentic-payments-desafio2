@@ -9,7 +9,7 @@ dev = [
     "mypy>=2.4.1",
     "pre-commit>=4.7.0",
     "ruff>=0.17.6",
-    "semgrep==1.187.0",
+    "semgrep==1.188.0",
     "zizmor==1.33.1",
 ]
 
