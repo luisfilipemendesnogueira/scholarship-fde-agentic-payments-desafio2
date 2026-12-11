@@ -6,6 +6,8 @@ dependencies = []
 
 [dependency-groups]
 dev = [
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
     "ruff>=0.17.6",
     "semgrep==1.187.0",
     "zizmor==1.33.1",
@@ -28,3 +30,8 @@ quote-style = "double"
 override-dependencies = [
     "mcp==1.30.0",
 ]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+files = ["src"]

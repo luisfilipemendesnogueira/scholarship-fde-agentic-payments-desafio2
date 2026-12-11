@@ -40,7 +40,10 @@ jobs:
 
       - name: Check formatting
         run: uv run --locked ruff format --check .
-  
+
+      - name: Check types
+        run: uv run --locked mypy
+
   workflows:
     name: Workflow security
     runs-on: ubuntu-latest
