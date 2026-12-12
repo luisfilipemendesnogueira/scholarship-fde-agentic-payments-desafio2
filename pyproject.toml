@@ -3,9 +3,12 @@ name = "scholarship-fde-agentic-payments-desafio2"
 version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = [
+    "boto3>=1.44.23",
     "cryptography>=51.0.1",
+    "eth-keys>=0.8.0",
     "eth-utils>=6.0.0",
     "fastapi>=0.141.1",
+    "hexbytes>=2.0.0",
     "uvicorn>=0.56.0",
     "x402[evm,fastapi,httpx]==2.30.0",
 ]
@@ -13,8 +16,10 @@ dependencies = [
 [dependency-groups]
 dev = [
     "aws-cdk-lib>=2.275.0,<3",
+    "boto3-stubs[kms]>=1.44.23",
     "cdk-nag>=3,<4",
     "constructs>=10.5.0,<11",
+    "eth-account>=0.14.0",
     "httpx2>=2.18.1",
     "mypy>=2.4.1",
     "pre-commit>=4.7.0",
