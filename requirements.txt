@@ -26,10 +26,20 @@ ast-serialize==0.13.1
 attrs==26.1.0
     # via
     #   aiohttp
+    #   cattrs
     #   glom
+    #   jsii
     #   jsonschema
     #   referencing
     #   semgrep
+aws-cdk-asset-awscli-v1==2.2.298
+    # via aws-cdk-lib
+aws-cdk-asset-node-proxy-agent-v6==2.1.3
+    # via aws-cdk-lib
+aws-cdk-cloud-assembly-schema==55.7.0
+    # via aws-cdk-lib
+aws-cdk-lib==2.279.0
+    # via cdk-nag
 bitarray==3.12.5
     # via eth-account
 boltons==21.0.0
@@ -39,6 +49,9 @@ boltons==21.0.0
     #   semgrep
 bracex==3.2.4
     # via wcmatch
+cattrs==26.2.1
+    # via jsii
+cdk-nag==3.1.0
 certifi==2026.11.20
     # via
     #   httpcore
@@ -68,6 +81,10 @@ colorama==0.4.6
     #   pytest
     #   semgrep
     #   typer
+constructs==10.8.1
+    # via
+    #   aws-cdk-lib
+    #   cdk-nag
 cryptography==51.0.1
     # via pyjwt
 cytoolz==1.2.0 ; implementation_name == 'cpython'
@@ -192,6 +209,14 @@ iniconfig==2.3.1
     # via pytest
 jinja2==3.1.6
     # via fastapi
+jsii==1.143.0
+    # via
+    #   aws-cdk-asset-awscli-v1
+    #   aws-cdk-asset-node-proxy-agent-v6
+    #   aws-cdk-cloud-assembly-schema
+    #   aws-cdk-lib
+    #   cdk-nag
+    #   constructs
 jsonschema==4.25.1
     # via
     #   mcp
@@ -297,6 +322,15 @@ protobuf==6.33.6
     # via
     #   googleapis-common-protos
     #   opentelemetry-proto
+publication==0.0.3
+    # via
+    #   aws-cdk-asset-awscli-v1
+    #   aws-cdk-asset-node-proxy-agent-v6
+    #   aws-cdk-cloud-assembly-schema
+    #   aws-cdk-lib
+    #   cdk-nag
+    #   constructs
+    #   jsii
 py-ecc==8.0.0
     # via eth-keyfile
 pycparser==3.12 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
@@ -334,6 +368,8 @@ pyjwt==2.15.1
     #   mcp
     #   semgrep
 pytest==9.2.0
+python-dateutil==4.0.0
+    # via jsii
 python-discovery==1.9.11
     # via virtualenv
 python-dotenv==1.2.4
@@ -416,6 +452,8 @@ truststore==0.10.5 ; sys_platform != 'emscripten'
     # via
     #   httpcore2
     #   httpx2
+typeguard==2.13.3
+    # via jsii
 typer==0.29.3
     # via
     #   fastapi-cli
@@ -423,8 +461,10 @@ typer==0.29.3
 typing-extensions==4.16.0
     # via
     #   anyio
+    #   cattrs
     #   eth-typing
     #   fastapi
+    #   jsii
     #   mcp
     #   mypy
     #   opentelemetry-api
@@ -445,6 +485,8 @@ typing-inspection==0.4.5
     #   mcp
     #   pydantic
     #   pydantic-settings
+tzdata==2026.6
+    # via python-dateutil
 urllib3==2.8.0
     # via
     #   requests

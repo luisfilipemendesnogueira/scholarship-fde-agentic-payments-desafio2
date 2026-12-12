@@ -47,6 +47,11 @@ jobs:
       - name: Run tests
         run: uv run --locked pytest -v
 
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
   workflows:
     name: Workflow security
     runs-on: ubuntu-latest
@@ -150,3 +155,40 @@ jobs:
         with:
           fail-on-severity: high
           comment-summary-in-pr: never
+
+  infra:
+    name: Infrastructure security
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install uv and select Python
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.9"
+          require-checksums: true
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: uv sync --locked --dev
+
+      - name: Synthesize and validate infrastructure
+        run: npx --yes aws-cdk@2.1148.1 synth --no-lookups
+
+      - name: Save validation report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: infrastructure-validation
+          path: cdk.out/validation-report.json
+          if-no-files-found: warn

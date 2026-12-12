@@ -51,4 +51,4 @@ repos:
         entry: uv run --locked mypy
         language: system
         pass_filenames: false
-        files: ^(seller|buyer)/.*\.pyi?$
+        files: ^(seller|buyer|infra)/.*\.pyi?$
