@@ -3,6 +3,8 @@ name = "scholarship-fde-agentic-payments-desafio2"
 version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = [
+    "cryptography>=51.0.1",
+    "eth-utils>=6.0.0",
     "fastapi>=0.141.1",
     "uvicorn>=0.56.0",
     "x402[evm,fastapi,httpx]==2.30.0",
@@ -46,5 +48,5 @@ strict = true
 files = ["seller", "buyer", "infra"]
 
 [tool.pytest.ini_options]
-testpaths = ["seller/tests", "infra/tests"]
+testpaths = ["seller/tests", "buyer/tests", "infra/tests"]
 pythonpath = ["."]
