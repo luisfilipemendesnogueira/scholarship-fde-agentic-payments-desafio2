@@ -86,7 +86,9 @@ constructs==10.8.1
     #   aws-cdk-lib
     #   cdk-nag
 cryptography==51.0.1
-    # via pyjwt
+    # via
+    #   pyjwt
+    #   scholarship-fde-agentic-payments-desafio2
 cytoolz==1.2.0 ; implementation_name == 'cpython'
     # via eth-utils
 detect-installer==0.2.1
@@ -137,6 +139,7 @@ eth-utils==6.0.0
     #   eth-rlp
     #   py-ecc
     #   rlp
+    #   scholarship-fde-agentic-payments-desafio2
     #   web3
     #   x402
 exceptiongroup==1.2.2
