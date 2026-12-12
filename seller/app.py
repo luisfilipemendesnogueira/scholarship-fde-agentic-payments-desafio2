@@ -3,6 +3,7 @@
 from fastapi import FastAPI
 
 from seller.catalogo import ATRACOES, Catalogo
+from seller.ofertas import OFERTAS, CatalogoOfertas
 
 app = FastAPI(
     title="Viagens no Vale do Aço",
@@ -22,3 +23,8 @@ def health() -> dict[str, str]:
 @app.get("/catalogo/atracoes", response_model=Catalogo)
 def listar_atracoes() -> Catalogo:
     return Catalogo(atracoes=ATRACOES)
+
+
+@app.get("/catalogo/ofertas", response_model=CatalogoOfertas)
+def listar_ofertas() -> CatalogoOfertas:
+    return CatalogoOfertas(ofertas=OFERTAS)
