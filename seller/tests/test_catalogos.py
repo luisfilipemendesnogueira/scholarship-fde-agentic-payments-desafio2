@@ -25,7 +25,7 @@ def test_catalogo_publico_contem_as_oito_atracoes() -> None:
     assert len(ids) == 8
     assert set(ids) == {
         "parque-ipanema",
-        "teatro-usiminas",
+        "centro-cultural-usiminas",
         "parque-das-cachoeiras",
         "serra-dos-cocais",
         "centro-cultural-aperam",
