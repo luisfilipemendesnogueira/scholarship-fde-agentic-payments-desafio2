@@ -33,8 +33,8 @@ ATRACOES: tuple[Atracao, ...] = (
         categoria="natureza",
     ),
     Atracao(
-        id="teatro-usiminas",
-        nome="Teatro do Centro Cultural Usiminas",
+        id="centro-cultural-usiminas",
+        nome="Centro Cultural Usiminas",
         cidade="Ipatinga",
         categoria="cultura",
     ),
