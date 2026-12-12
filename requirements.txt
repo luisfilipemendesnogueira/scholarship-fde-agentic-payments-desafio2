@@ -1,3 +1,5 @@
+annotated-doc==0.0.7
+    # via fastapi
 annotated-types==0.8.0
     # via pydantic
 anyio==4.16.0
@@ -52,6 +54,8 @@ exceptiongroup==1.2.2
     # via semgrep
 face==26.0.1
     # via glom
+fastapi==0.141.1
+    # via scholarship-fde-agentic-payments-desafio2
 filelock==4.5.0
     # via
     #   python-discovery
@@ -156,6 +160,7 @@ pycparser==3.12 ; implementation_name != 'PyPy' and platform_python_implementati
     # via cffi
 pydantic==2.14.4
     # via
+    #   fastapi
     #   mcp
     #   pydantic-settings
 pydantic-core==2.50.5
@@ -206,6 +211,7 @@ sse-starlette==3.7.1
     # via mcp
 starlette==1.10.0
     # via
+    #   fastapi
     #   mcp
     #   sse-starlette
 structlog==26.1.0
@@ -215,6 +221,7 @@ tomli==2.4.1
 typing-extensions==4.16.0
     # via
     #   anyio
+    #   fastapi
     #   mcp
     #   mypy
     #   opentelemetry-api
@@ -228,6 +235,7 @@ typing-extensions==4.16.0
     #   typing-inspection
 typing-inspection==0.4.5
     # via
+    #   fastapi
     #   mcp
     #   pydantic
     #   pydantic-settings
@@ -235,8 +243,10 @@ urllib3==2.8.0
     # via
     #   requests
     #   semgrep
-uvicorn==0.56.0 ; sys_platform != 'emscripten'
-    # via mcp
+uvicorn==0.56.0
+    # via
+    #   mcp
+    #   scholarship-fde-agentic-payments-desafio2
 virtualenv==21.17.3
     # via pre-commit
 wcmatch==8.5.2

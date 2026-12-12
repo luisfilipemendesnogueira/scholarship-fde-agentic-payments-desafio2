@@ -2,7 +2,10 @@
 name = "scholarship-fde-agentic-payments-desafio2"
 version = "0.1.0"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "fastapi>=0.141.1",
+    "uvicorn>=0.56.0",
+]
 
 [dependency-groups]
 dev = [
