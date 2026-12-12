@@ -44,6 +44,9 @@ jobs:
       - name: Check types
         run: uv run --locked mypy
 
+      - name: Run tests
+        run: uv run --locked pytest -v
+
   workflows:
     name: Workflow security
     runs-on: ubuntu-latest

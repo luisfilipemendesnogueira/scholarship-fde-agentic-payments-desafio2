@@ -16,6 +16,7 @@ uv run --locked ruff format --check .
 uv run --locked mypy
 uv run --locked zizmor .github/workflows/
 uv run --locked semgrep scan --metrics=off --config p/default --config .semgrep/ --severity ERROR --error .
+uv run --locked pytest -v
 ```
 
 Após alterar dependências, regenere o arquivo utilizado pela revisão
