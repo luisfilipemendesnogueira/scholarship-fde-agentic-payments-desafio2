@@ -55,3 +55,8 @@ uv run --locked uvicorn seller.app:app --reload --host 127.0.0.1 --port 8000
 
 O catálogo contém oito atrações do Vale do Aço. Pagamentos x402, buyer,
 frontend e infraestrutura AWS ainda não estão implementados.
+
+## Primeira compra x402
+
+Veja a [evidência da primeira compra na Base Sepolia](docs/evidencias/primeira-compra.md),
+incluindo os testes de orçamento e o dado entregue ao buyer.

@@ -47,6 +47,15 @@ boltons==21.0.0
     #   face
     #   glom
     #   semgrep
+boto3==1.44.23
+    # via scholarship-fde-agentic-payments-desafio2
+boto3-stubs==1.44.23
+botocore==1.44.23
+    # via
+    #   boto3
+    #   s3transfer
+botocore-stubs==1.43.126
+    # via boto3-stubs
 bracex==3.2.4
     # via wcmatch
 cattrs==26.2.1
@@ -120,6 +129,7 @@ eth-keys==0.8.0
     # via
     #   eth-account
     #   eth-keyfile
+    #   scholarship-fde-agentic-payments-desafio2
     #   x402
 eth-rlp==3.0.0
     # via eth-account
@@ -179,6 +189,7 @@ hexbytes==2.0.0
     # via
     #   eth-account
     #   eth-rlp
+    #   scholarship-fde-agentic-payments-desafio2
     #   web3
 httpcore==1.0.9
     # via httpx
@@ -212,6 +223,10 @@ iniconfig==2.3.1
     # via pytest
 jinja2==3.1.6
     # via fastapi
+jmespath==1.1.0
+    # via
+    #   boto3
+    #   botocore
 jsii==1.143.0
     # via
     #   aws-cdk-asset-awscli-v1
@@ -241,6 +256,8 @@ multidict==7.2.1
     #   aiohttp
     #   yarl
 mypy==2.4.1
+mypy-boto3-kms==1.44.4
+    # via boto3-stubs
 mypy-extensions==1.2.0
     # via
     #   librt
@@ -371,8 +388,10 @@ pyjwt==2.15.1
     #   mcp
     #   semgrep
 pytest==9.2.0
-python-dateutil==4.0.0
-    # via jsii
+python-dateutil==2.9.0.post0
+    # via
+    #   botocore
+    #   jsii
 python-discovery==1.9.11
     # via virtualenv
 python-dotenv==1.2.4
@@ -428,6 +447,8 @@ rpds-py==2026.9.1
 ruamel-yaml==0.19.1
     # via semgrep
 ruff==0.17.6
+s3transfer==0.19.3
+    # via boto3
 semantic-version==2.10.0
     # via semgrep
 semgrep==1.189.0
@@ -435,6 +456,8 @@ sentry-sdk==3.1.0
     # via fastapi-cloud-cli
 shellingham==1.5.4
     # via typer
+six==1.17.0
+    # via python-dateutil
 sse-starlette==3.7.1
     # via mcp
 starlette==1.10.0
@@ -461,6 +484,8 @@ typer==0.29.3
     # via
     #   fastapi-cli
     #   fastapi-cloud-cli
+types-s3transfer==0.19.3
+    # via boto3-stubs
 typing-extensions==4.16.0
     # via
     #   anyio
@@ -488,10 +513,9 @@ typing-inspection==0.4.5
     #   mcp
     #   pydantic
     #   pydantic-settings
-tzdata==2026.6
-    # via python-dateutil
 urllib3==2.8.0
     # via
+    #   botocore
     #   requests
     #   semgrep
     #   sentry-sdk
