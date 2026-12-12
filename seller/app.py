@@ -2,7 +2,7 @@
 
 from fastapi import FastAPI
 
-from agentic_payments.catalogo import ATRACOES, Catalogo
+from seller.catalogo import ATRACOES, Catalogo
 
 app = FastAPI(
     title="Viagens no Vale do Aço",
