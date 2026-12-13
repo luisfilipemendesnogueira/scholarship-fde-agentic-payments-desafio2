@@ -21,6 +21,7 @@ class CarteiraStack(Stack):
         *,
         operador_arn: str,
         env: Environment,
+        worker_arn: str | None = None,
     ) -> None:
         super().__init__(
             scope,
@@ -39,6 +40,16 @@ class CarteiraStack(Stack):
             max_session_duration=Duration.hours(1),
             description="Autoriza pagamentos x402 do buyer em testnet.",
         )
+
+        if worker_arn is not None:
+            assert self.role_pagamento.assume_role_policy is not None
+            self.role_pagamento.assume_role_policy.add_statements(
+                iam.PolicyStatement(
+                    actions=["sts:AssumeRole"],
+                    principals=[iam.AccountPrincipal(self.account)],
+                    conditions={"ArnEquals": {"aws:PrincipalArn": worker_arn}},
+                )
+            )
 
         self.chave_buyer = kms.Key(
             self,

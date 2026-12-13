@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import UTC, datetime
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
@@ -150,3 +151,22 @@ class OrcamentoDynamoDB:
                 "disponivel_unidades",
             )
         }
+
+    def registrar_comprovante(self, transacao: str, valor: int) -> None:
+        """Persiste a prova já verificada on-chain antes de confirmar o orçamento."""
+        if re.fullmatch(r"0x[0-9a-fA-F]{64}", transacao) is None:
+            raise ValueError("Hash de transação inválido.")
+        if type(valor) is not int or valor <= 0:
+            raise ValueError("Valor do comprovante inválido.")
+        self._tabela.update_item(
+            Key=self._chave,
+            UpdateExpression="SET comprovantes.#tx = :prova, versao = versao + :um",
+            ConditionExpression="#status = :executando AND "
+            "(attribute_not_exists(comprovantes.#tx) OR comprovantes.#tx = :prova)",
+            ExpressionAttributeNames={"#tx": transacao.lower(), "#status": "status"},
+            ExpressionAttributeValues={
+                ":executando": "em_execucao",
+                ":um": 1,
+                ":prova": {"transacao": transacao.lower(), "valor_unidades": valor},
+            },
+        )

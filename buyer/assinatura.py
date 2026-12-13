@@ -34,10 +34,21 @@ class ChaveDeAssinatura(Protocol):
 
 
 class ChaveKMS:
-    def __init__(self, perfil: str, chave_arn: str) -> None:
-        sessao = boto3.Session(profile_name=perfil, region_name="us-east-1")
-        self._cliente = sessao.client("kms")
+    def __init__(
+        self,
+        perfil: str | None,
+        chave_arn: str,
+        *,
+        sessao: boto3.Session | None = None,
+    ) -> None:
+        if sessao is not None and perfil is not None:
+            raise ValueError("Informe uma sessão ou um perfil, não ambos.")
+        sessao_kms = sessao or boto3.Session(profile_name=perfil, region_name="us-east-1")
+        self._cliente = sessao_kms.client("kms")
         self._chave_arn = chave_arn
+
+    def fechar(self) -> None:
+        self._cliente.close()
 
     def chave_publica(self) -> bytes:
         resposta = self._cliente.get_public_key(KeyId=self._chave_arn)

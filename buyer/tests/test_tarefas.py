@@ -62,6 +62,7 @@ def test_cria_tarefa_com_orcamento_inicial(
                 "disponivel_unidades": teto,
                 "reservas": {},
                 "confirmadas": {},
+                "comprovantes": {},
                 "versao": 0,
             },
         },
