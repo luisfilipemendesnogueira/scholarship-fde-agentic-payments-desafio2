@@ -76,3 +76,7 @@ Parque das Cachoeiras ↔ Centro Cultural Usiminas e Centro Cultural Usiminas
 ## Agente comprador
 
 Veja os [cenários locais com o Haiku e pagamentos x402](docs/evidencias/agente-local.md).
+
+## Persistência de tarefas e orçamento
+
+Veja a [implementação e validação local da persistência](docs/evidencias/persistencia-tarefas.md).

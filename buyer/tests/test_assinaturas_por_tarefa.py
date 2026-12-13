@@ -11,14 +11,14 @@ from buyer.assinatura import (
     validar_oferta,
 )
 from buyer.carteira import endereco_da_chave_publica
-from buyer.orcamento import Orcamento
+from buyer.orcamento import Orcamento, OrcamentoDaTarefa
 from buyer.servicos import ServicoPago
 from buyer.tests.test_pagamento import ChaveSimulada
 
 
 def solicitar_assinatura(
     chave: ChaveSimulada,
-    orcamento: Orcamento,
+    orcamento: OrcamentoDaTarefa,
     servico: ServicoPago,
     valor_anunciado: str,
 ) -> AssinadorKMS:

@@ -9,7 +9,7 @@ from strands.agent.conversation_manager import NullConversationManager
 from strands.models.model import Model
 from strands.tools.decorator import DecoratedFunctionTool
 
-from buyer.orcamento import Orcamento
+from buyer.orcamento import OrcamentoDaTarefa
 from buyer.prompt import PROMPT_SISTEMA
 
 
@@ -36,7 +36,7 @@ def criar_agente(
 def executar_agente(
     agente: Agent,
     pedido: str,
-    orcamento: Orcamento,
+    orcamento: OrcamentoDaTarefa,
 ) -> dict[str, Any]:
     if not pedido.strip():
         raise ValueError("O pedido não pode estar vazio.")

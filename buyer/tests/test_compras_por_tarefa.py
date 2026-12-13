@@ -8,7 +8,7 @@ from x402.schemas import PaymentRequired, PaymentRequirements
 from buyer.assinatura import REDE, SELLER, USDC, AssinadorKMS
 from buyer.carteira import endereco_da_chave_publica
 from buyer.compra import comprar_recurso
-from buyer.orcamento import Orcamento
+from buyer.orcamento import Orcamento, OrcamentoDaTarefa
 from buyer.servicos import ServicoPago
 from buyer.tests.test_pagamento import ChaveSimulada, cabecalho
 
@@ -28,7 +28,7 @@ def parametros_do_servico(servico: ServicoPago) -> dict[str, str]:
 def executar_compra(
     http: httpx.Client,
     chave: ChaveSimulada,
-    orcamento: Orcamento,
+    orcamento: OrcamentoDaTarefa,
     servico: ServicoPago,
     verificar: Callable[[str, int], None],
 ) -> dict[str, Any]:

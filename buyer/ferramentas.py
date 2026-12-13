@@ -12,13 +12,13 @@ from strands.tools.decorator import DecoratedFunctionTool
 
 from buyer.assinatura import AssinadorKMS
 from buyer.compra import comprar_recurso
-from buyer.orcamento import Orcamento
+from buyer.orcamento import OrcamentoDaTarefa
 from buyer.servicos import ServicoPago
 
 
 def criar_ferramentas(
     http: httpx.Client,
-    orcamento: Orcamento,
+    orcamento: OrcamentoDaTarefa,
     criar_assinador: Callable[[ServicoPago], AssinadorKMS],
     confirmar_transferencia: Callable[[str, int], None],
     *,
