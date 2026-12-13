@@ -1,4 +1,4 @@
-"""Estimativas simuladas de deslocamento de carro."""
+"""Estimativas simuladas de deslocamento por meio de transporte."""
 
 from datetime import datetime, timedelta
 from typing import Literal
@@ -10,17 +10,42 @@ from seller.catalogo import ATRACOES
 
 FUSO_LOCAL = ZoneInfo("America/Sao_Paulo")
 
-TEMPOS_BASE: dict[tuple[str, str], int] = {
-    ("parque-ipanema", "centro-cultural-usiminas"): 15,
-    ("parque-das-cachoeiras", "centro-cultural-usiminas"): 45,
-    ("centro-cultural-usiminas", "centro-cultural-aperam"): 40,
+type MeioTransporte = Literal["carro", "onibus", "a_pe", "bicicleta"]
+
+# Valores fictícios em minutos, sem consulta a mapas ou trânsito real.
+TEMPOS_BASE: dict[tuple[str, str], dict[MeioTransporte, int]] = {
+    ("parque-ipanema", "centro-cultural-usiminas"): {
+        "carro": 15,
+        "onibus": 35,
+        "a_pe": 60,
+        "bicicleta": 25,
+    },
+    ("parque-das-cachoeiras", "centro-cultural-usiminas"): {
+        "carro": 45,
+        "onibus": 75,
+        "a_pe": 180,
+        "bicicleta": 65,
+    },
+    ("centro-cultural-usiminas", "centro-cultural-aperam"): {
+        "carro": 40,
+        "onibus": 70,
+        "a_pe": 150,
+        "bicicleta": 60,
+    },
+}
+
+ATRASO_PICO: dict[MeioTransporte, int] = {
+    "carro": 15,
+    "onibus": 20,
+    "a_pe": 0,
+    "bicicleta": 0,
 }
 
 
 class TempoDeTrajeto(BaseModel):
     origem: str
     destino: str
-    meio: Literal["carro"] = "carro"
+    meio: MeioTransporte = "carro"
     saida: datetime
     chegada_estimada: datetime
     duracao_minutos: int = Field(ge=0)
@@ -31,8 +56,12 @@ def consultar_trajeto(
     origem: str,
     destino: str,
     saida: datetime,
+    meio: MeioTransporte = "carro",
 ) -> TempoDeTrajeto:
     """Calcula um trajeto cadastrado usando regras fictícias."""
+    if meio not in ATRASO_PICO:
+        raise ValueError("Meio de transporte não suportado.")
+
     if saida.tzinfo is None or saida.utcoffset() is None:
         raise ValueError("Informe o horário de saída com fuso.")
 
@@ -46,21 +75,22 @@ def consultar_trajeto(
     if origem == destino:
         duracao = 0
     else:
-        tempo_base = TEMPOS_BASE.get((origem, destino))
+        tempos = TEMPOS_BASE.get((origem, destino))
 
-        if tempo_base is None:
-            tempo_base = TEMPOS_BASE.get((destino, origem))
+        if tempos is None:
+            tempos = TEMPOS_BASE.get((destino, origem))
 
-        if tempo_base is None:
+        if tempos is None:
             raise ValueError("Trajeto não cadastrado.")
 
         horario_de_pico = 7 <= saida_local.hour < 9 or 17 <= saida_local.hour < 19
 
-        duracao = tempo_base + (15 if horario_de_pico else 0)
+        duracao = tempos[meio] + (ATRASO_PICO[meio] if horario_de_pico else 0)
 
     return TempoDeTrajeto(
         origem=origem,
         destino=destino,
+        meio=meio,
         saida=saida_local,
         chegada_estimada=saida_local + timedelta(minutes=duracao),
         duracao_minutos=duracao,
