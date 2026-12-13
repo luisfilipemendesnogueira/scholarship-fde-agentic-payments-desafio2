@@ -18,6 +18,7 @@ from x402.schemas import PaymentRequirements
 
 from buyer.carteira import endereco_da_chave_publica
 from buyer.orcamento import Orcamento
+from buyer.servicos import ServicoPago
 
 REDE = "eip155:84532"
 USDC = "0x036CbD53842c5426634e7929541eC2318f3dCF7e"
@@ -52,7 +53,10 @@ class ChaveKMS:
         return resposta["Signature"]
 
 
-def validar_oferta(oferta: PaymentRequirements) -> None:
+def validar_oferta(
+    oferta: PaymentRequirements,
+    servico: ServicoPago = ServicoPago.AGENDA,
+) -> None:
     if oferta.scheme != "exact" or oferta.network != REDE:
         raise ValueError("Esquema ou rede não autorizados.")
 
@@ -62,8 +66,8 @@ def validar_oferta(oferta: PaymentRequirements) -> None:
     if to_checksum_address(oferta.pay_to) != SELLER:
         raise ValueError("Destinatário não autorizado.")
 
-    if oferta.amount != str(PRECO_AGENDA):
-        raise ValueError("Preço diferente do preço fixo da agenda.")
+    if oferta.amount != str(servico.preco_unidades):
+        raise ValueError("Preço diferente do preço fixo do serviço.")
 
     if not 0 < oferta.max_timeout_seconds <= 3600:
         raise ValueError("Prazo de autorização não permitido.")
@@ -81,9 +85,12 @@ class AssinadorKMS:
         chave: ChaveDeAssinatura,
         orcamento: Orcamento,
         endereco_esperado: str = BUYER,
+        *,
+        servico: ServicoPago = ServicoPago.AGENDA,
     ) -> None:
         self._chave = chave
         self._orcamento = orcamento
+        self._servico = servico
         self._endereco = endereco_da_chave_publica(chave.chave_publica())
         self.reserva: str | None = None
 
@@ -93,6 +100,14 @@ class AssinadorKMS:
     @property
     def address(self) -> str:
         return self._endereco
+
+    @property
+    def servico(self) -> ServicoPago:
+        return self._servico
+
+    @property
+    def orcamento(self) -> Orcamento:
+        return self._orcamento
 
     def sign_typed_data(
         self,
@@ -127,7 +142,7 @@ class AssinadorKMS:
             to_checksum_address(message["from"]) != self.address
             or to_checksum_address(message["to"]) != SELLER
             or type(message["value"]) is not int
-            or message["value"] != PRECO_AGENDA
+            or message["value"] != self._servico.preco_unidades
         ):
             raise ValueError("Origem, destinatário ou valor não autorizado.")
 
@@ -144,7 +159,7 @@ class AssinadorKMS:
 
         digest = hash_typed_data(domain, tipos, primary_type, message)
 
-        self.reserva = self._orcamento.reservar(PRECO_AGENDA)
+        self.reserva = self._orcamento.reservar(self._servico.preco_unidades)
         assinatura_der = self._chave.assinar_digest(digest)
 
         r, s = decode_dss_signature(assinatura_der)
