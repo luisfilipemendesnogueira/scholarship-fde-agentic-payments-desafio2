@@ -154,6 +154,16 @@ class AcessoStack(Stack):
             "BuyerApi",
             api_name="luis-filipe-desafio2-buyer",
             create_default_stage=False,
+            cors_preflight=apigateway.CorsPreflightOptions(
+                allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+                allow_methods=[
+                    apigateway.CorsHttpMethod.GET,
+                    apigateway.CorsHttpMethod.POST,
+                    apigateway.CorsHttpMethod.OPTIONS,
+                ],
+                allow_headers=["Authorization", "Content-Type"],
+                max_age=Duration.minutes(10),
+            ),
             default_authorizer=autorizador,
             default_authorization_scopes=[
                 "aws.cognito.signin.user.admin",

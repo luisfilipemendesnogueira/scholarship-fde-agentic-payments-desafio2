@@ -459,6 +459,12 @@ dynamodb = [
 kms = [
     { name = "mypy-boto3-kms" },
 ]
+sqs = [
+    { name = "mypy-boto3-sqs" },
+]
+sts = [
+    { name = "mypy-boto3-sts" },
+]
 
 [[package]]
 name = "botocore"
@@ -1818,6 +1824,18 @@ wheels = [
 ]
 
 [[package]]
+name = "mangum"
+version = "0.22.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/82/c8/1579c705908d02a4526a748e8d0f0419151d4498c59033840f5df3a14822/mangum-0.22.0.tar.gz", hash = "sha256:701936891aaed8ed66479b871c2bda87ba288fd01c7d5dd6ba6c8e9ba1c239d1", size = 118290, upload-time = "2026-08-22T12:54:48.396Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ca/a2/21ee5d457ae79a2587ff0d4652990670b7cac84ba0eaab6e6865a3bd2515/mangum-0.22.0-py3-none-any.whl", hash = "sha256:a0595e3cc7a8091b22d8b3997bab5b2ad6aae7a5e40865e19c2015f5c959a93b", size = 17143, upload-time = "2026-08-22T12:54:46.924Z" },
+]
+
+[[package]]
 name = "markdown-it-py"
 version = "4.3.0"
 source = { registry = "https://pypi.org/simple" }
@@ -2167,6 +2185,24 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/ed/ad/937f7f7fd870ae9d765e959973a15b8f0baad40aa88c8d27fd158661247d/mypy_boto3_kms-1.44.4.tar.gz", hash = "sha256:abe8644f6fc6683ec97730da54173aef3a9e30260f0b4ec0cf75f805c2fc4bc7", size = 31426, upload-time = "2026-11-17T02:43:17.176Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/07/8e/5159dc8be2ec980ac0bfd1d81ff9122a2535bd8c3e2b3fbd07a10c1f6445/mypy_boto3_kms-1.44.4-py3-none-any.whl", hash = "sha256:e8636bb34c3bd50f80de1976cf5844e640600dce3dab2a1238f0fdbcfbedbc84", size = 39882, upload-time = "2026-11-17T02:43:14.871Z" },
+]
+
+[[package]]
+name = "mypy-boto3-sqs"
+version = "1.44.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/c1/ab/b4980ce6108fdc8f3a1ba5c870eddbcb250ba325aa06a42cc32a6aefeebf/mypy_boto3_sqs-1.44.0.tar.gz", hash = "sha256:8225fff746c9e69e5067d3aa9f1918b6ade07e5da9eac5f77f3f8f38fb5bb969", size = 23605, upload-time = "2026-11-10T21:58:34.485Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/82/79/6d97bfb301a231739068fe6fcf09f0d58205f43bda5792b45479a7e56a0f/mypy_boto3_sqs-1.44.0-py3-none-any.whl", hash = "sha256:a25966f8db3018b367fdb4f27a39b2abe674276f3272795959e50a15056e12f7", size = 33764, upload-time = "2026-11-10T21:58:32.247Z" },
+]
+
+[[package]]
+name = "mypy-boto3-sts"
+version = "1.44.20"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/db/a0/7a668636ae5b77ca8e48329ff77eb40a6e0f72c173df6077f565e29da905/mypy_boto3_sts-1.44.20.tar.gz", hash = "sha256:1a27e43d2e33c0fa6901a480be984b6d34a0111b6a80bb29e07795e29ef05927", size = 18244, upload-time = "2026-12-07T23:28:05.65Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/dc/8f/5b176b47109a7faae263402e93ddb87cc56e9adf25fdaff44724c9fd055c/mypy_boto3_sts-1.44.20-py3-none-any.whl", hash = "sha256:16a222c1b146695db115c8132dcc57587261d48bff709b2e6314d6300bacea5b", size = 23348, upload-time = "2026-12-07T23:28:03.557Z" },
 ]
 
 [[package]]
@@ -3325,6 +3361,7 @@ dependencies = [
     { name = "eth-utils" },
     { name = "fastapi" },
     { name = "hexbytes" },
+    { name = "mangum" },
     { name = "strands-agents" },
     { name = "uvicorn" },
     { name = "x402", extra = ["evm", "fastapi", "httpx"] },
@@ -3333,7 +3370,7 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "aws-cdk-lib" },
-    { name = "boto3-stubs", extra = ["dynamodb", "kms"] },
+    { name = "boto3-stubs", extra = ["dynamodb", "kms", "sqs", "sts"] },
     { name = "cdk-nag" },
     { name = "constructs" },
     { name = "eth-account" },
@@ -3355,6 +3392,7 @@ requires-dist = [
     { name = "eth-utils", specifier = ">=6.0.0" },
     { name = "fastapi", specifier = ">=0.141.1" },
     { name = "hexbytes", specifier = ">=2.0.0" },
+    { name = "mangum", specifier = ">=0.22.0" },
     { name = "strands-agents", specifier = "==1.65.0" },
     { name = "uvicorn", specifier = ">=0.56.0" },
     { name = "x402", extras = ["evm", "fastapi", "httpx"], specifier = "==2.30.0" },
@@ -3363,7 +3401,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "aws-cdk-lib", specifier = ">=2.275.0,<3" },
-    { name = "boto3-stubs", extras = ["dynamodb", "kms"], specifier = ">=1.44.23" },
+    { name = "boto3-stubs", extras = ["dynamodb", "kms", "sqs", "sts"], specifier = ">=1.44.23" },
     { name = "cdk-nag", specifier = ">=3,<4" },
     { name = "constructs", specifier = ">=10.5.0,<11" },
     { name = "eth-account", specifier = ">=0.14.0" },

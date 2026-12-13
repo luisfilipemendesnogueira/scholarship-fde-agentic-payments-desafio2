@@ -12,6 +12,7 @@ from strands.tools.decorator import DecoratedFunctionTool
 
 from buyer.assinatura import AssinadorKMS
 from buyer.compra import comprar_recurso
+from buyer.configuracao import url_do_seller
 from buyer.orcamento import OrcamentoDaTarefa
 from buyer.servicos import ServicoPago
 
@@ -36,7 +37,7 @@ def criar_ferramentas(
 
         if referencias_atracoes is None:
             resposta = http.get(
-                "http://127.0.0.1:8000/catalogo/atracoes",
+                url_do_seller("/catalogo/atracoes"),
                 follow_redirects=False,
             )
             resposta.raise_for_status()
@@ -166,13 +167,13 @@ def criar_ferramentas(
         Use antes de decidir comprar. Não entrega dados das rotas pagas.
         """
         atracoes = http.get(
-            "http://127.0.0.1:8000/catalogo/atracoes",
+            url_do_seller("/catalogo/atracoes"),
             follow_redirects=False,
         )
         atracoes.raise_for_status()
 
         ofertas = http.get(
-            "http://127.0.0.1:8000/catalogo/ofertas",
+            url_do_seller("/catalogo/ofertas"),
             follow_redirects=False,
         )
         ofertas.raise_for_status()

@@ -31,10 +31,10 @@ Não edite `uv.lock` e `requirements.txt` manualmente.
 
 ## Estrutura do repositório
 
-- `seller/`: API FastAPI, catálogo e futuras rotas pagas com x402.
-- `buyer/`: pacote reservado ao agente comprador e ao controle de orçamento.
+- `seller/`: API FastAPI, catálogos gratuitos e três rotas pagas com x402.
+- `buyer/`: agente comprador, orçamento persistente, API de tarefas e worker.
 - `frontend/`: interface web, a implementar.
-- `infra/`: infraestrutura AWS como código, a implementar.
+- `infra/`: stacks CDK de carteiras, acesso, tarefas e execução.
 - `scripts/`: scripts auxiliares de desenvolvimento e operação.
 - `docs/`: documentação de arquitetura, decisões e evidências.
 
@@ -53,8 +53,9 @@ uv run --locked uvicorn seller.app:app --reload --host 127.0.0.1 --port 8000
 - Estado da API: http://127.0.0.1:8000/health
 - Catálogo gratuito: http://127.0.0.1:8000/catalogo/atracoes
 
-O catálogo contém oito atrações do Vale do Aço. Pagamentos x402, buyer,
-frontend e infraestrutura AWS ainda não estão implementados.
+O catálogo contém oito atrações do Vale do Aço. Para habilitar os pagamentos,
+configure `SELLER_ADDRESS` com o endereço público do seller. A interface web
+ainda será implementada e continuará local.
 
 ## Primeira compra x402
 
@@ -80,3 +81,23 @@ Veja os [cenários locais com o Haiku e pagamentos x402](docs/evidencias/agente-
 ## Persistência de tarefas e orçamento
 
 Veja a [implementação e validação local da persistência](docs/evidencias/persistencia-tarefas.md).
+
+## Preparação da execução remota
+
+A API autenticada de tarefas, o worker SQS e o seller em Lambda estão
+implementados e testados localmente. A publicação dessas partes na AWS
+fica para o próximo passo; Cognito e a rota de sessão já foram publicados.
+
+Antes de sintetizar ou publicar a infraestrutura, gere o pacote Linux:
+
+```bash
+uv run --locked python scripts/empacotar_lambda.py
+cdk synth --no-lookups
+```
+
+O build usa apenas dependências de execução fixadas no `uv.lock`, verifica
+os imports sem a `.venv` e gera `build/lambda/aplicacao.zip`, ignorado pelo Git.
+O synth rejeita pacotes antigos se os fontes ou o lock mudarem.
+
+Veja a [arquitetura, configuração e preparação do deploy](docs/execucao-remota.md)
+e a [evidência dos testes locais](docs/evidencias/execucao-remota-preparacao.md).

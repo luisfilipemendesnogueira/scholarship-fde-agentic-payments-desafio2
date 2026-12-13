@@ -12,6 +12,7 @@ from x402.mechanisms.evm.exact import register_exact_evm_client
 from x402.schemas import PaymentRequired
 
 from buyer.assinatura import REDE, AssinadorKMS, validar_oferta
+from buyer.configuracao import url_do_seller
 from buyer.orcamento import OrcamentoDaTarefa
 from buyer.servicos import ServicoPago
 
@@ -39,7 +40,7 @@ def comprar_recurso(
     register_exact_evm_client(cliente, assinador, networks=REDE)
     cliente_http = x402HTTPClientSync(cliente)
 
-    url = "http://127.0.0.1:8000" + servico.rota
+    url = url_do_seller(servico.rota)
 
     resposta = http.get(
         url,
