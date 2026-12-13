@@ -87,7 +87,26 @@ Veja a [implementação e validação local da persistência](docs/evidencias/pe
 A API autenticada de tarefas, o worker SQS e o seller em Lambda foram
 publicados na AWS. Quatro cenários com Cognito e Haiku reais validaram compra
 útil, escolha gratuita, teto zero e bloqueio apesar da autorização pelo chat.
-A interface e sua integração continuam como próxima etapa, em ambiente local.
+A interface React roda localmente e se conecta a esse backend.
+
+## Interface local
+
+```bash
+source "$HOME/.nvm/nvm.sh"
+nvm use
+npm --prefix frontend ci
+npm --prefix frontend run dev
+```
+
+Abra **http://localhost:5173**. Use o e-mail e a senha do convite Cognito.
+O layout se adapta a PC e celular. Depois do login, o chat recebe mensagens,
+acompanha pedidos e mostra respostas, gastos e comprovantes da API remota.
+Cada envio tem seu próprio teto; a interface também mostra o total da conversa. Navegar nos destinos não cria tarefas;
+enviar um pedido gera uso AWS mesmo com teto zero.
+
+Veja o [guia da interface, configuração e teste no celular](docs/interface-local.md).
+
+## Pacote do backend
 
 Antes de sintetizar ou publicar a infraestrutura, gere o pacote Linux:
 
