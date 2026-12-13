@@ -2,7 +2,7 @@
 
 import os
 from datetime import date, datetime
-from typing import Annotated, Literal
+from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Query
 from x402.server_base import FacilitatorClient
@@ -10,7 +10,7 @@ from x402.server_base import FacilitatorClient
 from seller.agenda import Agenda, consultar_agenda
 from seller.bilheteria import Bilheteria, consultar_bilheteria
 from seller.catalogo import ATRACOES, Catalogo
-from seller.mobilidade import TempoDeTrajeto, consultar_trajeto
+from seller.mobilidade import MeioTransporte, TempoDeTrajeto, consultar_trajeto
 from seller.ofertas import OFERTAS, CatalogoOfertas
 from seller.pagamentos import configurar_pagamentos
 
@@ -77,12 +77,12 @@ def criar_app(
         origem: str,
         destino: str,
         saida: datetime,
-        meio: Literal["carro"] = "carro",
+        meio: MeioTransporte = "carro",
     ) -> TempoDeTrajeto:
         exigir_pagamento_configurado()
 
         try:
-            return consultar_trajeto(origem, destino, saida)
+            return consultar_trajeto(origem, destino, saida, meio)
         except ValueError as erro:
             raise HTTPException(
                 status_code=422,

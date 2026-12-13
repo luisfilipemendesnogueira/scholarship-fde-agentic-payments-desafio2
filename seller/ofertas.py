@@ -56,10 +56,12 @@ OFERTAS: tuple[Oferta, ...] = (
         rota="/mobilidade/tempo-de-trajeto",
         preco_usdc=Decimal("0.02"),
         cobertura=(
-            "Estimativas simuladas de carro nos dois sentidos entre Parque Ipanema "
+            "Estimativas simuladas de carro, ônibus, a pé e bicicleta nos dois "
+            "sentidos entre Parque Ipanema "
             "e Centro Cultural Usiminas; Parque das Cachoeiras e Centro Cultural "
             "Usiminas; Centro Cultural Usiminas e Centro Cultural Aperam. "
-            "Considera o horário local de saída."
+            "Considera o horário local de saída. Cada consulta cobre um meio "
+            "de transporte e custa 0,02 USDC de teste."
         ),
         atualizacao="Estimativa simulada conforme o horário de saída solicitado.",
     ),
