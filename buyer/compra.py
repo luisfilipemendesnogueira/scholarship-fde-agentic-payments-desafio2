@@ -13,6 +13,7 @@ from x402.schemas import PaymentRequired
 
 from buyer.assinatura import REDE, AssinadorKMS, validar_oferta
 from buyer.configuracao import url_do_seller
+from buyer.diagnostico_pagamento import diagnosticar_recusa
 from buyer.orcamento import OrcamentoDaTarefa
 from buyer.servicos import ServicoPago
 
@@ -70,6 +71,13 @@ def comprar_recurso(
         headers=cabecalhos,
         follow_redirects=False,
     )
+
+    if resposta_paga.status_code >= 400:
+        raise diagnosticar_recusa(
+            resposta_paga,
+            cliente_http,
+            servico.name.lower(),
+        )
 
     liquidacao = cliente_http.get_payment_settle_response(resposta_paga.headers.get)
 

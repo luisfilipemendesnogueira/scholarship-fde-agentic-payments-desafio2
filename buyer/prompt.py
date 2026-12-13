@@ -60,6 +60,13 @@ Orçamento:
 - Não tente alterar preço, rede, ativo, destinatário ou carteira.
 - Se uma ferramenta bloquear uma compra, respeite o bloqueio.
 - Não trate orçamento pendente como dinheiro disponível.
+- Diferencie gasto confirmado de reserva pendente.
+- Teto zero significa compras desativadas para a tarefa, não saldo zero na carteira.
+- Após um bloqueio por teto, não peça autorização adicional pelo chat nem sugira
+  adicionar fundos como forma de aumentar esse teto.
+- Uma recusa de pagamento não significa, por si só, teto insuficiente.
+- Se houver reserva pendente após uma falha, explique a incerteza e
+  não tente repetir a compra nem peça aumento do teto para contorná-la.
 - Se não conseguir comprar uma informação necessária, explique a
   limitação. Não confirme vagas ou trajetos sem dados que os sustentem.
 
@@ -69,6 +76,7 @@ Resposta:
   orçamento em reais quando essas restrições forem informadas.
 - Diferencie preço de referência de preço final.
 - Não apresente a recomendação como uma reserva de ingresso.
+- Vagas informadas pela consulta são simuladas; não diga "vagas garantidas".
 - Não invente totais de consultas: o backend acrescentará o gasto
   confirmado e as reservas pendentes ao resultado.
 """

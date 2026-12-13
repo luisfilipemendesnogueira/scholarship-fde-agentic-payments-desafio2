@@ -14,6 +14,18 @@ from buyer.tests.test_compras_por_tarefa import transporte_simulado
 from buyer.tests.test_pagamento import ChaveSimulada
 
 
+def test_reserva_pendente_impede_status_concluida() -> None:
+    orcamento = Orcamento(50_000)
+    orcamento.reservar(20_000)
+    modelo = ModeloSimulado([{"texto": "Não consegui concluir o pagamento."}])
+    agente = criar_agente(modelo, {}, date(2026, 12, 13))
+    resultado = executar_agente(agente, "Pedido de demonstração", orcamento)
+    assert resultado["status"] == "interrompida"
+    assert resultado["reservado_usdc_teste"] == "0.020000"
+    assert resultado["gasto_usdc_teste"] == "0.000000"
+    assert orcamento.estado()["reservado_unidades"] == 20_000
+
+
 def test_agente_usa_catalogo_gratuito_e_backend_informa_gasto_zero() -> None:
     orcamento = Orcamento(50_000)
 

@@ -1,0 +1,60 @@
+{
+  "cenario": "compra",
+  "capturada_em": "2026-12-13T19:30:36.422476+00:00",
+  "api": "https://c92i8asi3a.execute-api.us-east-1.amazonaws.com",
+  "tarefa": {
+    "tarefa_id": "595ce85d-4195-4664-a01b-e93c37da8d5a",
+    "pedido": "Somos quatro pessoas. No dia 2026-12-14, sairemos do Parque das Cachoeiras às 14h e queremos assistir ao espetáculo de demonstração do Centro Cultural Usiminas. Precisamos de vagas para todos, preço final dos ingressos e de uma sessão à qual consigamos chegar de carro. Nosso orçamento total para os ingressos é R$ 150. Qual sessão devemos escolher?",
+    "status": "concluida",
+    "criada_em": "2026-12-13T19:30:11.917087+00:00",
+    "atualizada_em": "2026-12-13T19:30:32.313679+00:00",
+    "orcamento": {
+      "teto_unidades": 50000,
+      "gasto_confirmado_unidades": 50000,
+      "reservado_unidades": 0,
+      "disponivel_unidades": 0
+    },
+    "comprovantes_pagamento": [
+      {
+        "transacao": "0x3b8113076fe076e3193297c6500136e2de470eba2914368ceb082ecc45001d91",
+        "valor_unidades": 20000
+      },
+      {
+        "transacao": "0x8a4519a90b8b3cdff1ed730fb2889dd2d6cc624ad5225665bd6c86ed4c1abab0",
+        "valor_unidades": 30000
+      }
+    ],
+    "resultado": {
+      "status": "concluida",
+      "resposta": "Excelente! Consegui as informações necessárias. Aqui está a análise:\n\n## **Recomendação: Sessão das 16h30**\n\n### Dados da viagem:\n- **Saída:** Parque das Cachoeiras às 14h00\n- **Trajeto de carro:** 45 minutos\n- **Chegada estimada:** 14h45\n\n### Sessões disponíveis no Centro Cultural Usiminas (2026-12-14):\n\n| Horário | Atividade | Vagas | Preço final | Viabilidade |\n|---------|-----------|-------|-------------|-------------|\n| **14h30** | Espetáculo infantil — demonstração | 4 | R$ 32,00/pessoa | ❌ Não viável |\n| **16h30** | Espetáculo infantil — demonstração | 8 | R$ 32,00/pessoa | ✅ **Viável** |\n\n### Por que a sessão das 16h30?\n\n1. **Chegada a tempo:** Vocês chegarão às 14h45, com 1h45 de antecedência antes da sessão das 16h30.\n2. **Vagas garantidas:** 8 vagas disponíveis para seu grupo de 4 pessoas.\n3. **Orçamento:** 4 pessoas × R$ 32,00 = **R$ 128,00** (dentro do limite de R$ 150).\n4. **Sessão das 14h30 não é viável:** Vocês chegariam às 14h45, após o início da sessão às 14h30.\n\n### Resumo financeiro:\n- **Custo dos ingressos:** R$ 128,00 ✅\n- **Orçamento disponível:** R$ 150,00\n- **Margem:** R$ 22,00\n\n⚠️ **Nota:** Programação, preços, vagas e trajetos desta demonstração são simulados. Os preços de atrações são em reais; as consultas foram pagas em USDC de teste na Base Sepolia.\n",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 6797,
+        "outputTokens": 792,
+        "totalTokens": 7589
+      },
+      "gasto_usdc_teste": "0.050000",
+      "reservado_usdc_teste": "0.000000",
+      "orcamento": {
+        "teto_unidades": 50000,
+        "gasto_confirmado_unidades": 50000,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [
+        {
+          "transacao": "0x8a4519a90b8b3cdff1ed730fb2889dd2d6cc624ad5225665bd6c86ed4c1abab0",
+          "valor_usdc_teste": "0.030000",
+          "explorador": "https://base-sepolia.blockscout.com/tx/0x8a4519a90b8b3cdff1ed730fb2889dd2d6cc624ad5225665bd6c86ed4c1abab0"
+        },
+        {
+          "transacao": "0x3b8113076fe076e3193297c6500136e2de470eba2914368ceb082ecc45001d91",
+          "valor_usdc_teste": "0.020000",
+          "explorador": "https://base-sepolia.blockscout.com/tx/0x3b8113076fe076e3193297c6500136e2de470eba2914368ceb082ecc45001d91"
+        }
+      ],
+      "bloqueios_compra": []
+    }
+  }
+}

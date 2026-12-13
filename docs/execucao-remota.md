@@ -2,9 +2,10 @@
 
 ## Estado da entrega
 
-Código, pacote e infraestrutura preparados localmente no extra 2.
-Não houve deploy das stacks de tarefas e execução, inferência real ou pagamento
-real nesta etapa. O frontend permanece local, sem CloudFront.
+Infraestrutura publicada e fluxo remoto validado em 13/12/2026 no extra 3,
+com autenticação Cognito, Haiku no Bedrock e pagamentos em Base Sepolia.
+Veja as [evidências e o incidente preservado](evidencias/execucao-remota.md).
+A interface e sua integração permanecem pendentes, em ambiente local, sem CloudFront.
 
 ## Fluxo
 
@@ -49,6 +50,12 @@ As origens do frontend autorizadas são `http://localhost:5173` e
 - A fila usa visibilidade de 3.600 s e DLQ após três recebimentos.
 - Falhas parciais identificam somente mensagens que devem voltar à fila.
 - Falha após assinatura ou transferência não libera a reserva automaticamente.
+- Reserva pendente impede classificar uma nova execução como concluída.
+- Recusas de pagamento registram serviço, HTTP, fase e código de erro validado,
+  sem cabeçalhos de pagamento ou assinaturas nos logs.
+- Após bloqueio por teto, o backend compõe a resposta financeira usando somente
+  orçamento e consultas confirmadas. Saldo da carteira e autorização pelo chat
+  não alteram o teto da tarefa. Consultar vagas não reserva ingressos.
 - Uma tarefa assumida não é reiniciada automaticamente. Após 660 s, a consulta
   informa `revisao_necessaria`; a reentrega também pode persistir esse estado.
 - Erros internos não são devolvidos ao usuário ou armazenados como mensagens de
@@ -83,10 +90,10 @@ Exceções CDK Nag pontuais:
 - COG8 do Cognito Lite já estava justificado pelo orçamento da demonstração.
   O aviso COG2 (MFA não obrigatório) permanece visível.
 
-## Deploy manual futuro: extra 3
+## Deploy manual
 
-Executar somente após revisar o diff e os custos. Nenhum comando desta seção
-foi executado durante a preparação.
+O deploy inicial foi executado no extra 3. Os passos abaixo documentam a
+operação; revisar o diff e os custos antes de uma nova publicação.
 
 1. Criar a política `infra/policies/cloudformation-execucao.json` como política
    gerenciada `luis-filipe-desafio2-cloudformation-execucao`.
@@ -121,10 +128,25 @@ A política de deploy é limitada aos nomes dos recursos do projeto sempre que
 possível. APIs e mapeamentos possuem IDs gerados; suas permissões são limitadas
 à conta/região ou aos caminhos do API Gateway. Não utiliza AdministratorAccess.
 
+## Validação autenticada
+
+```bash
+uv run --locked python scripts/validar_remoto.py \
+  --email SEU_EMAIL_CONVIDADO --cenario gratuito zero compra bloqueio
+```
+
+A senha é solicitada sem aparecer no terminal; senha e token ficam em memória.
+O script cria uma tarefa por cenário, consulta seu estado e salva somente a
+evidência pública em `docs/evidencias/extra3/`. Verifica status e orçamento;
+a resposta também precisa de revisão humana. Não reenviar tarefas incertas.
+Para consultar uma tarefa existente, usar `--consultar UUID` em vez de cenário.
+Cada cenário curto foi estimado em até US$0,10 AWS, sem garantia de teto de fatura;
+as consultas pagas usam até 0,05 USDC de teste por tarefa.
+
 ## Custos
 
 Código, testes simulados, build e synth locais: **US$0 em serviços AWS**.
-O deploy posterior cobra por chamadas/execução, armazenamento, backup e logs.
+Os recursos publicados cobram por chamadas/execução, armazenamento, backup e logs.
 Não há NAT Gateway, máquina ligada continuamente, capacidade provisionada,
 CloudFront ou nova chave KMS criada por esta stack. SQS também faz consultas
 quando ocioso; não presumir custo zero apenas porque não há pedidos.
@@ -132,7 +154,8 @@ quando ocioso; não presumir custo zero apenas porque não há pedidos.
 O teto USDC controla compras x402, não a fatura AWS. Os limites de turnos/tokens
 do agente e a concorrência de um worker reduzem consumo, mas não constituem
 um teto financeiro de US$20. O consumo de outros projetos da conta é separado.
-Antes do extra 3, estimar pelo número de tarefas e tokens efetivamente esperados.
+Estimar pelo número de tarefas e tokens efetivamente esperados; a fatura AWS
+dos testes não foi medida nesta validação.
 
 Fontes: [Lambda](https://aws.amazon.com/lambda/pricing/),
 [SQS](https://aws.amazon.com/sqs/pricing/),

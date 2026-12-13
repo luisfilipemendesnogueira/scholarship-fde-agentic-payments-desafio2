@@ -1,0 +1,67 @@
+{
+  "cenario": "zero",
+  "capturada_em": "2026-12-13T19:38:52.805510+00:00",
+  "api": "https://c92i8asi3a.execute-api.us-east-1.amazonaws.com",
+  "tarefa": {
+    "tarefa_id": "6d724c9b-4960-4cfb-8c6f-a75feaeeed64",
+    "pedido": "Somos quatro pessoas. No dia 2026-12-14, sairemos do Parque das Cachoeiras às 14h e queremos assistir ao espetáculo de demonstração do Centro Cultural Usiminas. Precisamos de vagas para todos, preço final dos ingressos e de uma sessão à qual consigamos chegar de carro. Nosso orçamento total para os ingressos é R$ 150. Qual sessão devemos escolher?",
+    "status": "concluida",
+    "criada_em": "2026-12-13T19:38:30.803006+00:00",
+    "atualizada_em": "2026-12-13T19:38:47.834288+00:00",
+    "orcamento": {
+      "teto_unidades": 0,
+      "gasto_confirmado_unidades": 0,
+      "reservado_unidades": 0,
+      "disponivel_unidades": 0
+    },
+    "comprovantes_pagamento": [],
+    "resultado": {
+      "status": "concluida",
+      "resposta": "As compras estão desativadas pelo teto zero configurado para esta tarefa.\n\nAdicionar tokens à carteira não altera o teto desta tarefa.\n\nO teto permanece fixo durante a execução. Autorizações pelo chat não o aumentam.\n\nGasto confirmado: 0.000000 USDC de teste. Reserva pendente: 0.000000 USDC de teste.\n\nA consulta bloqueada de bilheteria não confirmou vagas nem preços finais.\n\nA consulta de mobilidade foi bloqueada. Sem esse trajeto, não é possível confirmar qual sessão permite chegar a tempo.\n\nProgramação, preços, vagas e trajetos são simulados. Consultas não reservam ingressos.",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 6231,
+        "outputTokens": 560,
+        "totalTokens": 6791
+      },
+      "gasto_usdc_teste": "0.000000",
+      "reservado_usdc_teste": "0.000000",
+      "orcamento": {
+        "teto_unidades": 0,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [],
+      "bloqueios_compra": [
+        {
+          "servico": "bilheteria",
+          "motivo": "teto_insuficiente",
+          "valor_solicitado_unidades": 30000,
+          "assinatura_solicitada": false,
+          "orcamento": {
+            "teto_unidades": 0,
+            "gasto_confirmado_unidades": 0,
+            "reservado_unidades": 0,
+            "disponivel_unidades": 0
+          }
+        },
+        {
+          "servico": "mobilidade",
+          "motivo": "teto_insuficiente",
+          "valor_solicitado_unidades": 20000,
+          "assinatura_solicitada": false,
+          "orcamento": {
+            "teto_unidades": 0,
+            "gasto_confirmado_unidades": 0,
+            "reservado_unidades": 0,
+            "disponivel_unidades": 0
+          }
+        }
+      ],
+      "consultas_confirmadas": [],
+      "limitacao_orcamento": true
+    }
+  }
+}
