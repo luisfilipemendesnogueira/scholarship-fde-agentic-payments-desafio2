@@ -10,6 +10,8 @@ from x402.schemas import AssetAmount
 from x402.server import x402ResourceServer
 from x402.server_base import FacilitatorClient
 
+from seller.ofertas import OFERTAS
+
 REDE = "eip155:84532"
 USDC_BASE_SEPOLIA = "0x036CbD53842c5426634e7929541eC2318f3dCF7e"
 
@@ -30,22 +32,23 @@ def configurar_pagamentos(
     register_exact_evm_server(servidor, networks=REDE)
 
     rotas = {
-        "GET /agenda/cotacoes": RouteConfig(
+        f"{oferta.metodo} {oferta.rota}": RouteConfig(
             accepts=[
                 PaymentOption(
                     scheme="exact",
                     pay_to=to_checksum_address(destinatario),
                     network=REDE,
                     price=AssetAmount(
-                        amount="10000",
+                        amount=str(int(oferta.preco_usdc * 1_000_000)),
                         asset=USDC_BASE_SEPOLIA,
                         extra={"name": "USDC", "version": "2"},
                     ),
                 )
             ],
-            description="Programação simulada de atrações por data.",
+            description=oferta.cobertura,
             mime_type="application/json",
         )
+        for oferta in OFERTAS
     }
 
     app.add_middleware(

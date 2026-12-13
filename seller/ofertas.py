@@ -32,8 +32,8 @@ OFERTAS: tuple[Oferta, ...] = (
         rota="/agenda/cotacoes",
         preco_usdc=Decimal("0.01"),
         cobertura=(
-            "Programação e preços de referência por data para as experiências "
-            "cadastradas no Vale do Aço. Não confirma vagas atuais."
+            "Sessões simuladas do espetáculo de demonstração do Centro Cultural "
+            "Usiminas por data, com preços de referência. Não confirma vagas atuais."
         ),
         atualizacao="Programação simulada com atualização diária.",
     ),
@@ -44,8 +44,8 @@ OFERTAS: tuple[Oferta, ...] = (
         rota="/bilheteria/cotacoes",
         preco_usdc=Decimal("0.03"),
         cobertura=(
-            "Preço final, horário e vagas por sessão para as experiências "
-            "cadastradas que exigem sessão ou reserva."
+            "Preço final por pessoa, horários e vagas simuladas das sessões "
+            "do espetáculo de demonstração do Centro Cultural Usiminas."
         ),
         atualizacao="Disponibilidade simulada consultada no momento da requisição.",
     ),
@@ -56,8 +56,10 @@ OFERTAS: tuple[Oferta, ...] = (
         rota="/mobilidade/tempo-de-trajeto",
         preco_usdc=Decimal("0.02"),
         cobertura=(
-            "Trajetos cadastrados entre as atrações do Vale do Aço, "
-            "considerando horário de saída e transporte de carro."
+            "Estimativas simuladas de carro nos dois sentidos entre Parque Ipanema "
+            "e Centro Cultural Usiminas; Parque das Cachoeiras e Centro Cultural "
+            "Usiminas; Centro Cultural Usiminas e Centro Cultural Aperam. "
+            "Considera o horário local de saída."
         ),
         atualizacao="Estimativa simulada conforme o horário de saída solicitado.",
     ),
