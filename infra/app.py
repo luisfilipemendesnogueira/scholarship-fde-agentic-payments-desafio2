@@ -5,6 +5,7 @@ from cdk_nag import AwsSolutionsChecks
 
 from infra.acesso_stack import AcessoStack
 from infra.carteira_stack import CarteiraStack
+from infra.tarefas_stack import TarefasStack
 
 app = App()
 
@@ -25,6 +26,15 @@ CarteiraStack(
 AcessoStack(
     app,
     "luis-filipe-mendes-nogueira-desafio2-acesso",
+    env=Environment(
+        account="631570928305",
+        region="us-east-1",
+    ),
+)
+
+TarefasStack(
+    app,
+    "luis-filipe-mendes-nogueira-desafio2-tarefas",
     env=Environment(
         account="631570928305",
         region="us-east-1",

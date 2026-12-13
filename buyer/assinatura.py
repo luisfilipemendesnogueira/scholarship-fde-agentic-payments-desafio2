@@ -17,7 +17,7 @@ from x402.mechanisms.evm.types import (
 from x402.schemas import PaymentRequirements
 
 from buyer.carteira import endereco_da_chave_publica
-from buyer.orcamento import Orcamento
+from buyer.orcamento import OrcamentoDaTarefa
 from buyer.servicos import ServicoPago
 
 REDE = "eip155:84532"
@@ -83,7 +83,7 @@ class AssinadorKMS:
     def __init__(
         self,
         chave: ChaveDeAssinatura,
-        orcamento: Orcamento,
+        orcamento: OrcamentoDaTarefa,
         endereco_esperado: str = BUYER,
         *,
         servico: ServicoPago = ServicoPago.AGENDA,
@@ -106,7 +106,7 @@ class AssinadorKMS:
         return self._servico
 
     @property
-    def orcamento(self) -> Orcamento:
+    def orcamento(self) -> OrcamentoDaTarefa:
         return self._orcamento
 
     def sign_typed_data(

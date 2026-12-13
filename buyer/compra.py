@@ -12,14 +12,14 @@ from x402.mechanisms.evm.exact import register_exact_evm_client
 from x402.schemas import PaymentRequired
 
 from buyer.assinatura import REDE, AssinadorKMS, validar_oferta
-from buyer.orcamento import Orcamento
+from buyer.orcamento import OrcamentoDaTarefa
 from buyer.servicos import ServicoPago
 
 
 def comprar_recurso(
     http: httpx.Client,
     assinador: AssinadorKMS,
-    orcamento: Orcamento,
+    orcamento: OrcamentoDaTarefa,
     parametros: dict[str, str],
     confirmar_transferencia: Callable[[str, int], None],
 ) -> dict[str, Any]:
@@ -103,7 +103,7 @@ def comprar_recurso(
 def comprar_agenda(
     http: httpx.Client,
     assinador: AssinadorKMS,
-    orcamento: Orcamento,
+    orcamento: OrcamentoDaTarefa,
     data_visita: date,
     confirmar_transferencia: Callable[[str, int], None],
 ) -> dict[str, Any]:

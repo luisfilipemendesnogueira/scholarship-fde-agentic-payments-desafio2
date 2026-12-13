@@ -1,7 +1,18 @@
 """Controle de orçamento de uma tarefa dentro de um processo."""
 
 from threading import Lock
+from typing import Protocol
 from uuid import uuid4
+
+
+class OrcamentoDaTarefa(Protocol):
+    """Operações de orçamento usadas pelo fluxo de pagamento."""
+
+    def reservar(self, valor: int) -> str: ...
+
+    def confirmar(self, identificador: str) -> None: ...
+
+    def estado(self) -> dict[str, int]: ...
 
 
 class Orcamento:
