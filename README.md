@@ -60,3 +60,19 @@ frontend e infraestrutura AWS ainda não estão implementados.
 
 Veja a [evidência da primeira compra na Base Sepolia](docs/evidencias/primeira-compra.md),
 incluindo os testes de orçamento e o dado entregue ao buyer.
+
+## Meios de transporte
+
+`GET /mobilidade/tempo-de-trajeto` aceita `meio=carro`, `onibus`,
+`a_pe` ou `bicicleta`. Sem o parâmetro, o padrão da API é `carro`.
+Cada consulta de um meio custa **0,02 USDC de teste**; comparar os quatro
+custa 0,08 USDC de teste, sujeito ao teto da tarefa.
+
+Tempos e acréscimos de horário de pico são fictícios. Os trajetos cobertos,
+nos dois sentidos, são Parque Ipanema ↔ Centro Cultural Usiminas,
+Parque das Cachoeiras ↔ Centro Cultural Usiminas e Centro Cultural Usiminas
+↔ Centro Cultural Aperam. Não há integração com mapas ou trânsito real.
+
+## Agente comprador
+
+Veja os [cenários locais com o Haiku e pagamentos x402](docs/evidencias/agente-local.md).

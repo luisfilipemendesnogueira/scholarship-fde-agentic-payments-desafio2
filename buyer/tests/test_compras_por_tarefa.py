@@ -52,6 +52,25 @@ def transporte_simulado(
     requisicoes: list[httpx.Request],
 ) -> httpx.MockTransport:
     def responder(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/catalogo/atracoes":
+            return httpx.Response(
+                200,
+                json={
+                    "atracoes": [
+                        {"id": "parque-ipanema", "nome": "Parque Ipanema"},
+                        {
+                            "id": "parque-das-cachoeiras",
+                            "nome": "Parque das Cachoeiras",
+                        },
+                        {
+                            "id": "centro-cultural-usiminas",
+                            "nome": "Centro Cultural Usiminas",
+                        },
+                    ]
+                },
+            )
+
+        # Esta lista conta somente as requisições das compras pagas.
         requisicoes.append(request)
 
         servico = next(item for item in ServicoPago if item.rota == request.url.path)

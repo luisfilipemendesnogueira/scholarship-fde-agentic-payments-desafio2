@@ -9,6 +9,7 @@ dependencies = [
     "eth-utils>=6.0.0",
     "fastapi>=0.141.1",
     "hexbytes>=2.0.0",
+    "strands-agents==1.65.0",
     "uvicorn>=0.56.0",
     "x402[evm,fastapi,httpx]==2.30.0",
 ]
