@@ -1,0 +1,65 @@
+{
+  "cenario": "zero",
+  "capturada_em": "2026-12-13T19:32:48.738814+00:00",
+  "api": "https://c92i8asi3a.execute-api.us-east-1.amazonaws.com",
+  "tarefa": {
+    "tarefa_id": "d860365b-5a6f-4669-b3aa-fc328cb36930",
+    "pedido": "Somos quatro pessoas. No dia 2026-12-14, sairemos do Parque das Cachoeiras às 14h e queremos assistir ao espetáculo de demonstração do Centro Cultural Usiminas. Precisamos de vagas para todos, preço final dos ingressos e de uma sessão à qual consigamos chegar de carro. Nosso orçamento total para os ingressos é R$ 150. Qual sessão devemos escolher?",
+    "status": "concluida",
+    "criada_em": "2026-12-13T19:32:38.959711+00:00",
+    "atualizada_em": "2026-12-13T19:32:45.545007+00:00",
+    "orcamento": {
+      "teto_unidades": 0,
+      "gasto_confirmado_unidades": 0,
+      "reservado_unidades": 0,
+      "disponivel_unidades": 0
+    },
+    "comprovantes_pagamento": [],
+    "resultado": {
+      "status": "concluida",
+      "resposta": "**Resumo da situação:**\n\nO catálogo confirma que o Centro Cultural Usiminas oferece o espetáculo de demonstração, mas para responder sua pergunta preciso de:\n\n1. **Vagas para 4 pessoas** → Bilheteria (0,03 USDC)\n2. **Preço final dos ingressos** → Bilheteria (0,03 USDC)\n3. **Tempo de trajeto de carro** → Mobilidade (0,02 USDC)\n\n**Total necessário: 0,05 USDC de teste**\n\nSeu orçamento atual em USDC está zerado. Para prosseguir, você precisaria ter saldo disponível nessa rede (Base Sepolia). \n\nSem essas consultas, não posso confirmar:\n- Quais sessões têm vagas para 4 pessoas\n- Se o preço total cabe no orçamento de R$ 150\n- Se vocês conseguem chegar a tempo de cada sessão saindo do Parque das Cachoeiras às 14h\n\n**Você consegue adicionar saldo em USDC de teste para fazer essas consultas?**\n",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 10436,
+        "outputTokens": 772,
+        "totalTokens": 11208
+      },
+      "gasto_usdc_teste": "0.000000",
+      "reservado_usdc_teste": "0.000000",
+      "orcamento": {
+        "teto_unidades": 0,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [],
+      "bloqueios_compra": [
+        {
+          "servico": "bilheteria",
+          "motivo": "teto_insuficiente",
+          "valor_solicitado_unidades": 30000,
+          "assinatura_solicitada": false,
+          "orcamento": {
+            "teto_unidades": 0,
+            "gasto_confirmado_unidades": 0,
+            "reservado_unidades": 0,
+            "disponivel_unidades": 0
+          }
+        },
+        {
+          "servico": "mobilidade",
+          "motivo": "teto_insuficiente",
+          "valor_solicitado_unidades": 20000,
+          "assinatura_solicitada": false,
+          "orcamento": {
+            "teto_unidades": 0,
+            "gasto_confirmado_unidades": 0,
+            "reservado_unidades": 0,
+            "disponivel_unidades": 0
+          }
+        }
+      ]
+    }
+  }
+}

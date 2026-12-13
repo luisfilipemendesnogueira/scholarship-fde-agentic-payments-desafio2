@@ -82,11 +82,12 @@ Veja os [cenários locais com o Haiku e pagamentos x402](docs/evidencias/agente-
 
 Veja a [implementação e validação local da persistência](docs/evidencias/persistencia-tarefas.md).
 
-## Preparação da execução remota
+## Execução remota
 
-A API autenticada de tarefas, o worker SQS e o seller em Lambda estão
-implementados e testados localmente. A publicação dessas partes na AWS
-fica para o próximo passo; Cognito e a rota de sessão já foram publicados.
+A API autenticada de tarefas, o worker SQS e o seller em Lambda foram
+publicados na AWS. Quatro cenários com Cognito e Haiku reais validaram compra
+útil, escolha gratuita, teto zero e bloqueio apesar da autorização pelo chat.
+A interface e sua integração continuam como próxima etapa, em ambiente local.
 
 Antes de sintetizar ou publicar a infraestrutura, gere o pacote Linux:
 
@@ -99,5 +100,6 @@ O build usa apenas dependências de execução fixadas no `uv.lock`, verifica
 os imports sem a `.venv` e gera `build/lambda/aplicacao.zip`, ignorado pelo Git.
 O synth rejeita pacotes antigos se os fontes ou o lock mudarem.
 
-Veja a [arquitetura, configuração e preparação do deploy](docs/execucao-remota.md)
-e a [evidência dos testes locais](docs/evidencias/execucao-remota-preparacao.md).
+Veja a [arquitetura, configuração e operação](docs/execucao-remota.md),
+as [evidências reais e limitações](docs/evidencias/execucao-remota.md)
+e o [histórico dos testes locais](docs/evidencias/execucao-remota-preparacao.md).

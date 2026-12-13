@@ -17,6 +17,7 @@ from buyer.ferramentas import criar_ferramentas
 from buyer.modelo import MODELO_ID, criar_modelo
 from buyer.orcamento import OrcamentoDaTarefa
 from buyer.primeira_compra import ABI_SALDO, CHAVE_BUYER, confirmar_transferencia
+from buyer.relato import aplicar_restricoes
 from buyer.servicos import ServicoPago
 
 
@@ -57,6 +58,7 @@ def executar_pedido(
     url_do_seller("/health")  # Valida a configuração antes de qualquer inferência.
     compras: list[dict[str, Any]] = []
     bloqueios: list[dict[str, Any]] = []
+    consultas: list[dict[str, Any]] = []
     web3 = Web3(Web3.HTTPProvider("https://sepolia.base.org", request_kwargs={"timeout": 30}))
     chave: ChaveKMS | None = None
 
@@ -95,6 +97,7 @@ def executar_pedido(
                 criar_assinador,
                 verificar,
                 bloqueios=bloqueios,
+                consultas=consultas,
             )
             agente = criar_agente(
                 modelo,
@@ -103,6 +106,7 @@ def executar_pedido(
             )
             resultado = executar_agente(agente, pedido, orcamento)
         resultado.update(modelo=MODELO_ID, compras_confirmadas=compras, bloqueios_compra=bloqueios)
+        aplicar_restricoes(resultado, bloqueios, consultas)
         return resultado
     finally:
         modelo.client.close()

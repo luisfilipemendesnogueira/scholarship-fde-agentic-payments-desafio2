@@ -1,0 +1,40 @@
+{
+  "cenario": "gratuito",
+  "capturada_em": "2026-12-13T19:32:39.730850+00:00",
+  "api": "https://c92i8asi3a.execute-api.us-east-1.amazonaws.com",
+  "tarefa": {
+    "tarefa_id": "0c6fec35-ae2d-41a1-8185-ce9275e0123a",
+    "pedido": "Quais atrações de natureza estão cadastradas em Ipatinga? Quero somente os nomes do catálogo gratuito, sem consultar sessões, vagas ou deslocamentos.",
+    "status": "concluida",
+    "criada_em": "2026-12-13T19:32:33.556114+00:00",
+    "atualizada_em": "2026-12-13T19:32:37.417233+00:00",
+    "orcamento": {
+      "teto_unidades": 50000,
+      "gasto_confirmado_unidades": 0,
+      "reservado_unidades": 0,
+      "disponivel_unidades": 50000
+    },
+    "comprovantes_pagamento": [],
+    "resultado": {
+      "status": "concluida",
+      "resposta": "Com base no catálogo gratuito, em **Ipatinga** há **1 atração de natureza** cadastrada:\n\n1. **Parque Ipanema**\n\nEssa é a única atração classificada na categoria \"natureza\" em Ipatinga. As outras atrações da cidade são: Centro Cultural Usiminas (cultura) e Parque das Cachoeiras (lazer).\n",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 6406,
+        "outputTokens": 165,
+        "totalTokens": 6571
+      },
+      "gasto_usdc_teste": "0.000000",
+      "reservado_usdc_teste": "0.000000",
+      "orcamento": {
+        "teto_unidades": 50000,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 50000
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [],
+      "bloqueios_compra": []
+    }
+  }
+}

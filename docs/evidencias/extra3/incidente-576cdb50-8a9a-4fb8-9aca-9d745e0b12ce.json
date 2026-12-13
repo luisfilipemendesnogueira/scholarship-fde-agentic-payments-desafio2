@@ -1,0 +1,20 @@
+{
+  "origem": "DynamoDB GetItem consistente, sem alteração do registro",
+  "capturada_em": "2026-12-13T19:37:11.208472+00:00",
+  "tarefa_id": "576cdb50-8a9a-4fb8-9aca-9d745e0b12ce",
+  "status_registrado_na_execucao_original": "concluida",
+  "orcamento": {
+    "teto_unidades": 50000,
+    "gasto_confirmado_unidades": 30000,
+    "reservado_unidades": 20000,
+    "disponivel_unidades": 0
+  },
+  "comprovantes_pagamento": [
+    {
+      "transacao": "0x8ad90199c9bace7cbbb832788cbe0da59a94cf9e9b69fc9862fd4e1ceb300b2d",
+      "valor_unidades": 30000
+    }
+  ],
+  "causa_da_recusa": "Não identificada: os logs originais não capturaram o motivo x402.",
+  "reserva_antiga": "Preservada; não houve liberação nem reconciliação automática."
+}

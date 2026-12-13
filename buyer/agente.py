@@ -53,7 +53,11 @@ def executar_agente(
     estado = orcamento.estado()
 
     return {
-        "status": ("concluida" if resultado.stop_reason == "end_turn" else "interrompida"),
+        "status": (
+            "concluida"
+            if resultado.stop_reason == "end_turn" and estado["reservado_unidades"] == 0
+            else "interrompida"
+        ),
         "resposta": str(resultado),
         "motivo_encerramento": resultado.stop_reason,
         "uso_modelo": dict(resultado.metrics.accumulated_usage),

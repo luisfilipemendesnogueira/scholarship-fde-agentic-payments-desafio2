@@ -3,6 +3,9 @@
 Validação local em 13/12/2026. Estes resultados não são evidência de deploy,
 inferência real ou pagamento real do fluxo remoto.
 
+Registro histórico do extra 2. A publicação posterior está documentada nas
+[evidências reais do extra 3](execucao-remota.md).
+
 ## Resultados
 
 - 239 testes aprovados na suíte completa.

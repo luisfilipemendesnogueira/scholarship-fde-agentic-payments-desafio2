@@ -24,6 +24,7 @@ def criar_ferramentas(
     confirmar_transferencia: Callable[[str, int], None],
     *,
     bloqueios: list[dict[str, Any]] | None = None,
+    consultas: list[dict[str, Any]] | None = None,
 ) -> dict[str, DecoratedFunctionTool[..., dict[str, Any]]]:
     cache: dict[
         tuple[ServicoPago, tuple[tuple[str, str], ...]],
@@ -130,6 +131,15 @@ def criar_ferramentas(
                 )
 
                 cache[identificador] = resultado
+                if consultas is not None:
+                    consultas.append(
+                        {
+                            "servico": servico.name.lower(),
+                            "pedido": parametros,
+                            "dados_recebidos": resultado["dados_recebidos"],
+                            "transacao": resultado["transacao"],
+                        }
+                    )
 
                 return {
                     **resultado,
