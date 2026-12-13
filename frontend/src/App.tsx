@@ -6,7 +6,6 @@ import {
   type KeyboardEvent,
 } from "react";
 import {
-  ArrowLeft,
   ArrowRight,
   Bike,
   Check,
@@ -515,13 +514,7 @@ export default function App() {
     }
   }
 
-  if (!session && view !== "destinos")
-    return (
-      <LoginPage
-        onSession={authenticated}
-        onExplore={() => navigate("destinos")}
-      />
-    );
+  if (!session) return <LoginPage onSession={authenticated} />;
 
   return (
     <div className={`agent-app ${view === "chat" ? "in-chat" : ""}`}>
@@ -845,17 +838,6 @@ export default function App() {
                 navigate("chat");
               }}
             />
-            <a
-              href="#chat"
-              className="botao"
-              onClick={(event) => {
-                event.preventDefault();
-                navigate("chat");
-              }}
-            >
-              <ArrowLeft size={16} />
-              {session ? "Voltar para o chat" : "Entrar para conversar"}
-            </a>
           </main>
         )}
         {view === "sobre" && (

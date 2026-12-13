@@ -9,10 +9,8 @@ import {
 } from "./api";
 
 export default function LoginPage({
-  onExplore,
   onSession,
 }: {
-  onExplore: () => void;
   onSession: (value: Session) => void;
 }) {
   const [email, setEmail] = useState("");
@@ -68,9 +66,6 @@ export default function LoginPage({
         <a href="#login" aria-label="Viagens no Vale do Aço">
           <img src="/logo-vale.svg" alt="Viagens no Vale do Aço" />
         </a>
-        <button className="login-explore" onClick={onExplore}>
-          Conhecer os destinos <ArrowRight size={17} />
-        </button>
       </header>
       <div className="login-wrapper">
         <div className="login-container login-screen-card">

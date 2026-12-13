@@ -125,12 +125,11 @@ const posts = () =>
   );
 
 describe("Planejamento local com backend remoto simulado", () => {
-  it("explora e filtra destinos sem login nem chamadas pagas", async () => {
+  it("explora e filtra destinos após o login sem chamadas pagas", async () => {
     render(<App />);
     const user = userEvent.setup();
-    await user.click(
-      screen.getByRole("button", { name: /Conhecer os destinos/ }),
-    );
+    await signIn(user);
+    await user.click(screen.getByRole("button", { name: "Destinos do Vale" }));
     await user.click(screen.getByRole("button", { name: "Natureza" }));
     expect(
       screen
@@ -140,14 +139,20 @@ describe("Planejamento local com backend remoto simulado", () => {
     expect(
       screen.getByRole("heading", { name: "Parque Ipanema" }),
     ).toBeVisible();
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(
+      screen.queryByRole("link", { name: /Voltar para o chat/ }),
+    ).not.toBeInTheDocument();
+    expect(posts()).toHaveLength(0);
   });
 
-  it("abre uma tela de login própria e não envia pedidos sem autenticação", async () => {
+  it("abre uma tela de login própria e não expõe destinos nem pedidos sem autenticação", async () => {
     render(<App />);
     expect(
       screen.getByRole("main", { name: "Bem-vindo ao Vale do Aço" }),
     ).toBeVisible();
+    expect(
+      screen.queryByRole("button", { name: /Conhecer os destinos/ }),
+    ).not.toBeInTheDocument();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(
       screen.queryByLabelText("Seu pedido de viagem"),
