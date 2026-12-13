@@ -1,4 +1,4 @@
-"""Controle de orçamento de uma execução local do buyer."""
+"""Controle de orçamento de uma tarefa dentro de um processo."""
 
 from threading import Lock
 from uuid import uuid4
@@ -6,17 +6,18 @@ from uuid import uuid4
 
 class Orcamento:
     def __init__(self, teto: int) -> None:
-        if teto < 0:
-            raise ValueError("O teto não pode ser negativo.")
+        if type(teto) is not int or teto < 0:
+            raise ValueError("O teto precisa ser um inteiro não negativo.")
 
         self._teto = teto
         self._gasto = 0
         self._reservas: dict[str, int] = {}
+        self._confirmadas: set[str] = set()
         self._lock = Lock()
 
     def reservar(self, valor: int) -> str:
-        if valor <= 0:
-            raise ValueError("O valor precisa ser positivo.")
+        if type(valor) is not int or valor <= 0:
+            raise ValueError("O valor precisa ser um inteiro positivo.")
 
         with self._lock:
             disponivel = self._teto - self._gasto - sum(self._reservas.values())
@@ -30,8 +31,15 @@ class Orcamento:
 
     def confirmar(self, identificador: str) -> None:
         with self._lock:
+            if identificador in self._confirmadas:
+                return
+
+            if identificador not in self._reservas:
+                raise ValueError("Reserva não encontrada.")
+
             valor = self._reservas.pop(identificador)
             self._gasto += valor
+            self._confirmadas.add(identificador)
 
     def estado(self) -> dict[str, int]:
         with self._lock:
