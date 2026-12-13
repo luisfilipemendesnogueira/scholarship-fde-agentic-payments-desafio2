@@ -3,6 +3,7 @@
 from aws_cdk import App, Environment, Validations
 from cdk_nag import AwsSolutionsChecks
 
+from infra.acesso_stack import AcessoStack
 from infra.carteira_stack import CarteiraStack
 
 app = App()
@@ -15,6 +16,15 @@ CarteiraStack(
         "role/aws-reserved/sso.amazonaws.com/"
         "AWSReservedSSO_AlunoAdmin_95f91ac892d759d3"
     ),
+    env=Environment(
+        account="631570928305",
+        region="us-east-1",
+    ),
+)
+
+AcessoStack(
+    app,
+    "luis-filipe-mendes-nogueira-desafio2-acesso",
     env=Environment(
         account="631570928305",
         region="us-east-1",

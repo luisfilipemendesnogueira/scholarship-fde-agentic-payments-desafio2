@@ -225,3 +225,6 @@ __marimo__/
 # Arquivos gerados pelo CDK
 cdk.out/
 .cdk.staging/
+
+# Configurações locais do VS Code
+.vscode/
