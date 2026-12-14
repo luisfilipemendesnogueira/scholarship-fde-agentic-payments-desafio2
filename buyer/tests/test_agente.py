@@ -109,7 +109,7 @@ def test_agente_executa_ferramentas_sem_poder_aumentar_teto(
             return transporte_pago.handle_request(request)
 
         if request.url.path == "/catalogo/ofertas":
-            return httpx.Response(200, json={"ofertas": []})
+            return transporte_pago.handle_request(request)
 
         return transporte_pago.handle_request(request)
 

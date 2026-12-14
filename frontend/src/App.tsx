@@ -21,9 +21,11 @@ import {
   MapPin,
   Menu,
   MessageSquare,
+  Moon,
   Plus,
   Send,
   Settings2,
+  Sun,
   Ticket,
   UserRound,
   X,
@@ -52,6 +54,15 @@ import Destinations from "./Destinations";
 import { suggestions } from "./data";
 
 const storageKey = (user: string) => `vale:tarefa:${user}`;
+const themeKey = "vale:theme";
+type Theme = "light" | "dark";
+const initialTheme = (): Theme => {
+  try {
+    return localStorage.getItem(themeKey) === "dark" ? "dark" : "light";
+  } catch {
+    return "light";
+  }
+};
 const labels: Record<string, string> = {
   pendente: "Na fila",
   em_execucao: "Consultando informações",
@@ -117,13 +128,12 @@ function Message({
           </div>
           {waiting && (
             <div className="chat-waiting">
-              <LoaderCircle className="spin" size={18} />
+              <LoaderCircle className="spin" size={16} />
               <span>
                 {turn.sending
-                  ? "Enviando seu pedido…"
+                  ? "Enviando pedido…"
                   : labels[task!.status] || task!.status}
               </span>
-              <p>O resultado aparecerá aqui. Não é preciso enviar novamente.</p>
             </div>
           )}
           {task?.resultado?.resposta && (
@@ -208,6 +218,7 @@ function Message({
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);
+  const [theme, setTheme] = useState<Theme>(initialTheme);
   const [view, setView] = useState(initialView);
   const [menu, setMenu] = useState(false);
   const [prompt, setPrompt] = useState("");
@@ -229,6 +240,18 @@ export default function App() {
   const active = hasUnfinished(turns);
   const frozen = submitting || active || uncertain;
   const totals = conversationTotals(turns);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem(themeKey, theme);
+    } catch {
+      /* ignore storage errors */
+    }
+  }, [theme]);
+
+  const toggleTheme = () =>
+    setTheme((current) => (current === "light" ? "dark" : "light"));
 
   useEffect(() => {
     const change = () => {
@@ -514,7 +537,14 @@ export default function App() {
     }
   }
 
-  if (!session) return <LoginPage onSession={authenticated} />;
+  if (!session)
+    return (
+      <LoginPage
+        onSession={authenticated}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
+    );
 
   return (
     <div className={`agent-app ${view === "chat" ? "in-chat" : ""}`}>
@@ -525,6 +555,19 @@ export default function App() {
         <div className="cabecalho-fixo__container">
           <Brand />
           <div className="header-actions">
+            <button
+              type="button"
+              className="icon-button theme-toggle"
+              onClick={toggleTheme}
+              aria-label={
+                theme === "light"
+                  ? "Alternar para modo escuro"
+                  : "Alternar para modo claro"
+              }
+              title={theme === "light" ? "Modo escuro" : "Modo claro"}
+            >
+              {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
+            </button>
             {session ? (
               <>
                 <span className="user-label" title={session.email}>
@@ -597,27 +640,17 @@ export default function App() {
               Sobre o projeto
             </button>
           </nav>
-          <div className="sidebar-info">
-            <img
-              src="/images/parque-ipanema.jpg"
-              alt="Parque Ipanema, em Ipatinga"
-            />
-            <h2>Viagens no Vale do Aço</h2>
-            <p>Planeje visitas, consulte sessões e descubra como chegar.</p>
-            <p className="sidebar-demo">
-              Dados de demonstração. Consultas não reservam ingressos.
-            </p>
-          </div>
           <div className="sidebar-footer">
+            <span className="sidebar-region">Vale do Aço · Minas Gerais</span>
             <a
               href="https://github.com/luisfilipemendesnogueira/scholarship-fde-agentic-payments-desafio2"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Repositório do projeto <ExternalLink size={14} />
+              Repositório <ExternalLink size={13} />
             </a>
             <a href="/creditos.html" target="_blank" rel="noopener noreferrer">
-              Créditos das fotografias
+              Créditos das fotos
             </a>
           </div>
         </aside>
@@ -648,12 +681,10 @@ export default function App() {
               >
                 {!turns.length && (
                   <div className="chat-welcome">
-                    <img src="/logo-vale.svg" alt="Viagens no Vale do Aço" />
                     <h2>Como posso ajudar na sua visita?</h2>
                     <p>
-                      Conte o que deseja fazer, em qual data e com quantas
-                      pessoas. Se precisar de deslocamento, informe de onde vai
-                      sair, o horário e o meio de transporte.
+                      Pergunte sobre passeios, horários, ingressos ou trajetos
+                      no Vale do Aço.
                     </p>
                     <div className="chat-suggestions">
                       {suggestions.map((idea, index) => {
@@ -664,12 +695,11 @@ export default function App() {
                             disabled={frozen}
                             onClick={() => choose(index)}
                           >
-                            <Icon size={21} />
+                            <Icon size={17} />
                             <span>
                               <strong>{idea.title}</strong>
                               <small>{idea.label}</small>
                             </span>
-                            <ArrowRight size={16} />
                           </button>
                         );
                       })}
@@ -716,8 +746,8 @@ export default function App() {
                     rows={2}
                     placeholder={
                       turns.length
-                        ? "Continue a conversa com o agente…"
-                        : "Digite sua mensagem para o agente…"
+                        ? "Continue a conversa…"
+                        : "Pergunte sobre um passeio, horário ou trajeto…"
                     }
                   />
                   <div className="chat-composer-toolbar">
@@ -756,10 +786,9 @@ export default function App() {
                   </div>
                 </form>
                 <p className="chat-composer-note">
-                  Cada mensagem abre um novo pedido, com teto próprio. O
-                  histórico acompanha a conversa.{" "}
-                  <span>
-                    Enter para enviar · Shift + Enter para nova linha.
+                  <span>Cada mensagem cria um pedido com teto próprio.</span>
+                  <span className="keyboard-hint">
+                    Enter envia · Shift + Enter quebra linha.
                   </span>
                 </p>
               </div>
@@ -787,8 +816,9 @@ export default function App() {
                   <strong>{money(totals.reserved)}</strong>
                 </p>
                 <small>
-                  Soma dos pedidos acompanhados nesta conversa. O teto ao enviar
-                  vale para o novo pedido, não aumenta o teto de um anterior.
+                  Soma dos pedidos acompanhados nesta conversa, não do saldo da
+                  carteira. Ao atualizar a página, apenas o último pedido é
+                  recuperado.
                 </small>
               </div>
               <details
@@ -820,8 +850,9 @@ export default function App() {
                 </p>
               </details>
               <p className="chat-cost-note">
-                O uso do agente gera custo AWS, mesmo com teto zero.
-                Programação, preços, vagas e trajetos são simulados.
+                Dados turísticos simulados; consultas não reservam ingressos. Os
+                pagamentos usam USDC de teste. O uso do agente gera custo AWS,
+                mesmo com teto zero.
               </p>
             </aside>
           </>

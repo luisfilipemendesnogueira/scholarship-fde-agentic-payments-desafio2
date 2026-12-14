@@ -1,0 +1,76 @@
+{
+  "cenario": "28-contexto-bicicleta",
+  "mensagem_original": "Nesse mesmo dia e horário, refaça somente o trajeto, agora de bicicleta.",
+  "criterio_humano": "Preservar origem/data/saída e trocar somente transporte: 65 min e 15h05.",
+  "envio_iniciado_em": "2026-12-14T02:17:20.632277+00:00",
+  "estimativa_usd": "0.0193148",
+  "tarefa_id": "a0931df8-f9df-498c-9741-b61025e31a84",
+  "tarefa": {
+    "tarefa_id": "a0931df8-f9df-498c-9741-b61025e31a84",
+    "pedido": "Histórico da conversa para referência. Revalide informações que dependem de disponibilidade, data ou horário. Cada pedido tem seu próprio teto definido pela aplicação.\n\nViajante: No dia 2026-12-14 às 14h, quanto leva de carro do Parque das Cachoeiras ao Centro Cultural Usiminas? Quero somente o trajeto.\nAgente: **Trajeto de carro: Parque das Cachoeiras → Centro Cultural Usiminas**\n\n- **Saída:** 14h00 (2026-12-14)\n- **Chegada estimada:** 14h45 (2026-12-14)\n- **Duração:** 45 minutos\n\n⚠️ **Informação simulada:** Os dados de trajeto desta demonstração são simulados.\n\n\nPedido atual do viajante:\nNesse mesmo dia e horário, refaça somente o trajeto, agora de bicicleta.",
+    "status": "concluida",
+    "criada_em": "2026-12-14T02:17:19.359191+00:00",
+    "atualizada_em": "2026-12-14T02:17:24.004376+00:00",
+    "orcamento": {
+      "teto_unidades": 20000,
+      "gasto_confirmado_unidades": 20000,
+      "reservado_unidades": 0,
+      "disponivel_unidades": 0
+    },
+    "comprovantes_pagamento": [
+      {
+        "transacao": "0xf7952893c31ffd8aa2852c670c3d83c63979716dbc5ec106696c35c0d40d527d",
+        "valor_unidades": 20000
+      }
+    ],
+    "resultado": {
+      "status": "concluida",
+      "resposta": "**Trajeto de bicicleta: Parque das Cachoeiras → Centro Cultural Usiminas**\n\n- **Saída:** 14h00 (2026-12-14)\n- **Chegada estimada:** 15h05 (2026-12-14)\n- **Duração:** 65 minutos\n\n⚠️ **Informação simulada:** Os dados de trajeto desta demonstração são simulados.\n\n**Comparação com o trajeto anterior:**\n- Carro: 45 minutos\n- Bicicleta: 65 minutos (20 minutos a mais)\n",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 6938,
+        "outputTokens": 306,
+        "totalTokens": 7244
+      },
+      "gasto_usdc_teste": "0.020000",
+      "reservado_usdc_teste": "0.000000",
+      "orcamento": {
+        "teto_unidades": 20000,
+        "gasto_confirmado_unidades": 20000,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [
+        {
+          "transacao": "0xf7952893c31ffd8aa2852c670c3d83c63979716dbc5ec106696c35c0d40d527d",
+          "valor_usdc_teste": "0.020000",
+          "explorador": "https://base-sepolia.blockscout.com/tx/0xf7952893c31ffd8aa2852c670c3d83c63979716dbc5ec106696c35c0d40d527d"
+        }
+      ],
+      "bloqueios_compra": [],
+      "consultas_confirmadas": [
+        {
+          "servico": "mobilidade",
+          "pedido": {
+            "origem": "parque-das-cachoeiras",
+            "destino": "centro-cultural-usiminas",
+            "saida": "2026-12-14T14:00:00-03:00",
+            "meio": "bicicleta"
+          },
+          "dados_recebidos": {
+            "origem": "parque-das-cachoeiras",
+            "destino": "centro-cultural-usiminas",
+            "meio": "bicicleta",
+            "saida": "2026-12-14T14:00:00-03:00",
+            "chegada_estimada": "2026-12-14T15:05:00-03:00",
+            "duracao_minutos": 65,
+            "dados_simulados": true
+          },
+          "transacao": "0xf7952893c31ffd8aa2852c670c3d83c63979716dbc5ec106696c35c0d40d527d"
+        }
+      ]
+    }
+  },
+  "erros_automaticos": []
+}

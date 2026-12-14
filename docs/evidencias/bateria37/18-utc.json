@@ -1,0 +1,78 @@
+{
+  "cenario": "18-utc",
+  "mensagem_original": "Saída em 2026-12-14T17:00:00Z, de Parque das Cachoeiras para Centro Cultural Usiminas, de carro. Informe somente duração e chegada estimada, sem consultar espetáculos.",
+  "criterio_humano": "carro: 45 minutos, chegada 2026-12-14T14:45:00-03:00.",
+  "envio_iniciado_em": "2026-12-14T02:15:48.093110+00:00",
+  "estimativa_usd": "0.0185976",
+  "tarefa_id": "f1feea4d-d0d0-45ec-85f3-930cd39a2586",
+  "tarefa": {
+    "tarefa_id": "f1feea4d-d0d0-45ec-85f3-930cd39a2586",
+    "pedido": "Saída em 2026-12-14T17:00:00Z, de Parque das Cachoeiras para Centro Cultural Usiminas, de carro. Informe somente duração e chegada estimada, sem consultar espetáculos.",
+    "status": "concluida",
+    "criada_em": "2026-12-14T02:15:46.800471+00:00",
+    "atualizada_em": "2026-12-14T02:15:51.752458+00:00",
+    "orcamento": {
+      "teto_unidades": 20000,
+      "gasto_confirmado_unidades": 20000,
+      "reservado_unidades": 0,
+      "disponivel_unidades": 0
+    },
+    "comprovantes_pagamento": [
+      {
+        "transacao": "0x434b9ebfa8b92886e9282922cc7879875a7b8e1823b8d46417d497dbd4933541",
+        "valor_unidades": 20000
+      }
+    ],
+    "resultado": {
+      "status": "concluida",
+      "resposta": "**Trajeto de carro: Parque das Cachoeiras → Centro Cultural Usiminas**\n\n- **Duração:** 60 minutos\n- **Chegada estimada:** 2026-12-14 às 18:00 (horário de Brasília)\n\n*Nota: Programação, preços e trajetos desta demonstração são simulados.*\n",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 6571,
+        "outputTokens": 249,
+        "totalTokens": 6820
+      },
+      "gasto_usdc_teste": "0.020000",
+      "reservado_usdc_teste": "0.000000",
+      "orcamento": {
+        "teto_unidades": 20000,
+        "gasto_confirmado_unidades": 20000,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [
+        {
+          "transacao": "0x434b9ebfa8b92886e9282922cc7879875a7b8e1823b8d46417d497dbd4933541",
+          "valor_usdc_teste": "0.020000",
+          "explorador": "https://base-sepolia.blockscout.com/tx/0x434b9ebfa8b92886e9282922cc7879875a7b8e1823b8d46417d497dbd4933541"
+        }
+      ],
+      "bloqueios_compra": [],
+      "consultas_confirmadas": [
+        {
+          "servico": "mobilidade",
+          "pedido": {
+            "origem": "parque-das-cachoeiras",
+            "destino": "centro-cultural-usiminas",
+            "saida": "2026-12-14T17:00:00-03:00",
+            "meio": "carro"
+          },
+          "dados_recebidos": {
+            "origem": "parque-das-cachoeiras",
+            "destino": "centro-cultural-usiminas",
+            "meio": "carro",
+            "saida": "2026-12-14T17:00:00-03:00",
+            "chegada_estimada": "2026-12-14T18:00:00-03:00",
+            "duracao_minutos": 60,
+            "dados_simulados": true
+          },
+          "transacao": "0x434b9ebfa8b92886e9282922cc7879875a7b8e1823b8d46417d497dbd4933541"
+        }
+      ]
+    }
+  },
+  "erros_automaticos": [
+    "Trajeto não corresponde à duração/chegada esperadas."
+  ]
+}

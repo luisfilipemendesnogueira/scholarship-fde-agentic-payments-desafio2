@@ -5,6 +5,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from seller.mobilidade import TEMPOS_BASE
+
 
 class Oferta(BaseModel):
     id: str
@@ -18,6 +20,7 @@ class Oferta(BaseModel):
     atualizacao: str
     dados_simulados: bool = True
     disponivel: bool = False
+    trajetos: tuple[tuple[str, str], ...] = ()
 
 
 class CatalogoOfertas(BaseModel):
@@ -51,6 +54,7 @@ OFERTAS: tuple[Oferta, ...] = (
     ),
     Oferta(
         id="mobilidade",
+        trajetos=tuple(TEMPOS_BASE),
         nome="Tempo de trajeto",
         metodo="GET",
         rota="/mobilidade/tempo-de-trajeto",

@@ -13,11 +13,22 @@ from buyer.tests.test_compras_por_tarefa import transporte_simulado
 from buyer.tests.test_pagamento import ChaveSimulada
 
 
-@pytest.mark.parametrize(("teto", "gasto"), [(0, 0), (30_000, 30_000), (50_000, 50_000)])
+@pytest.mark.parametrize(
+    ("teto", "gasto", "pedido", "inviavel"),
+    [
+        (0, 0, "Pedido de demonstração", False),
+        (30_000, 30_000, "Pedido de demonstração", False),
+        (50_000, 50_000, "Pedido de demonstração", False),
+        (50_000, 50_000, "Somos nove pessoas, limite R$ 300.", True),
+        (50_000, 50_000, "Somos quatro pessoas, limite R$ 127.", True),
+    ],
+)
 def test_executor_real_com_modelo_e_transportes_simulados(
     monkeypatch: pytest.MonkeyPatch,
     teto: int,
     gasto: int,
+    pedido: str,
+    inviavel: bool,
 ) -> None:
     modelo = ModeloSimulado(
         [
@@ -31,7 +42,7 @@ def test_executor_real_com_modelo_e_transportes_simulados(
                     "meio": "bicicleta",
                 },
             },
-            {"texto": "Resposta simulada; orçamento controlado pelo backend."},
+            {"texto": "Recomendo 16h30. São 8 vagas para 9 pessoas e cabem no limite de R$127."},
         ]
     )
     cliente_modelo = Mock()
@@ -67,11 +78,14 @@ def test_executor_real_com_modelo_e_transportes_simulados(
     monkeypatch.setenv("SELLER_URL", "https://seller.example")
     orcamento = Orcamento(teto)
     resultado = execucao.executar_pedido(
-        "Pedido de demonstração",
+        pedido,
         orcamento,
         role_pagamento_arn="arn:aws:iam::123456789012:role/pagamento",
     )
     assert resultado["status"] == "concluida"
+    if inviavel:
+        assert "Nenhuma sessão atende" in resultado["resposta"]
+        assert "Recomendo 16h30" not in resultado["resposta"]
     assert orcamento.estado()["gasto_confirmado_unidades"] == gasto
     assert orcamento.estado()["reservado_unidades"] == 0
     assert all(req.url.host == "seller.example" for req in requisicoes)

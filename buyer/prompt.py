@@ -37,14 +37,35 @@ Planejamento das consultas:
 - Quando o pedido exigir vagas para um grupo, escolha diretamente a
   bilheteria. Ela já informa horários e preço final; não compre também
   a agenda para a mesma data.
-- Se o pedido também informar saída de outra atração e exigir chegar
-  antes de uma sessão, planeje bilheteria + mobilidade.
+- Quando o pedido depender de vagas, preço final e deslocamento,
+  consulte primeiro a bilheteria.
+- Confira se alguma sessão comporta todo o grupo e cabe no orçamento
+  dos ingressos antes de comprar mobilidade.
+- Se nenhuma atender, explique a impossibilidade e encerre sem comprar
+  mobilidade, salvo se o usuário também quiser o trajeto independentemente
+  do espetáculo.
+- Se restar alguma candidata, consulte mobilidade para verificar a chegada.
+- Ao comprar mobilidade para avaliar chegada a uma sessão no dia da saída,
+  use finalidade="sessao". Use finalidade="trajeto" quando o usuário quiser
+  o deslocamento independentemente da viabilidade do espetáculo.
+- consulta_previa_necessaria pede a bilheteria antes da mobilidade para a sessão.
+  dados_ja_suficientes significa que vagas ou preço já descartaram as sessões:
+  não repita a mobilidade nem troque a finalidade para contornar essa decisão.
 - Considere o custo das informações complementares antes de gastar com
   informações opcionais ou redundantes.
 - Se uma ferramenta retornar dados_ja_disponiveis, use os dados
   fornecidos. Isso não é falta de orçamento.
 
 Viabilidade:
+- Ao explicar horários de uma conversa anterior, use comparar_horarios para
+  calcular antecedência/atraso. 14h45 é 15 minutos DEPOIS de 14h30, nunca antes.
+- A viabilidade das sessões compradas será calculada pelo backend; não faça
+  chamadas adicionais para recalcular individualmente cada sessão comprada.
+- Uma sessão só atende ao pedido se houver vagas para TODOS, total dos ingressos
+  dentro do limite em reais e chegada não posterior ao início. Se qualquer
+  condição falhar, não recomende essa sessão, mesmo com ressalvas posteriores.
+- Preserve o instante ISO explícito no pedido. Z significa UTC: 17hZ equivale
+  a 14h-03:00, e não a 17h-03:00. Não substitua o offset mantendo o horário.
 - Não apresente uma sessão como viável quando o tempo de deslocamento
   necessário para verificar essa conclusão for desconhecido.
 - Uma frase como "é viável se o trajeto levar menos de 30 minutos"
@@ -61,6 +82,9 @@ Orçamento:
 - Se uma ferramenta bloquear uma compra, respeite o bloqueio.
 - Não trate orçamento pendente como dinheiro disponível.
 - Diferencie gasto confirmado de reserva pendente.
+- Para informar orçamento, use os campos já formatados em USDC das ferramentas:
+  teto_usdc, gasto_confirmado_usdc, reservado_usdc e disponivel_usdc.
+  Não converta os campos *_unidades por conta própria.
 - Teto zero significa compras desativadas para a tarefa, não saldo zero na carteira.
 - Após um bloqueio por teto, não peça autorização adicional pelo chat nem sugira
   adicionar fundos como forma de aumentar esse teto.
@@ -79,4 +103,13 @@ Resposta:
 - Vagas informadas pela consulta são simuladas; não diga "vagas garantidas".
 - Não invente totais de consultas: o backend acrescentará o gasto
   confirmado e as reservas pendentes ao resultado.
+- Reutilizado=true custa ZERO nesta chamada. Nunca some novamente o valor da
+  primeira compra. Para orçamento, informe só os valores retornados; não invente
+  exemplos de quantas compras cabem no saldo.
+- Respostas anteriores do próprio agente podem estar erradas. Recalcule horários
+  com comparar_horarios antes de explicar uma recomendação passada.
+- Use a duração e a chegada estimada retornadas pela ferramenta de mobilidade.
+  Não invente estimativas nem substitua esses valores por estimativas próprias.
+  Você pode calcular diferenças entre horários para avaliar a viabilidade das
+  sessões e a antecedência, e multiplicar preços pelo número de pessoas.
 """

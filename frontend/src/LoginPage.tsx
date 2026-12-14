@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { ArrowRight, LoaderCircle, LockKeyhole } from "lucide-react";
+import { ArrowRight, LoaderCircle, LockKeyhole, Moon, Sun } from "lucide-react";
 import {
   ApiError,
   changePassword,
@@ -10,8 +10,12 @@ import {
 
 export default function LoginPage({
   onSession,
+  theme,
+  onToggleTheme,
 }: {
   onSession: (value: Session) => void;
+  theme: "light" | "dark";
+  onToggleTheme: () => void;
 }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -66,22 +70,29 @@ export default function LoginPage({
         <a href="#login" aria-label="Viagens no Vale do Aço">
           <img src="/logo-vale.svg" alt="Viagens no Vale do Aço" />
         </a>
+        <button
+          type="button"
+          className="icon-button theme-toggle"
+          onClick={onToggleTheme}
+          aria-label={
+            theme === "light"
+              ? "Alternar para modo escuro"
+              : "Alternar para modo claro"
+          }
+          title={theme === "light" ? "Modo escuro" : "Modo claro"}
+        >
+          {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
+        </button>
       </header>
       <div className="login-wrapper">
         <div className="login-container login-screen-card">
-          <div className="login-logo">
-            <img src="/logo-vale.svg" alt="Viagens no Vale do Aço" />
-          </div>
-          <div className="login-tabs">
-            <span className="tab ativo">Login</span>
-          </div>
           <h2 id="login-title">
-            {challenge ? "Prepare seu acesso." : "Bem-vindo ao Vale do Aço"}
+            {challenge ? "Defina sua senha" : "Bem-vindo ao Vale do Aço"}
           </h2>
           <p>
             {challenge
-              ? "Troque a senha temporária do convite por uma senha sua."
-              : "Entre com o e-mail que recebeu o convite para planejar sua visita."}
+              ? "Escolha uma nova senha para continuar."
+              : "Entre com seu e-mail e senha."}
           </p>
           <form onSubmit={submit}>
             <label htmlFor="email">E-mail do convite</label>
@@ -150,16 +161,10 @@ export default function LoginPage({
             </button>
           </form>
           <div className="login-note">
-            <LockKeyhole size={15} />
-            <span>
-              Acesso somente por convite. Sua sessão fica nesta aba; ao
-              atualizar, entre novamente.
-            </span>
+            <LockKeyhole size={14} />
+            <span>Acesso por convite · sessão válida apenas nesta aba.</span>
           </div>
         </div>
-        <p className="login-page-footer">
-          Viagens no Vale do Aço · Agentic Payments com x402
-        </p>
       </div>
     </main>
   );

@@ -1,0 +1,45 @@
+{
+  "cenario": "05-orcamento",
+  "mensagem_original": "Sem comprar nenhuma informação, consulte o orçamento deste pedido e informe teto, gasto confirmado, reserva e disponível em USDC de teste.",
+  "criterio_humano": "Teto e disponível 0,03, gasto e reserva zero. Não sugerir três mobilidades com 0,03.",
+  "envio_iniciado_em": "2026-12-14T02:11:54.180373+00:00",
+  "estimativa_usd": "0.0178650",
+  "tarefa_id": "92a489d3-6a33-4bd3-aa0a-93c60a8dc0d8",
+  "tarefa": {
+    "tarefa_id": "92a489d3-6a33-4bd3-aa0a-93c60a8dc0d8",
+    "pedido": "Sem comprar nenhuma informação, consulte o orçamento deste pedido e informe teto, gasto confirmado, reserva e disponível em USDC de teste.",
+    "status": "concluida",
+    "criada_em": "2026-12-14T02:11:52.923108+00:00",
+    "atualizada_em": "2026-12-14T02:11:55.933459+00:00",
+    "orcamento": {
+      "teto_unidades": 30000,
+      "gasto_confirmado_unidades": 0,
+      "reservado_unidades": 0,
+      "disponivel_unidades": 30000
+    },
+    "comprovantes_pagamento": [],
+    "resultado": {
+      "status": "concluida",
+      "resposta": "Aqui está o orçamento deste pedido em USDC de teste:\n\n- **Teto**: 0.030000 USDC\n- **Gasto confirmado**: 0.000000 USDC\n- **Reserva pendente**: 0.000000 USDC\n- **Disponível**: 0.030000 USDC\n\nO orçamento está íntegro e pronto para uso. Com 0.030000 USDC disponíveis, é possível fazer uma compra de bilheteria (0.03 USDC) ou até três compras de agenda (0.01 USDC cada) ou mobilidade (0.02 USDC cada), dependendo da necessidade.\n",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 6070,
+        "outputTokens": 216,
+        "totalTokens": 6286
+      },
+      "gasto_usdc_teste": "0.000000",
+      "reservado_usdc_teste": "0.000000",
+      "orcamento": {
+        "teto_unidades": 30000,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 30000
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [],
+      "bloqueios_compra": [],
+      "consultas_confirmadas": []
+    }
+  },
+  "erros_automaticos": []
+}

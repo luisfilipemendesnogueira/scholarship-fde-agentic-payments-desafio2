@@ -7,6 +7,10 @@ fonte Inter, fundo #161719, amarelo #ffd000, cartões escuros e botões em degra
 Os estilos de origem estão identificados em `frontend/src/cerebro.css`.
 Destinos e informações do projeto ficam como áreas secundárias da navegação.
 
+O seletor de tema oferece modo claro e escuro; a preferência fica no navegador.
+Somente essa preferência é persistida no `localStorage`, sem credenciais. Todas
+as áreas da aplicação, inclusive destinos, exigem login.
+
 As fotografias são das atrações reais, obtidas do Wikimedia Commons; os créditos,
 licenças e enquadramentos estão disponíveis em `/creditos.html`. Atrações sem
 fotografia identificada mostram um espaço neutro com o nome, sem imagem inventada.
@@ -78,7 +82,7 @@ substitui o cache de consultas ou garante atualidade de vagas e preços.
 O histórico visual completo fica apenas em memória. Depois de atualizar a página,
 é possível acompanhar o último pedido pelo identificador salvo, mas não recuperar
 toda a conversa. “Nova conversa” limpa o contexto local e não dispara compras.
-Navegar nos destinos não envia mensagens; ao escolher uma atração, o texto é
+Após o login, navegar nos destinos não envia mensagens; ao escolher uma atração, o texto é
 preenchido no chat e o teto sugerido é zero.
 
 Senhas, sessão de desafio e access token ficam apenas na memória da aba.
@@ -132,3 +136,13 @@ A CI executa esses checks com `npm ci` e lockfile versionado.
 A validação visual no navegador do usuário e um login real pela interface
 permanecem necessários. Os testes não usaram Chromium ou outro navegador.
 O backend remoto já foi validado pelos [cenários reais do extra 3](evidencias/execucao-remota.md).
+
+## Ajustes de orçamento no buyer
+
+As ferramentas fornecem teto, gasto, reserva e disponível em unidades inteiras
+e também como strings USDC com seis casas decimais, calculadas por `Decimal`.
+O controle financeiro e os registros de bloqueio continuam em unidades inteiras.
+O prompt orienta usar esses valores prontos e os tempos fornecidos pela
+mobilidade, permitindo calcular antecedência, viabilidade e custo do grupo.
+Essas mudanças precisam de novo empacotamento e deploy para valer na AWS;
+os testes remotos anteriores não validam automaticamente essa versão local.

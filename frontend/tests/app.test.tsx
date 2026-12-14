@@ -127,8 +127,7 @@ const posts = () =>
 describe("Planejamento local com backend remoto simulado", () => {
   it("explora e filtra destinos após o login sem chamadas pagas", async () => {
     render(<App />);
-    const user = userEvent.setup();
-    await signIn(user);
+    const user = await signIn();
     await user.click(screen.getByRole("button", { name: "Destinos do Vale" }));
     await user.click(screen.getByRole("button", { name: "Natureza" }));
     expect(
@@ -178,7 +177,10 @@ describe("Planejamento local com backend remoto simulado", () => {
     expect(
       screen.getByRole("link", { name: /0,05 USDC de teste/ }),
     ).toHaveAttribute("href", `https://base-sepolia.blockscout.com/tx/${tx}`);
-    expect(localStorage.length).toBe(0);
+    expect(Object.keys(localStorage)).toEqual(["vale:theme"]);
+    expect(JSON.stringify(localStorage)).not.toContain(
+      "test-access-token-only",
+    );
     expect(sessionStorage.getItem("vale:tarefa:test-user")).toBe(id);
     expect(JSON.stringify(sessionStorage)).not.toContain(
       "test-access-token-only",
@@ -197,7 +199,7 @@ describe("Planejamento local com backend remoto simulado", () => {
     challenge = true;
     render(<App />);
     const user = await signIn();
-    await screen.findByText("Prepare seu acesso.");
+    await screen.findByRole("heading", { name: "Defina sua senha" });
     await user.type(
       screen.getByLabelText("Nova senha", { exact: true }),
       "Nova-senha-123!",
@@ -476,5 +478,27 @@ describe("Planejamento local com backend remoto simulado", () => {
     expect(screen.queryByText(/O total é R\$ 128,00/)).not.toBeInTheDocument();
     expect(posts()).toHaveLength(1);
     expect(sessionStorage.getItem("vale:tarefa:test-user")).toBeNull();
+  });
+  it("salva somente a preferência de tema e a mantém após sair da conta", async () => {
+    render(<App />);
+    const user = userEvent.setup();
+    await user.click(
+      screen.getByRole("button", { name: "Alternar para modo escuro" }),
+    );
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(localStorage.getItem("vale:theme")).toBe("dark");
+    await signIn();
+    await screen.findByText("Conectado");
+    await user.click(screen.getByRole("button", { name: "Sair da conta" }));
+    expect(
+      await screen.findByRole("button", { name: "Entrar no chat" }),
+    ).toBeEnabled();
+    expect(
+      screen.getByRole("button", { name: "Alternar para modo claro" }),
+    ).toBeEnabled();
+    expect(Object.keys(localStorage)).toEqual(["vale:theme"]);
+    expect(JSON.stringify(localStorage)).not.toContain(
+      "test-access-token-only",
+    );
   });
 });

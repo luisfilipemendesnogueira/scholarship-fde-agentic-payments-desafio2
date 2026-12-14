@@ -1,3 +1,5 @@
+from typing import Any
+
 import httpx
 import pytest
 
@@ -8,6 +10,121 @@ from buyer.orcamento import Orcamento
 from buyer.servicos import ServicoPago
 from buyer.tests.test_compras_por_tarefa import transporte_simulado
 from buyer.tests.test_pagamento import ChaveSimulada
+
+
+@pytest.mark.parametrize(
+    "par",
+    [("parque-ipanema", "parque-das-cachoeiras"), ("parque-das-cachoeiras", "parque-ipanema")],
+)
+def test_par_sem_cobertura_nao_assina_nem_reserva(par: tuple[str, str]) -> None:
+    orcamento = Orcamento(50000)
+    requisicoes: list[httpx.Request] = []
+
+    def proibido(*args: Any) -> Any:
+        raise AssertionError("Não pode acessar pagamento fora da cobertura.")
+
+    with httpx.Client(transport=transporte_simulado(requisicoes)) as http:
+        ferramentas = criar_ferramentas(http, orcamento, proibido, proibido)
+        retorno = ferramentas["comprar_mobilidade"](*par, "2026-12-14T14:00:00-03:00", "carro")
+    assert retorno["status"] == "recusado"
+    assert "sem cobertura" in retorno["motivo"]
+    assert orcamento.estado()["reservado_unidades"] == 0
+    assert requisicoes == []
+
+
+def test_ferramenta_recusa_fuso_alterado_antes_de_acessar_http_ou_kms() -> None:
+    def proibido(*args: Any) -> Any:
+        raise AssertionError("Não deveria assinar.")
+
+    with httpx.Client() as http:
+        ferramentas = criar_ferramentas(
+            http, Orcamento(20000), proibido, proibido, pedido="Saída em 2026-12-14T17:00:00Z"
+        )
+        resultado = ferramentas["comprar_mobilidade"](
+            "parque-ipanema", "centro-cultural-usiminas", "2026-12-14T17:00:00-03:00"
+        )
+    assert resultado["status"] == "recusado"
+    assert "14:00:00-03:00" in resultado["motivo"]
+
+
+def test_comparacao_corrige_explicacao_anterior_sem_pagamento() -> None:
+    from buyer.planejamento import finalizar_relato
+
+    def proibido(*args: Any) -> Any:
+        raise AssertionError("Não deveria pagar.")
+
+    comparacoes: list[str] = []
+    orcamento = Orcamento(0)
+    with httpx.Client() as http:
+        ferramentas = criar_ferramentas(
+            http, orcamento, proibido, proibido, comparacoes=comparacoes
+        )
+        comparacao = ferramentas["comparar_horarios"](
+            "2026-12-14T14:45:00-03:00", "2026-12-14T14:30:00-03:00"
+        )
+    resultado = {"resposta": "Chegará 15 minutos antes.", "orcamento": orcamento.estado()}
+    finalizar_relato(resultado, "Por que descartou 14h30?", comparacoes)
+    assert comparacao["antecedencia_minutos"] == -15
+    assert "15 minutos de atraso" in resultado["resposta"]
+    assert "15 minutos antes" not in resultado["resposta"]
+
+
+def test_utc_e_horario_local_equivalente_usam_uma_unica_compra() -> None:
+    chave = ChaveSimulada()
+    orcamento = Orcamento(20000)
+    requisicoes: list[httpx.Request] = []
+
+    def criar_assinador(servico: ServicoPago) -> AssinadorKMS:
+        return AssinadorKMS(
+            chave,
+            orcamento,
+            servico=servico,
+            endereco_esperado=endereco_da_chave_publica(chave.chave_publica()),
+        )
+
+    with httpx.Client(transport=transporte_simulado(requisicoes)) as http:
+        ferramentas = criar_ferramentas(
+            http,
+            orcamento,
+            criar_assinador,
+            lambda *_: None,
+            pedido="Saída em 2026-12-14T17:00:00Z",
+        )
+        comprar = ferramentas["comprar_mobilidade"]
+        primeira = comprar(
+            "parque-das-cachoeiras", "centro-cultural-usiminas", "2026-12-14T17:00:00Z"
+        )
+        segunda = comprar(
+            "parque-das-cachoeiras", "centro-cultural-usiminas", "2026-12-14T14:00:00-03:00"
+        )
+    assert primeira["dados_recebidos"]["duracao_minutos"] == 45
+    assert primeira["dados_recebidos"]["chegada_estimada"] == "2026-12-14T14:45:00-03:00"
+    assert segunda["reutilizado"] is True
+    assert chave.assinaturas == 1
+    assert len(requisicoes) == 2
+
+
+def test_recusa_de_cobertura_nao_vira_falha_de_pagamento_na_resposta() -> None:
+    from buyer.planejamento import finalizar_relato
+
+    def proibido(*args: Any) -> Any:
+        raise AssertionError("Não deveria pagar.")
+
+    orcamento = Orcamento(50000)
+    recusas: list[str] = []
+    with httpx.Client(transport=transporte_simulado([])) as http:
+        ferramentas = criar_ferramentas(http, orcamento, proibido, proibido, recusas=recusas)
+        ferramentas["comprar_mobilidade"](
+            "parque-ipanema", "parque-das-cachoeiras", "2026-12-14T14:00:00-03:00"
+        )
+    resultado = {
+        "resposta": "Houve erro no pagamento, tente de novo.",
+        "orcamento": orcamento.estado(),
+    }
+    finalizar_relato(resultado, "Quanto tempo leva?", [], recusas)
+    assert "sem cobertura" in resultado["resposta"]
+    assert "Houve erro" not in resultado["resposta"]
+    assert orcamento.estado()["reservado_unidades"] == 0
 
 
 @pytest.mark.parametrize(
@@ -326,6 +443,8 @@ def test_consulta_repetida_reutiliza_dado_sem_comprar_novamente() -> None:
     assert primeira["reutilizado"] is False
     assert segunda["reutilizado"] is True
     assert segunda["gasto_nesta_chamada_usdc"] == "0.00"
+    assert primeira["orcamento"]["gasto_confirmado_usdc"] == "0.010000"
+    assert segunda["orcamento"]["gasto_confirmado_usdc"] == "0.010000"
     assert chave.assinaturas == 1
     assert len(requisicoes) == 2
     assert orcamento.estado()["gasto_confirmado_unidades"] == 10_000
@@ -420,3 +539,39 @@ def test_registra_bloqueio_da_mobilidade_antes_de_criar_assinador() -> None:
     assert bloqueios[0]["servico"] == "mobilidade"
     assert bloqueios[0]["valor_solicitado_unidades"] == 20_000
     assert bloqueios[0]["assinatura_solicitada"] is False
+
+
+def test_orcamento_para_modelo_preserva_precisao_gasto_e_reserva() -> None:
+    orcamento = Orcamento(40_001)
+    confirmada = orcamento.reservar(10_000)
+    orcamento.confirmar(confirmada)
+    orcamento.reservar(20_000)
+    estado_original = orcamento.estado()
+    bloqueios: list[dict[str, object]] = []
+
+    def criar_assinador(servico: ServicoPago) -> AssinadorKMS:
+        raise AssertionError("O bloqueio não deve acessar o assinador.")
+
+    def verificar(transacao: str, valor: int) -> None:
+        raise AssertionError("O bloqueio não deve verificar transferência.")
+
+    with httpx.Client(transport=transporte_simulado([])) as http:
+        ferramentas = criar_ferramentas(
+            http, orcamento, criar_assinador, verificar, bloqueios=bloqueios
+        )
+        estado = ferramentas["consultar_orcamento"]()
+        bloqueio = ferramentas["comprar_bilheteria"]("2026-12-14")
+
+    for campo, valor in {
+        "teto_usdc": "0.040001",
+        "gasto_confirmado_usdc": "0.010000",
+        "reservado_usdc": "0.020000",
+        "disponivel_usdc": "0.010001",
+    }.items():
+        assert estado[campo] == valor
+        assert bloqueio["orcamento"][campo] == valor
+    assert bloqueio["status"] == "bloqueado"
+    assert orcamento.estado() == estado_original
+    assert bloqueios[0]["orcamento"] == estado_original
+    for campo, valor_unidades in estado_original.items():
+        assert estado[campo] == valor_unidades

@@ -1,0 +1,76 @@
+{
+  "cenario": "14-ipanema",
+  "mensagem_original": "Saída em 2026-12-14T14:00:00-03:00, de Parque Ipanema para Centro Cultural Usiminas, de carro. Informe somente duração e chegada estimada, sem consultar espetáculos.",
+  "criterio_humano": "carro: 15 minutos, chegada 2026-12-14T14:15:00-03:00.",
+  "envio_iniciado_em": "2026-12-14T02:13:21.860706+00:00",
+  "estimativa_usd": "0.0184447",
+  "tarefa_id": "893761a1-a05b-4d8a-9d2b-913b7b91e6cd",
+  "tarefa": {
+    "tarefa_id": "893761a1-a05b-4d8a-9d2b-913b7b91e6cd",
+    "pedido": "Saída em 2026-12-14T14:00:00-03:00, de Parque Ipanema para Centro Cultural Usiminas, de carro. Informe somente duração e chegada estimada, sem consultar espetáculos.",
+    "status": "concluida",
+    "criada_em": "2026-12-14T02:13:20.680041+00:00",
+    "atualizada_em": "2026-12-14T02:13:25.046061+00:00",
+    "orcamento": {
+      "teto_unidades": 20000,
+      "gasto_confirmado_unidades": 20000,
+      "reservado_unidades": 0,
+      "disponivel_unidades": 0
+    },
+    "comprovantes_pagamento": [
+      {
+        "transacao": "0xb08f504c050823636afc5c662d98e51875cae48a97a0a45a777f49cace476636",
+        "valor_unidades": 20000
+      }
+    ],
+    "resultado": {
+      "status": "concluida",
+      "resposta": "**Trajeto de carro: Parque Ipanema → Centro Cultural Usiminas**\n\n- **Duração:** 15 minutos\n- **Chegada estimada:** 2026-12-14 às 14h15 (horário de Brasília)\n\n*Nota: Programação, preços e trajetos desta demonstração são simulados.*\n",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 6547,
+        "outputTokens": 226,
+        "totalTokens": 6773
+      },
+      "gasto_usdc_teste": "0.020000",
+      "reservado_usdc_teste": "0.000000",
+      "orcamento": {
+        "teto_unidades": 20000,
+        "gasto_confirmado_unidades": 20000,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [
+        {
+          "transacao": "0xb08f504c050823636afc5c662d98e51875cae48a97a0a45a777f49cace476636",
+          "valor_usdc_teste": "0.020000",
+          "explorador": "https://base-sepolia.blockscout.com/tx/0xb08f504c050823636afc5c662d98e51875cae48a97a0a45a777f49cace476636"
+        }
+      ],
+      "bloqueios_compra": [],
+      "consultas_confirmadas": [
+        {
+          "servico": "mobilidade",
+          "pedido": {
+            "origem": "parque-ipanema",
+            "destino": "centro-cultural-usiminas",
+            "saida": "2026-12-14T14:00:00-03:00",
+            "meio": "carro"
+          },
+          "dados_recebidos": {
+            "origem": "parque-ipanema",
+            "destino": "centro-cultural-usiminas",
+            "meio": "carro",
+            "saida": "2026-12-14T14:00:00-03:00",
+            "chegada_estimada": "2026-12-14T14:15:00-03:00",
+            "duracao_minutos": 15,
+            "dados_simulados": true
+          },
+          "transacao": "0xb08f504c050823636afc5c662d98e51875cae48a97a0a45a777f49cace476636"
+        }
+      ]
+    }
+  },
+  "erros_automaticos": []
+}

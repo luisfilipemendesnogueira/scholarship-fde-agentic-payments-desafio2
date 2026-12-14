@@ -9,6 +9,7 @@ from strands.agent.conversation_manager import NullConversationManager
 from strands.models.model import Model
 from strands.tools.decorator import DecoratedFunctionTool
 
+from buyer.horarios import normalizar_instantes
 from buyer.orcamento import OrcamentoDaTarefa
 from buyer.prompt import PROMPT_SISTEMA
 
@@ -42,7 +43,7 @@ def executar_agente(
         raise ValueError("O pedido não pode estar vazio.")
 
     resultado = agente(
-        pedido,
+        normalizar_instantes(pedido),
         limits={
             "turns": 6,
             "total_tokens": 30_000,

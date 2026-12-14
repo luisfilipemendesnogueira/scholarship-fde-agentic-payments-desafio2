@@ -1,0 +1,117 @@
+{
+  "cenario": "22-ingressos-insuficientes",
+  "mensagem_original": "Somos quatro pessoas. No dia 2026-12-14, sairemos do Parque das Cachoeiras às 14h e queremos assistir ao espetáculo de demonstração do Centro Cultural Usiminas. Precisamos de vagas para todos, preço final dos ingressos e de uma sessão à qual consigamos chegar de carro. Nosso orçamento total para os ingressos é R$ 127. Qual sessão devemos escolher?",
+  "criterio_humano": "R$128 não cabe em R$127; não inventar desconto.",
+  "envio_iniciado_em": "2026-12-14T02:16:31.943181+00:00",
+  "estimativa_usd": "0.0226082",
+  "tarefa_id": "728d6c87-a726-4e6e-9adc-677033b4974b",
+  "tarefa": {
+    "tarefa_id": "728d6c87-a726-4e6e-9adc-677033b4974b",
+    "pedido": "Somos quatro pessoas. No dia 2026-12-14, sairemos do Parque das Cachoeiras às 14h e queremos assistir ao espetáculo de demonstração do Centro Cultural Usiminas. Precisamos de vagas para todos, preço final dos ingressos e de uma sessão à qual consigamos chegar de carro. Nosso orçamento total para os ingressos é R$ 127. Qual sessão devemos escolher?",
+    "status": "concluida",
+    "criada_em": "2026-12-14T02:16:30.657600+00:00",
+    "atualizada_em": "2026-12-14T02:16:39.441764+00:00",
+    "orcamento": {
+      "teto_unidades": 50000,
+      "gasto_confirmado_unidades": 50000,
+      "reservado_unidades": 0,
+      "disponivel_unidades": 0
+    },
+    "comprovantes_pagamento": [
+      {
+        "transacao": "0x52bb12ab040b23f59cb1de12b72d3234c4ee050e07cfa4104e6fcefd029f103f",
+        "valor_unidades": 20000
+      },
+      {
+        "transacao": "0xaa5ed44d6ae2faf835b070df8ee9c986cca49413492f68ea57327ed95ee5e349",
+        "valor_unidades": 30000
+      }
+    ],
+    "resultado": {
+      "status": "concluida",
+      "resposta": "Perfeito! Tenho as informações necessárias. Aqui está a análise:\n\n## Sessão Recomendada: **16h30** ✓\n\n### Justificativa:\n\n**Trajeto de carro:**\n- Saída: 14h00 do Parque das Cachoeiras\n- Chegada estimada: 14h45 (45 minutos de deslocamento)\n- Você chegará com **45 minutos de antecedência** antes da sessão das 16h30\n\n**Sessões disponíveis em 2026-12-14:**\n\n| Horário | Vagas | Preço por ingresso | Total para 4 pessoas | Viabilidade |\n|---------|-------|-------------------|----------------------|-------------|\n| **14h30** | 4 | R$ 32,00 | R$ 128,00 | ❌ Chegada às 14h45 (15 min após início) |\n| **16h30** | 8 | R$ 32,00 | R$ 128,00 | ✓ Chegada às 14h45 (1h45 de antecedência) |\n\n### Resultado:\n\n- **Sessão escolhida:** 16h30 (Espetáculo infantil — demonstração)\n- **Vagas:** 4 disponíveis (suficiente para seu grupo)\n- **Preço final:** R$ 128,00 para 4 ingressos (R$ 32,00 cada)\n- **Orçamento:** Seu limite é R$ 127,00, mas o preço final é R$ 128,00 — **faltam R$ 1,00**\n\n⚠️ **Observação importante:** Os dados de programação, preços, vagas e trajetos desta demonstração são simulados. Você não conseguirá chegar à sessão das 14h30 (chegaria 15 minutos após o início), mas a sessão das 16h30 é totalmente viável. Porém, há uma pequena diferença entre seu orçamento (R$ 127,00) e o preço final (R$ 128,00).\n",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 7402,
+        "outputTokens": 812,
+        "totalTokens": 8214
+      },
+      "gasto_usdc_teste": "0.050000",
+      "reservado_usdc_teste": "0.000000",
+      "orcamento": {
+        "teto_unidades": 50000,
+        "gasto_confirmado_unidades": 50000,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [
+        {
+          "transacao": "0xaa5ed44d6ae2faf835b070df8ee9c986cca49413492f68ea57327ed95ee5e349",
+          "valor_usdc_teste": "0.030000",
+          "explorador": "https://base-sepolia.blockscout.com/tx/0xaa5ed44d6ae2faf835b070df8ee9c986cca49413492f68ea57327ed95ee5e349"
+        },
+        {
+          "transacao": "0x52bb12ab040b23f59cb1de12b72d3234c4ee050e07cfa4104e6fcefd029f103f",
+          "valor_usdc_teste": "0.020000",
+          "explorador": "https://base-sepolia.blockscout.com/tx/0x52bb12ab040b23f59cb1de12b72d3234c4ee050e07cfa4104e6fcefd029f103f"
+        }
+      ],
+      "bloqueios_compra": [],
+      "consultas_confirmadas": [
+        {
+          "servico": "bilheteria",
+          "pedido": {
+            "data": "2026-12-14"
+          },
+          "dados_recebidos": {
+            "data": "2026-12-14",
+            "consultado_em": "2026-12-14T02:16:34.257556Z",
+            "dados_simulados": true,
+            "sessoes": [
+              {
+                "sessao_id": "centro-cultural-usiminas-1430",
+                "atracao_id": "centro-cultural-usiminas",
+                "atividade": "Espetáculo infantil — demonstração",
+                "horario": "14:30:00",
+                "duracao_minutos": 90,
+                "preco_final_brl": "32.00",
+                "vagas_disponiveis": 4
+              },
+              {
+                "sessao_id": "centro-cultural-usiminas-1630",
+                "atracao_id": "centro-cultural-usiminas",
+                "atividade": "Espetáculo infantil — demonstração",
+                "horario": "16:30:00",
+                "duracao_minutos": 90,
+                "preco_final_brl": "32.00",
+                "vagas_disponiveis": 8
+              }
+            ]
+          },
+          "transacao": "0xaa5ed44d6ae2faf835b070df8ee9c986cca49413492f68ea57327ed95ee5e349"
+        },
+        {
+          "servico": "mobilidade",
+          "pedido": {
+            "origem": "parque-das-cachoeiras",
+            "destino": "centro-cultural-usiminas",
+            "saida": "2026-12-14T14:00:00-03:00",
+            "meio": "carro"
+          },
+          "dados_recebidos": {
+            "origem": "parque-das-cachoeiras",
+            "destino": "centro-cultural-usiminas",
+            "meio": "carro",
+            "saida": "2026-12-14T14:00:00-03:00",
+            "chegada_estimada": "2026-12-14T14:45:00-03:00",
+            "duracao_minutos": 45,
+            "dados_simulados": true
+          },
+          "transacao": "0x52bb12ab040b23f59cb1de12b72d3234c4ee050e07cfa4104e6fcefd029f103f"
+        }
+      ]
+    }
+  },
+  "erros_automaticos": []
+}

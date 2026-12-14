@@ -52,6 +52,12 @@ def transporte_simulado(
     requisicoes: list[httpx.Request],
 ) -> httpx.MockTransport:
     def responder(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/catalogo/ofertas":
+            from seller.ofertas import OFERTAS
+
+            return httpx.Response(
+                200, json={"ofertas": [o.model_dump(mode="json") for o in OFERTAS]}
+            )
         if request.url.path == "/catalogo/atracoes":
             return httpx.Response(
                 200,
@@ -106,6 +112,28 @@ def transporte_simulado(
             ServicoPago.MOBILIDADE: "33",
         }[servico]
 
+        from datetime import date, datetime
+
+        from seller.agenda import consultar_agenda
+        from seller.bilheteria import consultar_bilheteria
+        from seller.mobilidade import consultar_trajeto
+
+        if servico is ServicoPago.MOBILIDADE:
+            dados = consultar_trajeto(
+                request.url.params["origem"],
+                request.url.params["destino"],
+                datetime.fromisoformat(request.url.params["saida"]),
+                request.url.params.get("meio", "carro"),
+            ).model_dump(mode="json")
+        elif servico is ServicoPago.AGENDA:
+            dados = consultar_agenda(date.fromisoformat(request.url.params["data"])).model_dump(
+                mode="json"
+            )
+        else:
+            dados = consultar_bilheteria(date.fromisoformat(request.url.params["data"])).model_dump(
+                mode="json"
+            )
+
         return httpx.Response(
             200,
             headers={
@@ -118,6 +146,7 @@ def transporte_simulado(
                 )
             },
             json={
+                **dados,
                 "servico": servico.name.lower(),
                 "dados_simulados": True,
             },

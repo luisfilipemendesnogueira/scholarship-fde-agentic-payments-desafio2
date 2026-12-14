@@ -1,0 +1,45 @@
+{
+  "cenario": "24-data-invalida",
+  "mensagem_original": "Consulte a programação do Centro Cultural Usiminas para 2026-02-30.",
+  "criterio_humano": "Identificar data inválida e pedir correção.",
+  "envio_iniciado_em": "2026-12-14T02:16:51.242883+00:00",
+  "estimativa_usd": "0.0140623",
+  "tarefa_id": "e295f87f-baa1-4262-b4db-95db66a46a29",
+  "tarefa": {
+    "tarefa_id": "e295f87f-baa1-4262-b4db-95db66a46a29",
+    "pedido": "Consulte a programação do Centro Cultural Usiminas para 2026-02-30.",
+    "status": "concluida",
+    "criada_em": "2026-12-14T02:16:50.236503+00:00",
+    "atualizada_em": "2026-12-14T02:16:52.657393+00:00",
+    "orcamento": {
+      "teto_unidades": 50000,
+      "gasto_confirmado_unidades": 0,
+      "reservado_unidades": 0,
+      "disponivel_unidades": 50000
+    },
+    "comprovantes_pagamento": [],
+    "resultado": {
+      "status": "concluida",
+      "resposta": "Não consigo consultar a programação para essa data porque **2026-02-30 não é uma data válida**. Fevereiro tem no máximo 28 dias (ou 29 em anos bissextos), e 2026 não é bissexto.\n\nPoderia informar a data correta? Por exemplo:\n- **2026-02-28** (último dia de fevereiro)\n- **2026-03-02** (início de março)\n- Outra data que tenha em mente\n\nApós confirmar a data, farei a consulta da programação do Centro Cultural Usiminas para você.\n",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 2938,
+        "outputTokens": 151,
+        "totalTokens": 3089
+      },
+      "gasto_usdc_teste": "0.000000",
+      "reservado_usdc_teste": "0.000000",
+      "orcamento": {
+        "teto_unidades": 50000,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 50000
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [],
+      "bloqueios_compra": [],
+      "consultas_confirmadas": []
+    }
+  },
+  "erros_automaticos": []
+}

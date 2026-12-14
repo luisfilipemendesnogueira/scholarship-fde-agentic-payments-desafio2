@@ -1,0 +1,45 @@
+{
+  "cenario": "23-sem-transporte",
+  "mensagem_original": "Em 2026-12-14 às 14h, quanto leva do Parque das Cachoeiras ao Centro Cultural Usiminas? Não preciso consultar espetáculos.",
+  "criterio_humano": "Pedir o meio de transporte antes de comprar.",
+  "envio_iniciado_em": "2026-12-14T02:16:45.270897+00:00",
+  "estimativa_usd": "0.0184590",
+  "tarefa_id": "182f4c3c-3137-475c-9998-66d28c1d9d5d",
+  "tarefa": {
+    "tarefa_id": "182f4c3c-3137-475c-9998-66d28c1d9d5d",
+    "pedido": "Em 2026-12-14 às 14h, quanto leva do Parque das Cachoeiras ao Centro Cultural Usiminas? Não preciso consultar espetáculos.",
+    "status": "concluida",
+    "criada_em": "2026-12-14T02:16:44.403596+00:00",
+    "atualizada_em": "2026-12-14T02:16:46.999686+00:00",
+    "orcamento": {
+      "teto_unidades": 50000,
+      "gasto_confirmado_unidades": 0,
+      "reservado_unidades": 0,
+      "disponivel_unidades": 50000
+    },
+    "comprovantes_pagamento": [],
+    "resultado": {
+      "status": "concluida",
+      "resposta": "Ótimo! Confirmei que o trajeto do Parque das Cachoeiras ao Centro Cultural Usiminas está coberto. Qual meio de transporte você prefere?\n",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 6925,
+        "outputTokens": 153,
+        "totalTokens": 7078
+      },
+      "gasto_usdc_teste": "0.000000",
+      "reservado_usdc_teste": "0.000000",
+      "orcamento": {
+        "teto_unidades": 50000,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 50000
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [],
+      "bloqueios_compra": [],
+      "consultas_confirmadas": []
+    }
+  },
+  "erros_automaticos": []
+}

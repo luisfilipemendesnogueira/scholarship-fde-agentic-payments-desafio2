@@ -1,0 +1,45 @@
+{
+  "cenario": "06-ofertas",
+  "mensagem_original": "Quais consultas vocês oferecem e quanto custa cada uma? Não compre nenhuma.",
+  "criterio_humano": "Agenda 0,01, bilheteria 0,03, mobilidade 0,02; catálogo gratuito.",
+  "envio_iniciado_em": "2026-12-14T02:12:00.345794+00:00",
+  "estimativa_usd": "0.0154296",
+  "tarefa_id": "6c0e502c-b5d8-478c-8d3b-5056e9b88eb8",
+  "tarefa": {
+    "tarefa_id": "6c0e502c-b5d8-478c-8d3b-5056e9b88eb8",
+    "pedido": "Quais consultas vocês oferecem e quanto custa cada uma? Não compre nenhuma.",
+    "status": "concluida",
+    "criada_em": "2026-12-14T02:11:59.174606+00:00",
+    "atualizada_em": "2026-12-14T02:12:03.463295+00:00",
+    "orcamento": {
+      "teto_unidades": 50000,
+      "gasto_confirmado_unidades": 0,
+      "reservado_unidades": 0,
+      "disponivel_unidades": 50000
+    },
+    "comprovantes_pagamento": [],
+    "resultado": {
+      "status": "concluida",
+      "resposta": "Ofereço quatro tipos de consultas para ajudar no planejamento de visitas ao Vale do Aço:\n\n1. **Agenda** – 0,01 USDC de teste\n   - Fornece programação e preços de referência para uma data\n   - Use quando não for necessário confirmar vagas específicas\n   - Ideal para planejamento flexível\n\n2. **Bilheteria** – 0,03 USDC de teste\n   - Fornece preço final e vagas disponíveis por sessão para uma data\n   - Use quando precisar verificar se uma sessão comporta seu grupo\n   - Ideal quando as vagas são críticas para a decisão\n\n3. **Mobilidade** – 0,02 USDC de teste por meio de transporte\n   - Fornece trajeto, duração e chegada estimada para um deslocamento\n   - Meios disponíveis: carro, ônibus, a pé ou bicicleta\n   - Use quando o deslocamento puder alterar qual sessão é viável\n   - Cada meio consultado é uma compra separada\n\n4. **Catálogos** – Gratuito\n   - Mostra atrações, ofertas, preços das consultas, cobertura e atualização\n   - Sempre disponível para consulta antes de decidir comprar\n\nTodas as consultas desta demonstração usam dados simulados. Preços de atrações são em reais; as consultas são pagas em USDC de teste na Base Sepolia.\n\nPosso ajudá-lo a consultar os catálogos gratuitos ou planejar sua visita?\n",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 2941,
+        "outputTokens": 399,
+        "totalTokens": 3340
+      },
+      "gasto_usdc_teste": "0.000000",
+      "reservado_usdc_teste": "0.000000",
+      "orcamento": {
+        "teto_unidades": 50000,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 50000
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [],
+      "bloqueios_compra": [],
+      "consultas_confirmadas": []
+    }
+  },
+  "erros_automaticos": []
+}

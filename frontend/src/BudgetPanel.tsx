@@ -20,11 +20,10 @@ export default function BudgetPanel({
     <aside className="budget panel" aria-label="Orçamento das consultas">
       <div className="panel-title">
         <span className="icon-box">
-          <Wallet size={20} />
+          <Wallet size={18} />
         </span>
         <h3>Orçamento do pedido</h3>
       </div>
-      <p>O limite vale para um pedido por vez.</p>
       <div className="budget-total">
         <span>{task ? "Teto do último pedido" : "Teto selecionado"}</span>
         <strong>
@@ -65,10 +64,9 @@ export default function BudgetPanel({
         <p role="status">Aguardando o orçamento confirmado pelo servidor.</p>
       )}
       <div className="budget-note">
-        <ShieldCheck size={18} />
+        <ShieldCheck size={16} />
         <p>
-          O agente não pode aumentar seu teto. Autorizações no pedido também não
-          o alteram.
+          O teto deste pedido é fixo. Autorizações pelo chat não o aumentam.
         </p>
       </div>
       {reserved > 0 && (

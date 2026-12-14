@@ -40,7 +40,7 @@ export default function Destinations({
   };
   return (
     <section id="destinos" className="container secao-locais">
-      <h2 className="titulo-secao">Atrações do Vale do Aço:</h2>
+      <h2 className="titulo-secao">Destinos no Vale do Aço</h2>
       <div className="category-filter" aria-label="Filtrar destinos">
         {["Todos", "Natureza", "Cultura", "Lazer"].map((item) => (
           <button

@@ -13,8 +13,28 @@ from strands.tools.decorator import DecoratedFunctionTool
 from buyer.assinatura import AssinadorKMS
 from buyer.compra import comprar_recurso
 from buyer.configuracao import url_do_seller
+from buyer.horarios import FUSO, descrever_margem, diferenca_minutos, validar_instante
 from buyer.orcamento import OrcamentoDaTarefa
+from buyer.planejamento import bilheteria_descarta_todas, restricoes
 from buyer.servicos import ServicoPago
+
+
+def _orcamento_formatado(estado: dict[str, int]) -> dict[str, int | str]:
+    """Acrescenta valores exatos em USDC sem alterar as unidades do controle."""
+    return {
+        **estado,
+        **{
+            campo.removesuffix("_unidades") + "_usdc": format(
+                Decimal(estado[campo]) / Decimal(1_000_000), ".6f"
+            )
+            for campo in (
+                "teto_unidades",
+                "gasto_confirmado_unidades",
+                "reservado_unidades",
+                "disponivel_unidades",
+            )
+        },
+    }
 
 
 def criar_ferramentas(
@@ -25,6 +45,9 @@ def criar_ferramentas(
     *,
     bloqueios: list[dict[str, Any]] | None = None,
     consultas: list[dict[str, Any]] | None = None,
+    pedido: str = "",
+    comparacoes: list[str] | None = None,
+    recusas: list[str] | None = None,
 ) -> dict[str, DecoratedFunctionTool[..., dict[str, Any]]]:
     cache: dict[
         tuple[ServicoPago, tuple[tuple[str, str], ...]],
@@ -32,6 +55,31 @@ def criar_ferramentas(
     ] = {}
     lock = Lock()
     referencias_atracoes: tuple[tuple[str, str], ...] | None = None
+    trajetos: set[frozenset[str]] | None = None
+
+    def recusar(motivo: str) -> dict[str, Any]:
+        if recusas is not None:
+            recusas.append(motivo)
+        return {"status": "recusado", "motivo": motivo}
+
+    def validar_cobertura(origem: str, destino: str) -> None:
+        nonlocal trajetos
+        if origem == destino:
+            return
+        if trajetos is None:
+            resposta = http.get(url_do_seller("/catalogo/ofertas"), follow_redirects=False)
+            resposta.raise_for_status()
+            trajetos = {
+                frozenset(par)
+                for oferta in resposta.json()["ofertas"]
+                if oferta["id"] == "mobilidade"
+                for par in oferta.get("trajetos", [])
+                if len(par) == 2 and all(isinstance(item, str) for item in par)
+            }
+        if frozenset((origem, destino)) not in trajetos:
+            raise ValueError(
+                "Trajeto sem cobertura confirmada no catálogo gratuito. Não houve compra."
+            )
 
     def resolver_atracao(entrada: str) -> str:
         nonlocal referencias_atracoes
@@ -75,7 +123,7 @@ def criar_ferramentas(
                         **cache[identificador],
                         "reutilizado": True,
                         "gasto_nesta_chamada_usdc": "0.00",
-                        "orcamento": orcamento.estado(),
+                        "orcamento": _orcamento_formatado(orcamento.estado()),
                     }
 
                 if servico is ServicoPago.AGENDA:
@@ -97,7 +145,7 @@ def criar_ferramentas(
                             ),
                             "dados_recebidos": cache[consulta_bilheteria]["dados_recebidos"],
                             "gasto_nesta_chamada_usdc": "0.00",
-                            "orcamento": orcamento.estado(),
+                            "orcamento": _orcamento_formatado(orcamento.estado()),
                         }
 
                 estado = orcamento.estado()
@@ -117,7 +165,7 @@ def criar_ferramentas(
                     return {
                         "status": "bloqueado",
                         "motivo": "Teto insuficiente para esta consulta.",
-                        "orcamento": estado,
+                        "orcamento": _orcamento_formatado(estado),
                     }
 
                 assinador = criar_assinador(servico)
@@ -145,14 +193,14 @@ def criar_ferramentas(
                     **resultado,
                     "reutilizado": False,
                     "gasto_nesta_chamada_usdc": resultado["gasto_usdc_teste"],
-                    "orcamento": orcamento.estado(),
+                    "orcamento": _orcamento_formatado(orcamento.estado()),
                 }
 
         except ValueError as erro:
             return {
                 "status": "recusado",
                 "motivo": str(erro),
-                "orcamento": orcamento.estado(),
+                "orcamento": _orcamento_formatado(orcamento.estado()),
             }
 
     def comprar_por_data(
@@ -200,15 +248,7 @@ def criar_ferramentas(
 
         Mostra gastos confirmados, reservas e saldo disponível.
         """
-        estado = orcamento.estado()
-
-        return {
-            **estado,
-            "disponivel_usdc": format(
-                Decimal(estado["disponivel_unidades"]) / Decimal(1_000_000),
-                ".6f",
-            ),
-        }
+        return _orcamento_formatado(orcamento.estado())
 
     @tool
     def comprar_agenda(data_visita: str) -> dict[str, Any]:
@@ -240,6 +280,7 @@ def criar_ferramentas(
         destino: str,
         saida: str,
         meio: Literal["carro", "onibus", "a_pe", "bicicleta"] = "carro",
+        finalidade: Literal["trajeto", "sessao"] = "trajeto",
     ) -> dict[str, Any]:
         """Compra um trajeto para um meio de transporte por 0,02 USDC de teste.
 
@@ -253,12 +294,13 @@ def criar_ferramentas(
             destino: Identificador ou nome exato da atração no catálogo gratuito.
             saida: Data e hora com fuso, como 2026-12-14T14:00:00-03:00.
             meio: carro, onibus, a_pe (a pé) ou bicicleta.
+            finalidade: sessao para avaliar chegada ao espetáculo no dia da saída;
+                trajeto quando o deslocamento for desejado independentemente.
         """
         if meio not in ("carro", "onibus", "a_pe", "bicicleta"):
-            return {
-                "status": "recusado",
-                "motivo": "Meio de transporte não suportado.",
-            }
+            return recusar("Meio de transporte não suportado.")
+        if finalidade not in ("trajeto", "sessao"):
+            return recusar("Finalidade de consulta não suportada.")
 
         try:
             horario = datetime.fromisoformat(saida)
@@ -266,30 +308,85 @@ def criar_ferramentas(
             if horario.tzinfo is None or horario.utcoffset() is None:
                 raise ValueError("Horário sem fuso.")
 
-        except ValueError:
-            return {
-                "status": "recusado",
-                "motivo": "Informe data e hora de saída com fuso.",
-            }
+            validar_instante(horario, pedido)
+
+        except ValueError as erro:
+            return recusar(f"Informe data e hora de saída com fuso. {erro}")
 
         try:
             origem_id = resolver_atracao(origem)
             destino_id = resolver_atracao(destino)
+            validar_cobertura(origem_id, destino_id)
         except ValueError as erro:
-            return {
-                "status": "recusado",
-                "motivo": str(erro),
-            }
+            return recusar(str(erro))
+
+        if finalidade == "sessao":
+            data_visita = horario.astimezone(FUSO).date().isoformat()
+            with lock:
+                bilheteria = cache.get((ServicoPago.BILHETERIA, (("data", data_visita),)))
+            if bilheteria is None:
+                return {
+                    "status": "consulta_previa_necessaria",
+                    "motivo": (
+                        "Consulte primeiro a bilheteria desta data para avaliar "
+                        "vagas e preço antes de comprar mobilidade para a sessão."
+                    ),
+                    "gasto_nesta_chamada_usdc": "0.00",
+                    "orcamento": _orcamento_formatado(orcamento.estado()),
+                }
+
+            pessoas, limite = restricoes(pedido)
+            if bilheteria_descarta_todas(
+                bilheteria["dados_recebidos"], destino_id, pessoas, limite
+            ):
+                return {
+                    "status": "dados_ja_suficientes",
+                    "motivo": (
+                        "A bilheteria já eliminou todas as sessões por vagas ou preço. "
+                        "A mobilidade foi dispensada. Explique por que nenhuma sessão atende."
+                    ),
+                    "gasto_nesta_chamada_usdc": "0.00",
+                    "orcamento": _orcamento_formatado(orcamento.estado()),
+                }
 
         return executar_compra(
             ServicoPago.MOBILIDADE,
             {
                 "origem": origem_id,
                 "destino": destino_id,
-                "saida": horario.isoformat(),
+                "saida": horario.astimezone(FUSO).isoformat(),
                 "meio": meio,
             },
         )
+
+    @tool
+    def comparar_horarios(chegada: str, inicio: str) -> dict[str, Any]:
+        """Calcula antecedência ou atraso sem comprar informações.
+
+        Use também ao explicar horários de uma conversa anterior. Copie os
+        instantes dos dados disponíveis, com data e fuso; não invente horários.
+        Args:
+            chegada: Chegada estimada no formato ISO com data e fuso.
+            inicio: Início da sessão no formato ISO com data e fuso.
+        """
+        try:
+            minutos = diferenca_minutos(
+                datetime.fromisoformat(chegada), datetime.fromisoformat(inicio)
+            )
+        except ValueError as erro:
+            return {"status": "recusado", "motivo": str(erro)}
+        texto = f"Chegada {chegada}; início {inicio}: {descrever_margem(minutos)}. " + (
+            "A chegada ocorre após o início."
+            if minutos < 0
+            else "A chegada não ocorre após o início."
+        )
+        if comparacoes is not None:
+            comparacoes.append(texto)
+        return {
+            "antecedencia_minutos": minutos,
+            "chegada_apos_inicio": minutos < 0,
+            "resposta": texto,
+        }
 
     return {
         "consultar_catalogos": consultar_catalogos,
@@ -297,4 +394,5 @@ def criar_ferramentas(
         "comprar_agenda": comprar_agenda,
         "comprar_bilheteria": comprar_bilheteria,
         "comprar_mobilidade": comprar_mobilidade,
+        "comparar_horarios": comparar_horarios,
     }

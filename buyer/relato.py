@@ -54,7 +54,7 @@ def aplicar_restricoes(
     if "mobilidade" in servicos:
         linhas.append(
             "A consulta de mobilidade foi bloqueada. Sem esse trajeto, não é possível "
-            "confirmar qual sessão permite chegar a tempo."
+            "confirmar a duração nem a chegada estimada do deslocamento solicitado."
         )
     linhas.append(
         "Programação, preços, vagas e trajetos são simulados. Consultas não reservam ingressos."
