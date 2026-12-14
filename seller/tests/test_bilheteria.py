@@ -4,7 +4,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from seller.bilheteria import SessaoBilheteria, consultar_bilheteria
+from seller.servicos.bilheteria import SessaoBilheteria, consultar_bilheteria
 
 
 def test_bilheteria_respeita_data_e_identifica_simulacao() -> None:

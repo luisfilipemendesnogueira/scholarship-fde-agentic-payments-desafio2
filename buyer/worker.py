@@ -10,10 +10,10 @@ from typing import TYPE_CHECKING, Any
 import boto3
 from botocore.config import Config
 
-from buyer.execucao import executar_pedido
-from buyer.orcamento import OrcamentoDaTarefa
-from buyer.orcamento_dynamodb import OrcamentoDynamoDB
-from buyer.tarefas import RepositorioTarefas
+from buyer.agente.execucao import executar_pedido
+from buyer.orcamento.dynamodb import OrcamentoDynamoDB
+from buyer.orcamento.memoria import OrcamentoDaTarefa
+from buyer.tarefas.repositorio import RepositorioTarefas
 
 if TYPE_CHECKING:
     from mypy_boto3_dynamodb.service_resource import Table

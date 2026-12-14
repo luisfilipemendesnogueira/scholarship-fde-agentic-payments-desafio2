@@ -7,12 +7,12 @@ from typing import Annotated
 from fastapi import FastAPI, HTTPException, Query
 from x402.server_base import FacilitatorClient
 
-from seller.agenda import Agenda, consultar_agenda
-from seller.bilheteria import Bilheteria, consultar_bilheteria
-from seller.catalogo import ATRACOES, Catalogo
-from seller.mobilidade import MeioTransporte, TempoDeTrajeto, consultar_trajeto
-from seller.ofertas import OFERTAS, CatalogoOfertas
+from seller.catalogos.atracoes import ATRACOES, Catalogo
+from seller.catalogos.ofertas import OFERTAS, CatalogoOfertas
 from seller.pagamentos import configurar_pagamentos
+from seller.servicos.agenda import Agenda, consultar_agenda
+from seller.servicos.bilheteria import Bilheteria, consultar_bilheteria
+from seller.servicos.mobilidade import MeioTransporte, TempoDeTrajeto, consultar_trajeto
 
 
 def criar_app(

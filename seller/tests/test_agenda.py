@@ -6,7 +6,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from seller.agenda import SessaoAgenda, consultar_agenda
+from seller.servicos.agenda import SessaoAgenda, consultar_agenda
 
 
 def test_agenda_respeita_a_data_solicitada() -> None:

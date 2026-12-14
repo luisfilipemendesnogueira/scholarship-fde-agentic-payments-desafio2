@@ -6,7 +6,7 @@ import pytest
 from aws_cdk import App, Environment
 from aws_cdk.assertions import Match, Template
 
-from infra.carteira_stack import CarteiraStack
+from infra.stacks.carteira import CarteiraStack
 
 OPERADOR_TESTE = "arn:aws:iam::111122223333:role/operador"
 

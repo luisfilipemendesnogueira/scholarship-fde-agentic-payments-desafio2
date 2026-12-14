@@ -10,7 +10,7 @@ from x402.schemas import AssetAmount
 from x402.server import x402ResourceServer
 from x402.server_base import FacilitatorClient
 
-from seller.ofertas import OFERTAS
+from seller.catalogos.ofertas import OFERTAS
 
 REDE = "eip155:84532"
 USDC_BASE_SEPOLIA = "0x036CbD53842c5426634e7929541eC2318f3dCF7e"

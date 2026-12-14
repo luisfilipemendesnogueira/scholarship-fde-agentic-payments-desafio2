@@ -41,17 +41,17 @@ import {
   validTaskId,
   type Session,
   type Task,
-} from "./api";
+} from "./services/api";
 import {
   conversationRequest,
   conversationTotals,
   hasUnfinished,
   type Turn,
-} from "./conversation";
-import LoginPage from "./LoginPage";
-import BudgetPanel from "./BudgetPanel";
-import Destinations from "./Destinations";
-import { suggestions } from "./data";
+} from "./utils/conversation";
+import LoginPage from "./pages/LoginPage";
+import BudgetPanel from "./components/BudgetPanel";
+import Destinations from "./components/Destinations";
+import { suggestions } from "./data/catalog";
 
 const storageKey = (user: string) => `vale:tarefa:${user}`;
 const themeKey = "vale:theme";

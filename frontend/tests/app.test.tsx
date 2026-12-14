@@ -8,7 +8,7 @@ import {
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../src/App";
-import { config } from "../src/api";
+import { config } from "../src/services/api";
 
 const id = "595ce85d-4195-4664-a01b-e93c37da8d5a";
 const tx = `0x${"a".repeat(64)}`;

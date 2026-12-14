@@ -2,7 +2,7 @@ from datetime import datetime
 
 import pytest
 
-from seller.mobilidade import consultar_trajeto
+from seller.servicos.mobilidade import consultar_trajeto
 
 
 def test_trajeto_impede_chegar_a_sessao_das_1430() -> None:

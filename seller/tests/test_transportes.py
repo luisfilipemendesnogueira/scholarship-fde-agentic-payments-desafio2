@@ -6,7 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from seller.app import criar_app
-from seller.mobilidade import MeioTransporte, consultar_trajeto
+from seller.servicos.mobilidade import MeioTransporte, consultar_trajeto
 from seller.tests.test_pagamentos import (
     DESTINATARIO_TESTE,
     FacilitadorAprovador,

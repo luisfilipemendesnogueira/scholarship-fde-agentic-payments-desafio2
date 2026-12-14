@@ -3,7 +3,7 @@ import {
   conversationRequest,
   conversationTotals,
   type Turn,
-} from "../src/conversation";
+} from "../src/utils/conversation";
 
 const turn: Turn = {
   key: "one",

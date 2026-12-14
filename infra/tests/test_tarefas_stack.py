@@ -4,7 +4,7 @@ import pytest
 from aws_cdk import App, Environment
 from aws_cdk.assertions import Match, Template
 
-from infra.tarefas_stack import TarefasStack
+from infra.stacks.tarefas import TarefasStack
 
 
 @pytest.fixture

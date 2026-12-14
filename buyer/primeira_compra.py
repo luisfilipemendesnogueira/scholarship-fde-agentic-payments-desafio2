@@ -10,9 +10,9 @@ from eth_utils.crypto import keccak
 from hexbytes import HexBytes
 from web3 import Web3
 
-from buyer.assinatura import BUYER, SELLER, USDC, AssinadorKMS, ChaveKMS
-from buyer.compra import comprar_agenda
-from buyer.orcamento import Orcamento
+from buyer.orcamento.memoria import Orcamento
+from buyer.pagamentos.assinatura import BUYER, SELLER, USDC, AssinadorKMS, ChaveKMS
+from buyer.pagamentos.compra import comprar_agenda
 
 CHAVE_BUYER = "arn:aws:kms:us-east-1:631570928305:key/aead7029-c5af-4624-b67e-4e072995c605"
 

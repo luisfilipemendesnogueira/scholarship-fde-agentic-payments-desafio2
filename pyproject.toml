@@ -53,8 +53,8 @@ override-dependencies = [
 [tool.mypy]
 python_version = "3.13"
 strict = true
-files = ["seller", "buyer", "infra"]
+files = ["seller", "buyer", "infra", "scripts"]
 
 [tool.pytest.ini_options]
-testpaths = ["seller/tests", "buyer/tests", "infra/tests"]
+testpaths = ["seller/tests", "buyer/tests", "infra/tests", "scripts/tests"]
 pythonpath = ["."]

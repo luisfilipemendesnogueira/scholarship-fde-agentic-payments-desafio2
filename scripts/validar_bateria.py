@@ -358,7 +358,7 @@ def pode_enviar(gasto: Decimal, orcamento: Decimal) -> bool:
 
 
 def contexto(caso: Caso, anterior: dict[str, Any]) -> str:
-    # Mesmo formato do frontend/src/conversation.ts para uma mensagem anterior.
+    # Mesmo formato do frontend/src/utils/conversation.ts para uma mensagem anterior.
     pedido = anterior["mensagem_original"]
     resposta = anterior["tarefa"]["resultado"]["resposta"]
     return (
@@ -492,7 +492,7 @@ def main() -> None:
     parser.add_argument("--executar", action="store_true")
     parser.add_argument("--email")
     parser.add_argument("--orcamento-usd", type=Decimal, default=Decimal("3"))
-    parser.add_argument("--pasta", type=Path, default=Path("docs/evidencias/bateria37"))
+    parser.add_argument("--pasta", type=Path, default=Path("docs/evidencias/baterias/inicial"))
     parser.add_argument(
         "--cenario",
         nargs="+",

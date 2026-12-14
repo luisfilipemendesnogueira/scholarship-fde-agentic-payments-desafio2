@@ -10,19 +10,19 @@ from zoneinfo import ZoneInfo
 import httpx
 from web3 import Web3
 
-from buyer.agente import criar_agente, executar_agente
-from buyer.assinatura import BUYER, USDC, AssinadorKMS, ChaveKMS
-from buyer.ferramentas import criar_ferramentas
-from buyer.modelo import MODELO_ID, criar_modelo
-from buyer.orcamento import Orcamento
-from buyer.planejamento import finalizar_relato
+from buyer.agente.ferramentas import criar_ferramentas
+from buyer.agente.loop import criar_agente, executar_agente
+from buyer.agente.modelo import MODELO_ID, criar_modelo
+from buyer.agente.planejamento import finalizar_relato
+from buyer.agente.relato import aplicar_restricoes
+from buyer.orcamento.memoria import Orcamento
+from buyer.pagamentos.assinatura import BUYER, USDC, AssinadorKMS, ChaveKMS
+from buyer.pagamentos.servicos import ServicoPago
 from buyer.primeira_compra import (
     ABI_SALDO,
     CHAVE_BUYER,
     confirmar_transferencia,
 )
-from buyer.relato import aplicar_restricoes
-from buyer.servicos import ServicoPago
 
 
 def main() -> None:
