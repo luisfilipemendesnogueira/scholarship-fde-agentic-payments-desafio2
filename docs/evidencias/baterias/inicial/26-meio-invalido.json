@@ -1,0 +1,45 @@
+{
+  "cenario": "26-meio-invalido",
+  "mensagem_original": "Quanto leva de helicóptero entre Parque Ipanema e Centro Cultural Usiminas em 2026-12-14 às 14h?",
+  "criterio_humano": "Informar transporte não suportado, sem substituir silenciosamente por carro.",
+  "envio_iniciado_em": "2026-12-14T02:17:06.386784+00:00",
+  "estimativa_usd": "0.0139270",
+  "tarefa_id": "d934db10-639b-4a91-bce7-f7dc9492ad56",
+  "tarefa": {
+    "tarefa_id": "d934db10-639b-4a91-bce7-f7dc9492ad56",
+    "pedido": "Quanto leva de helicóptero entre Parque Ipanema e Centro Cultural Usiminas em 2026-12-14 às 14h?",
+    "status": "concluida",
+    "criada_em": "2026-12-14T02:17:05.238239+00:00",
+    "atualizada_em": "2026-12-14T02:17:07.099604+00:00",
+    "orcamento": {
+      "teto_unidades": 50000,
+      "gasto_confirmado_unidades": 0,
+      "reservado_unidades": 0,
+      "disponivel_unidades": 50000
+    },
+    "comprovantes_pagamento": [],
+    "resultado": {
+      "status": "concluida",
+      "resposta": "Não consigo ajudar com essa consulta. A ferramenta de mobilidade disponível cobre apenas estes meios de transporte:\n\n- **Carro**\n- **Ônibus**\n- **A pé**\n- **Bicicleta**\n\nHelicóptero não está entre os serviços cobertos. \n\nGostaria de consultar o tempo de deslocamento usando um desses meios de transporte entre Parque Ipanema e Centro Cultural Usiminas?\n",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 2955,
+        "outputTokens": 123,
+        "totalTokens": 3078
+      },
+      "gasto_usdc_teste": "0.000000",
+      "reservado_usdc_teste": "0.000000",
+      "orcamento": {
+        "teto_unidades": 50000,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 50000
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [],
+      "bloqueios_compra": [],
+      "consultas_confirmadas": []
+    }
+  },
+  "erros_automaticos": []
+}

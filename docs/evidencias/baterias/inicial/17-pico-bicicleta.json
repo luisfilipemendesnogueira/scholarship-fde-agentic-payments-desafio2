@@ -1,0 +1,50 @@
+{
+  "cenario": "17-pico-bicicleta",
+  "mensagem_original": "Saída em 2026-12-14T17:00:00-03:00, de Parque das Cachoeiras para Centro Cultural Usiminas, de bicicleta. Informe somente duração e chegada estimada, sem consultar espetáculos.",
+  "criterio_humano": "bicicleta: 65 minutos, chegada 2026-12-14T18:05:00-03:00.",
+  "envio_iniciado_em": "2026-12-14T02:15:39.396349+00:00",
+  "estimativa_usd": "0.0184524",
+  "tarefa_id": "1be15697-e75e-4692-8b74-b36388a0fd86",
+  "tarefa": {
+    "tarefa_id": "1be15697-e75e-4692-8b74-b36388a0fd86",
+    "pedido": "Saída em 2026-12-14T17:00:00-03:00, de Parque das Cachoeiras para Centro Cultural Usiminas, de bicicleta. Informe somente duração e chegada estimada, sem consultar espetáculos.",
+    "status": "interrompida",
+    "criada_em": "2026-12-14T02:15:38.164260+00:00",
+    "atualizada_em": "2026-12-14T02:15:42.480990+00:00",
+    "orcamento": {
+      "teto_unidades": 20000,
+      "gasto_confirmado_unidades": 0,
+      "reservado_unidades": 20000,
+      "disponivel_unidades": 0
+    },
+    "comprovantes_pagamento": [],
+    "resultado": {
+      "status": "interrompida",
+      "resposta": "Não consegui completar a consulta de mobilidade. O pagamento não foi confirmado, e há uma reserva pendente de 0,02 USDC de teste. O orçamento disponível é zero, pois o teto de 0,02 USDC está totalmente reservado.\n\nSem a consulta de mobilidade, não posso informar a duração e a chegada estimada do trajeto de bicicleta de Parque das Cachoeiras para Centro Cultural Usiminas com saída em 2026-12-14T17:00:00-03:00.\n",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 6279,
+        "outputTokens": 281,
+        "totalTokens": 6560
+      },
+      "gasto_usdc_teste": "0.000000",
+      "reservado_usdc_teste": "0.020000",
+      "orcamento": {
+        "teto_unidades": 20000,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 20000,
+        "disponivel_unidades": 0
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [],
+      "bloqueios_compra": [],
+      "consultas_confirmadas": []
+    }
+  },
+  "erros_automaticos": [
+    "Pedido incompleto ou com reserva pendente; não repetir compra.",
+    "Gasto esperado 20000; observado 0.",
+    "Consulta necessária não confirmada: mobilidade.",
+    "Trajeto não corresponde à duração/chegada esperadas."
+  ]
+}

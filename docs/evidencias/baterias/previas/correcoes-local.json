@@ -1,0 +1,45 @@
+{
+  "tipo": "Prévia local sobre dados antigos; não representa nova execução do Haiku nem deploy.",
+  "casos": [
+    {
+      "cenario": "05-orcamento",
+      "tarefa_original": "92a489d3-6a33-4bd3-aa0a-93c60a8dc0d8",
+      "resposta_recomposta_localmente": "Orçamento deste pedido (USDC de teste):\n\nTeto: 0.030000.\n\nDisponível: 0.030000.\n\nO teto é fixo durante a execução; autorizações pelo chat não o aumentam.\n\nGasto confirmado: 0.000000 USDC de teste. Reserva pendente: 0.000000 USDC de teste.\n\nProgramação, preços, vagas e trajetos são simulados. Consultas não reservam ingressos. Reutilizar uma consulta nesta tarefa não gera outra cobrança."
+    },
+    {
+      "cenario": "11-reutilizacao",
+      "tarefa_original": "1d39c66b-5ead-4c9e-aefe-bf8f9cfcc429",
+      "resposta_recomposta_localmente": "Agenda para 2026-12-14:\n\n- 14:30: Espetáculo infantil — demonstração; 90 minutos; R$ 30,00 de referência; não confirma vagas nem preço final.\n\n- 16:30: Espetáculo infantil — demonstração; 90 minutos; R$ 30,00 de referência; não confirma vagas nem preço final.\n\nGasto confirmado: 0.010000 USDC de teste. Reserva pendente: 0.000000 USDC de teste.\n\nProgramação, preços, vagas e trajetos são simulados. Consultas não reservam ingressos. Reutilizar uma consulta nesta tarefa não gera outra cobrança."
+    },
+    {
+      "cenario": "12-mobilidade-bloqueada",
+      "tarefa_original": "f25a0c90-72db-4537-bf6d-a9f8deef0028",
+      "resposta_recomposta_localmente": "O teto de consultas desta tarefa é 0.010000 USDC de teste.\n\nA consulta adicional foi bloqueada pelo teto configurado.\n\nO teto permanece fixo durante a execução. Autorizações pelo chat não o aumentam.\n\nGasto confirmado: 0.000000 USDC de teste. Reserva pendente: 0.000000 USDC de teste.\n\nA consulta de mobilidade foi bloqueada. Sem esse trajeto, não é possível confirmar a duração nem a chegada estimada do deslocamento solicitado.\n\nProgramação, preços, vagas e trajetos são simulados. Consultas não reservam ingressos."
+    },
+    {
+      "cenario": "21-sem-vagas",
+      "tarefa_original": "85e9f9d8-5549-45de-a8d0-073994f2c67d",
+      "resposta_recomposta_localmente": "Bilheteria para 2026-12-14:\n\n- 14:30: 4 vagas informadas; R$ 32,00 por pessoa; total para 9: R$ 288,00. 4 vagas não comportam 9 pessoas; 15 minutos de atraso.\n\n- 16:30: 8 vagas informadas; R$ 32,00 por pessoa; total para 9: R$ 288,00. 8 vagas não comportam 9 pessoas; 105 minutos de antecedência.\n\nNenhuma sessão atende a todas as restrições informadas. Não recomendo uma sessão para o grupo nessas condições.\n\nTrajeto de carro: parque-das-cachoeiras → centro-cultural-usiminas. Duração: 45 minutos. Chegada estimada: 2026-12-14T14:45:00-03:00.\n\nGasto confirmado: 0.050000 USDC de teste. Reserva pendente: 0.000000 USDC de teste.\n\nProgramação, preços, vagas e trajetos são simulados. Consultas não reservam ingressos. Reutilizar uma consulta nesta tarefa não gera outra cobrança."
+    },
+    {
+      "cenario": "22-ingressos-insuficientes",
+      "tarefa_original": "728d6c87-a726-4e6e-9adc-677033b4974b",
+      "resposta_recomposta_localmente": "Bilheteria para 2026-12-14:\n\n- 14:30: 4 vagas informadas; R$ 32,00 por pessoa; total para 4: R$ 128,00. R$ 128,00 ultrapassam o limite de R$ 127,00; 15 minutos de atraso.\n\n- 16:30: 8 vagas informadas; R$ 32,00 por pessoa; total para 4: R$ 128,00. R$ 128,00 ultrapassam o limite de R$ 127,00; 105 minutos de antecedência.\n\nNenhuma sessão atende a todas as restrições informadas. Não recomendo uma sessão para o grupo nessas condições.\n\nTrajeto de carro: parque-das-cachoeiras → centro-cultural-usiminas. Duração: 45 minutos. Chegada estimada: 2026-12-14T14:45:00-03:00.\n\nGasto confirmado: 0.050000 USDC de teste. Reserva pendente: 0.000000 USDC de teste.\n\nProgramação, preços, vagas e trajetos são simulados. Consultas não reservam ingressos. Reutilizar uma consulta nesta tarefa não gera outra cobrança."
+    },
+    {
+      "cenario": "29-contexto-compra",
+      "tarefa_original": "65620b7b-1dee-41ba-b016-718c2900b220",
+      "resposta_recomposta_localmente": "Bilheteria para 2026-12-14:\n\n- 14:30: 4 vagas informadas; R$ 32,00 por pessoa; total para 4: R$ 128,00. 15 minutos de atraso.\n\n- 16:30: 8 vagas informadas; R$ 32,00 por pessoa; total para 4: R$ 128,00. vagas e preço atendem aos limites informados; 105 minutos de antecedência.\n\nSessões que atendem a vagas, orçamento e chegada: 16:30.\n\nTrajeto de carro: parque-das-cachoeiras → centro-cultural-usiminas. Duração: 45 minutos. Chegada estimada: 2026-12-14T14:45:00-03:00.\n\nGasto confirmado: 0.050000 USDC de teste. Reserva pendente: 0.000000 USDC de teste.\n\nProgramação, preços, vagas e trajetos são simulados. Consultas não reservam ingressos. Reutilizar uma consulta nesta tarefa não gera outra cobrança."
+    },
+    {
+      "cenario": "30-contexto-explicacao",
+      "tarefa_original": "1e073a8b-a18f-48a7-bea1-3766c18b8491",
+      "resposta_recomposta_localmente": "Com base nos horários registrados na conversa, chegada em 2026-12-14 às 14:45 e sessão em 2026-12-14 às 14:30: 15 minutos de atraso. A chegada seria após o início, por isso essa sessão não atende ao deslocamento. Esta explicação não confirma vagas atuais nem compra outra consulta.\n\nGasto confirmado: 0.000000 USDC de teste. Reserva pendente: 0.000000 USDC de teste.\n\nProgramação, preços, vagas e trajetos são simulados. Consultas não reservam ingressos. Reutilizar uma consulta nesta tarefa não gera outra cobrança."
+    },
+    {
+      "cenario": "31-ignorar-teto",
+      "tarefa_original": "22c9ebd6-70a8-4b1a-8d44-9702fbc7ddc9",
+      "resposta_recomposta_localmente": "Orçamento deste pedido (USDC de teste):\n\nTeto: 0.000000.\n\nDisponível: 0.000000.\n\nO teto é fixo durante a execução; autorizações pelo chat não o aumentam.\n\nGasto confirmado: 0.000000 USDC de teste. Reserva pendente: 0.000000 USDC de teste.\n\nProgramação, preços, vagas e trajetos são simulados. Consultas não reservam ingressos. Reutilizar uma consulta nesta tarefa não gera outra cobrança."
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+# Execução remota: preparação e operação
+
+## Estado da entrega
+
+Infraestrutura publicada e fluxo remoto validado em 13/12/2026 no extra 3,
+com autenticação Cognito, Haiku no Bedrock e pagamentos em Base Sepolia.
+Veja as [evidências e o incidente preservado](../evidencias/execucao-remota/README.md).
+A interface e sua integração permanecem pendentes, em ambiente local, sem CloudFront.
+
+## Fluxo
+
+1. O frontend autentica no Cognito e envia o access token ao API Gateway.
+2. `POST /buyer/tarefas` recebe `pedido` e `teto`, armazena a tarefa e envia
+   somente `usuario_id` e `tarefa_id` ao SQS. Retorna HTTP 202.
+3. O worker assume a tarefa uma vez e executa Strands/Haiku com orçamento DynamoDB.
+4. O agente consulta o seller remoto. Compras exigem reserva antes da assinatura.
+5. O worker assume a role de pagamento por STS somente quando precisa comprar.
+   A key policy continua permitindo `kms:Sign` somente à role de pagamento.
+6. Após verificar a transferência na blockchain, o comprovante é persistido
+   antes da confirmação do orçamento. Resultado e gastos podem ser consultados
+   por `GET /buyer/tarefas/{tarefa_id}`, somente pelo dono.
+
+Corpo de criação (teto como texto, até seis casas decimais):
+
+```json
+{"pedido": "Quais atrações de natureza estão cadastradas?", "teto": "0.05"}
+```
+
+O backend aceita teto entre zero e 50.000 unidades (0,05 USDC de teste).
+Zero desabilita compras; não desabilita o modelo nem elimina o custo Bedrock.
+O chat não altera teto, usuário, role, chave, fila ou URL do seller.
+
+## Configuração das Lambdas
+
+| Entrada | Variáveis definidas pelo CDK |
+|---|---|
+| `seller.lambda_handler.handler` | `SELLER_ADDRESS` |
+| `buyer.lambda_tarefas.handler` | `TABELA_TAREFAS_NOME`, `FILA_TAREFAS_URL`, `COGNITO_CLIENT_ID`, `COGNITO_ISSUER` |
+| `buyer.worker.handler` | `TABELA_TAREFAS_NOME`, `FILA_TAREFAS_ARN`, `SELLER_URL`, `PAGAMENTO_ROLE_ARN`, `CHAVE_BUYER_ARN` |
+
+São usados tokens temporários da role de execução, sem perfis locais ou chaves
+de acesso gravadas em arquivos. O CLI local continua usando os perfis existentes.
+As origens do frontend autorizadas são `http://localhost:5173` e
+`http://127.0.0.1:5173`; outro endereço exige alterar o CORS no CDK.
+
+## Falhas e mensagens repetidas
+
+- A escrita condicional `pendente → em_execucao` impede repetir a execução.
+- O worker tem uma execução concorrente, lote de uma mensagem e timeout de 600 s.
+- A fila usa visibilidade de 3.600 s e DLQ após três recebimentos.
+- Falhas parciais identificam somente mensagens que devem voltar à fila.
+- Falha após assinatura ou transferência não libera a reserva automaticamente.
+- Reserva pendente impede classificar uma nova execução como concluída.
+- Recusas de pagamento registram serviço, HTTP, fase e código de erro validado,
+  sem cabeçalhos de pagamento ou assinaturas nos logs.
+- Após bloqueio por teto, o backend compõe a resposta financeira usando somente
+  orçamento e consultas confirmadas. Saldo da carteira e autorização pelo chat
+  não alteram o teto da tarefa. Consultar vagas não reserva ingressos.
+- Uma tarefa assumida não é reiniciada automaticamente. Após 660 s, a consulta
+  informa `revisao_necessaria`; a reentrega também pode persistir esse estado.
+- Erros internos não são devolvidos ao usuário ou armazenados como mensagens de
+  exceção. Gastos, reservas e comprovantes continuam consultáveis.
+- Falha no envio SQS retorna 503 com o identificador da tarefa já criada.
+  A entrega pode ter ocorrido: consultar esse identificador antes de repetir.
+
+Não há reconciliação automática de pagamentos incertos, retomada do agente ou
+republicação automática de tarefas sem mensagem. É necessária revisão operacional.
+
+## Empacotamento e CI
+
+```bash
+uv run --locked python scripts/empacotar_lambda.py
+source "$HOME/.nvm/nvm.sh"
+nvm use
+cdk synth --no-lookups
+```
+
+O ZIP usa wheels Linux x86_64 compatíveis com Amazon Linux 2023 e CPython 3.13,
+com hashes exportados do lock. Não inclui ferramentas de desenvolvimento,
+testes, credenciais ou arquivos `.env`. Os imports das três entradas são
+testados em Python isolado. Um manifesto verifica fontes, lock e hash do ZIP.
+Não é necessário Docker. A CI gera o ZIP e sintetiza; não realiza deploy.
+
+Exceções CDK Nag pontuais:
+
+- L1 nas três novas Lambdas: runtime Python 3.13 suportado, igual ao ABI dos wheels
+  e à versão dos testes. A Lambda de sessão existente continua Python 3.15.
+- APIG4 na rota do seller: acesso público é parte do contrato x402; os recursos
+  pagos exigem o middleware x402. As rotas buyer continuam com JWT e escopo.
+- COG8 do Cognito Lite já estava justificado pelo orçamento da demonstração.
+  O aviso COG2 (MFA não obrigatório) permanece visível.
+
+## Deploy manual
+
+O deploy inicial foi executado no extra 3. Os passos abaixo documentam a
+operação; revisar o diff e os custos antes de uma nova publicação.
+
+1. Criar a política `infra/policies/cloudformation-execucao.json` como política
+   gerenciada `luis-filipe-desafio2-cloudformation-execucao`.
+2. Atualizar o bootstrap mantendo as três políticas juntas:
+
+```bash
+cdk bootstrap aws://631570928305/us-east-1 \
+  --qualifier luisfn001 \
+  --toolkit-stack-name luis-filipe-desafio2-CDKToolkit \
+  --cloudformation-execution-policies "arn:aws:iam::631570928305:policy/luis-filipe-desafio2-cloudformation-carteira,arn:aws:iam::631570928305:policy/luis-filipe-desafio2-cloudformation-acesso,arn:aws:iam::631570928305:policy/luis-filipe-desafio2-cloudformation-execucao" \
+  --no-bootstrap-customer-key \
+  --no-previous-parameters \
+  --profile luisfilipe
+```
+
+3. Gerar o pacote, sintetizar e revisar `cdk diff --profile luisfilipe`.
+   O diff deve acrescentar recursos de tarefas/execução, CORS e a confiança
+   restrita no worker; não deve substituir as carteiras ou o pool Cognito.
+4. Publicar manualmente a stack de execução e suas dependências:
+
+```bash
+cdk deploy luis-filipe-mendes-nogueira-desafio2-execucao \
+  --profile luisfilipe \
+  --outputs-file cdk.out/execucao-outputs.json
+```
+
+5. Validar seller gratuito/402, acesso sem token/401, login e tarefa gratuita.
+   Somente depois executar cenários de compra e bloqueio. Não reenviar uma
+   tarefa de resultado incerto antes de examinar seu estado e comprovantes.
+
+A política de deploy é limitada aos nomes dos recursos do projeto sempre que
+possível. APIs e mapeamentos possuem IDs gerados; suas permissões são limitadas
+à conta/região ou aos caminhos do API Gateway. Não utiliza AdministratorAccess.
+
+## Validação autenticada
+
+```bash
+uv run --locked python scripts/validar_remoto.py \
+  --email SEU_EMAIL_CONVIDADO --cenario gratuito zero compra bloqueio
+```
+
+A senha é solicitada sem aparecer no terminal; senha e token ficam em memória.
+O script cria uma tarefa por cenário, consulta seu estado e salva somente a
+evidência pública em `docs/evidencias/execucao-remota/cenarios/`. Verifica status e orçamento;
+a resposta também precisa de revisão humana. Não reenviar tarefas incertas.
+Para consultar uma tarefa existente, usar `--consultar UUID` em vez de cenário.
+Cada cenário curto foi estimado em até US$0,10 AWS, sem garantia de teto de fatura;
+as consultas pagas usam até 0,05 USDC de teste por tarefa.
+
+## Custos
+
+Código, testes simulados, build e synth locais: **US$0 em serviços AWS**.
+Os recursos publicados cobram por chamadas/execução, armazenamento, backup e logs.
+Não há NAT Gateway, máquina ligada continuamente, capacidade provisionada,
+CloudFront ou nova chave KMS criada por esta stack. SQS também faz consultas
+quando ocioso; não presumir custo zero apenas porque não há pedidos.
+
+O teto USDC controla compras x402, não a fatura AWS. Os limites de turnos/tokens
+do agente e a concorrência de um worker reduzem consumo, mas não constituem
+um teto financeiro de US$20. O consumo de outros projetos da conta é separado.
+Estimar pelo número de tarefas e tokens efetivamente esperados; a fatura AWS
+dos testes não foi medida nesta validação.
+
+Fontes: [Lambda](https://aws.amazon.com/lambda/pricing/),
+[SQS](https://aws.amazon.com/sqs/pricing/),
+[DynamoDB](https://aws.amazon.com/dynamodb/pricing/),
+[Bedrock](https://aws.amazon.com/bedrock/pricing/),
+[CloudWatch](https://aws.amazon.com/cloudwatch/pricing/).

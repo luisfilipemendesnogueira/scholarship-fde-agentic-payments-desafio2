@@ -10,8 +10,8 @@ from botocore.config import Config
 from botocore.exceptions import BotoCoreError, ClientError
 
 from buyer.acesso.handler import handler as consultar_sessao
-from buyer.api_tarefas import Handler, criar_handler, resposta_http
-from buyer.tarefas import RepositorioTarefas
+from buyer.tarefas.api import Handler, criar_handler, resposta_http
+from buyer.tarefas.repositorio import RepositorioTarefas
 
 
 @lru_cache(maxsize=1)

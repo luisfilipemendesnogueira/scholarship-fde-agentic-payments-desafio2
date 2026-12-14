@@ -1,0 +1,51 @@
+{
+  "verificado_em": "2026-12-14T03:19:47.325181+00:00",
+  "pacote_sha256_base64": "Id0bhgsaladt+/5l3yuis7kJSDIerTD6A/VPLzElsHQ=",
+  "funcoes": [
+    {
+      "funcao": "luis-filipe-mendes-nogueira-desafio2-seller",
+      "estado": "Active",
+      "atualizacao": "Successful",
+      "pacote_confere": true,
+      "alterada_em": "2026-12-14T03:18:39.000+0000"
+    },
+    {
+      "funcao": "luis-filipe-mendes-nogueira-desafio2-tarefas-api",
+      "estado": "Active",
+      "atualizacao": "Successful",
+      "pacote_confere": true,
+      "alterada_em": "2026-12-14T03:18:39.000+0000"
+    },
+    {
+      "funcao": "luis-filipe-mendes-nogueira-desafio2-worker",
+      "estado": "Active",
+      "atualizacao": "Successful",
+      "pacote_confere": true,
+      "alterada_em": "2026-12-14T03:18:39.000+0000"
+    }
+  ],
+  "rotas": [
+    {
+      "url": "https://iesmv4v8hj.execute-api.us-east-1.amazonaws.com/health",
+      "http": 200,
+      "esperado": 200
+    },
+    {
+      "url": "https://iesmv4v8hj.execute-api.us-east-1.amazonaws.com/catalogo/ofertas",
+      "http": 200,
+      "esperado": 200
+    },
+    {
+      "url": "https://iesmv4v8hj.execute-api.us-east-1.amazonaws.com/agenda/cotacoes?data=2026-12-14",
+      "http": 402,
+      "esperado": 402
+    },
+    {
+      "url": "https://c92i8asi3a.execute-api.us-east-1.amazonaws.com/buyer/tarefas/teste",
+      "http": 401,
+      "esperado": 401
+    }
+  ],
+  "inferencia_executada": false,
+  "compra_executada": false
+}

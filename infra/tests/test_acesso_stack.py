@@ -4,7 +4,7 @@ import pytest
 from aws_cdk import App, Environment
 from aws_cdk.assertions import Match, Template
 
-from infra.acesso_stack import AcessoStack
+from infra.stacks.acesso import AcessoStack
 
 
 @pytest.fixture

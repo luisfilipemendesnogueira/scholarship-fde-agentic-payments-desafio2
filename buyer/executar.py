@@ -10,17 +10,19 @@ from zoneinfo import ZoneInfo
 import httpx
 from web3 import Web3
 
-from buyer.agente import criar_agente, executar_agente
-from buyer.assinatura import BUYER, USDC, AssinadorKMS, ChaveKMS
-from buyer.ferramentas import criar_ferramentas
-from buyer.modelo import MODELO_ID, criar_modelo
-from buyer.orcamento import Orcamento
+from buyer.agente.ferramentas import criar_ferramentas
+from buyer.agente.loop import criar_agente, executar_agente
+from buyer.agente.modelo import MODELO_ID, criar_modelo
+from buyer.agente.planejamento import finalizar_relato
+from buyer.agente.relato import aplicar_restricoes
+from buyer.orcamento.memoria import Orcamento
+from buyer.pagamentos.assinatura import BUYER, USDC, AssinadorKMS, ChaveKMS
+from buyer.pagamentos.servicos import ServicoPago
 from buyer.primeira_compra import (
     ABI_SALDO,
     CHAVE_BUYER,
     confirmar_transferencia,
 )
-from buyer.servicos import ServicoPago
 
 
 def main() -> None:
@@ -45,6 +47,9 @@ def main() -> None:
     orcamento = Orcamento(int(teto_unidades))
     compras_confirmadas: list[dict[str, Any]] = []
     bloqueios: list[dict[str, Any]] = []
+    consultas: list[dict[str, Any]] = []
+    comparacoes: list[str] = []
+    recusas: list[str] = []
 
     web3 = Web3(
         Web3.HTTPProvider(
@@ -102,6 +107,11 @@ def main() -> None:
                 orcamento,
                 criar_assinador,
                 verificar_pagamento,
+                bloqueios=bloqueios,
+                consultas=consultas,
+                pedido=argumentos.pedido,
+                comparacoes=comparacoes,
+                recusas=recusas,
             )
 
             agente = criar_agente(
@@ -119,6 +129,8 @@ def main() -> None:
         resultado["modelo"] = MODELO_ID
         resultado["compras_confirmadas"] = compras_confirmadas
         resultado["bloqueios_compra"] = bloqueios
+        aplicar_restricoes(resultado, bloqueios, consultas)
+        finalizar_relato(resultado, argumentos.pedido, comparacoes, recusas)
 
         print(json.dumps(resultado, ensure_ascii=False, indent=2))
 

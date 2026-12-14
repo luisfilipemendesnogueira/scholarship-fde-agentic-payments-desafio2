@@ -1,105 +1,121 @@
-# scholarship-fde-agentic-payments-desafio2
+# Viagens no Vale do Aço
 
-## Verificações locais
+Demonstração do desafio individual de Agentic Payments com x402. O agente recebe
+um pedido de viagem e um teto de consultas, escolhe informações gratuitas ou
+pagas e responde com dados e comprovantes. O login usa convite Cognito; a
+interface roda localmente e conversa com o backend publicado na AWS.
 
-Instale as dependências de desenvolvimento:
+Programação, preços, vagas e trajetos são simulados. As consultas são pagas em
+USDC de teste na Base Sepolia; os ingressos são apresentados em reais. Consultar
+vagas não reserva ingressos. Usar o modelo gera custo AWS mesmo com teto zero.
+
+## Por onde começar
+
+- [Mapa do código e da arquitetura](docs/arquitetura.md).
+- [Índice da documentação](docs/README.md): guias de uso, operação e análises.
+- [Índice das evidências](docs/evidencias/README.md): resultados e limitações por rodada.
+
+## Estrutura
+
+```text
+buyer/                  Backend comprador
+  agente/               Modelo, ferramentas, planejamento e resposta
+  pagamentos/           Carteira, assinatura KMS e cliente x402
+  orcamento/            Orçamento em memória e DynamoDB
+  tarefas/              Persistência e API das tarefas
+  acesso/               Validação da sessão autenticada
+  tests/                Testes separados pelas mesmas responsabilidades
+seller/                 API FastAPI vendedora
+  catalogos/            Atrações e ofertas públicas
+  servicos/             Agenda, bilheteria e mobilidade simuladas
+  tests/                Testes dos serviços, API e pagamentos
+frontend/src/           Interface React
+  components/           Componentes do chat e dos destinos
+  pages/                Login e primeiro acesso
+  services/             API e Cognito
+  utils/                Contexto e totais da conversa
+  data/                 Catálogo editorial, sugestões e fotos
+  styles/               Estilos da interface
+infra/                  Aplicação CDK, stacks, políticas e testes
+scripts/                Empacotamento, validação remota e testes dos executores
+docs/                   Guias, análises e evidências
+```
+
+Buyer, seller e infraestrutura compartilham o projeto uv da raiz. As entradas
+CLI e Lambda permanecem nos caminhos documentados no [mapa do projeto](docs/arquitetura.md).
+
+## Instalar e abrir a interface
 
 ```bash
 uv sync --locked --dev
+source "$HOME/.nvm/nvm.sh"
+nvm use
+npm --prefix frontend ci
+npm --prefix frontend run dev
 ```
 
-Execute as verificações:
+Abra **http://localhost:5173** e use o e-mail e a senha do convite Cognito.
+O chat recebe pedido e teto, acompanha a tarefa e mostra resposta, gasto e
+comprovantes. Cada envio tem seu próprio teto; a interface também soma os gastos
+da conversa. O [guia da interface](docs/guias/interface-local.md) explica a
+configuração e como testar pelo celular.
 
-```bash
-uv run --locked ruff check .
-uv run --locked ruff format --check .
-uv run --locked mypy
-uv run --locked zizmor .github/workflows/
-uv run --locked semgrep scan --metrics=off --config p/default --config .semgrep/ --severity ERROR --error .
-uv run --locked pytest -v
-```
-
-Após alterar dependências, regenere o arquivo utilizado pela revisão
-de dependências do GitHub:
-
-```bash
-uv export --locked --all-groups --no-hashes --no-emit-project --no-header --output-file requirements.txt
-```
-
-O gerenciamento das dependências é feito pelo uv.
-Não edite `uv.lock` e `requirements.txt` manualmente.
-
-## Estrutura do repositório
-
-- `seller/`: API FastAPI, catálogos gratuitos e três rotas pagas com x402.
-- `buyer/`: agente comprador, orçamento persistente, API de tarefas e worker.
-- `frontend/`: interface web, a implementar.
-- `infra/`: stacks CDK de carteiras, acesso, tarefas e execução.
-- `scripts/`: scripts auxiliares de desenvolvimento e operação.
-- `docs/`: documentação de arquitetura, decisões e evidências.
-
-Buyer e seller compartilham inicialmente o projeto uv da raiz.
-Os arquivos `.gitkeep` permitem versionar diretórios ainda vazios.
-
-## Executar a API localmente
-
-Na raiz do repositório, após instalar as dependências:
+## Executar o seller localmente
 
 ```bash
 uv run --locked uvicorn seller.app:app --reload --host 127.0.0.1 --port 8000
 ```
 
-- Documentação interativa: http://127.0.0.1:8000/docs
-- Estado da API: http://127.0.0.1:8000/health
-- Catálogo gratuito: http://127.0.0.1:8000/catalogo/atracoes
+- [Documentação da API](http://127.0.0.1:8000/docs).
+- [Health](http://127.0.0.1:8000/health).
+- [Catálogo gratuito de atrações](http://127.0.0.1:8000/catalogo/atracoes).
 
-O catálogo contém oito atrações do Vale do Aço. Para habilitar os pagamentos,
-configure `SELLER_ADDRESS` com o endereço público do seller. A interface web
-ainda será implementada e continuará local.
+Configure `SELLER_ADDRESS` com o endereço público do seller para habilitar
+pagamentos. O catálogo tem oito atrações. Agenda custa 0,01 USDC de teste;
+bilheteria, 0,03; mobilidade, 0,02 por trajeto e meio de transporte.
+Mobilidade aceita `carro`, `onibus`, `a_pe` ou `bicicleta`. A cobertura é publicada
+em `/catalogo/ofertas`, sem integração com mapas ou trânsito real.
 
-## Primeira compra x402
+## Verificações locais
 
-Veja a [evidência da primeira compra na Base Sepolia](docs/evidencias/primeira-compra.md),
-incluindo os testes de orçamento e o dado entregue ao buyer.
+```bash
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked mypy
+uv run --locked pytest -q
+uv run --locked pre-commit run --all-files
+```
 
-## Meios de transporte
+Para a interface, com o Node da `.nvmrc` ativo:
 
-`GET /mobilidade/tempo-de-trajeto` aceita `meio=carro`, `onibus`,
-`a_pe` ou `bicicleta`. Sem o parâmetro, o padrão da API é `carro`.
-Cada consulta de um meio custa **0,02 USDC de teste**; comparar os quatro
-custa 0,08 USDC de teste, sujeito ao teto da tarefa.
+```bash
+npm --prefix frontend run check
+npm --prefix frontend test
+npm --prefix frontend run build
+```
 
-Tempos e acréscimos de horário de pico são fictícios. Os trajetos cobertos,
-nos dois sentidos, são Parque Ipanema ↔ Centro Cultural Usiminas,
-Parque das Cachoeiras ↔ Centro Cultural Usiminas e Centro Cultural Usiminas
-↔ Centro Cultural Aperam. Não há integração com mapas ou trânsito real.
+Os testes locais usam simulações; não executam o Haiku nem pagamentos reais.
+Os comandos de validação na AWS estão no [guia da bateria](docs/guias/bateria-remota.md).
 
-## Agente comprador
-
-Veja os [cenários locais com o Haiku e pagamentos x402](docs/evidencias/agente-local.md).
-
-## Persistência de tarefas e orçamento
-
-Veja a [implementação e validação local da persistência](docs/evidencias/persistencia-tarefas.md).
-
-## Execução remota
-
-A API autenticada de tarefas, o worker SQS e o seller em Lambda foram
-publicados na AWS. Quatro cenários com Cognito e Haiku reais validaram compra
-útil, escolha gratuita, teto zero e bloqueio apesar da autorização pelo chat.
-A interface e sua integração continuam como próxima etapa, em ambiente local.
-
-Antes de sintetizar ou publicar a infraestrutura, gere o pacote Linux:
+## Empacotar e publicar
 
 ```bash
 uv run --locked python scripts/empacotar_lambda.py
 cdk synth --no-lookups
 ```
 
-O build usa apenas dependências de execução fixadas no `uv.lock`, verifica
-os imports sem a `.venv` e gera `build/lambda/aplicacao.zip`, ignorado pelo Git.
-O synth rejeita pacotes antigos se os fontes ou o lock mudarem.
+O pacote usa dependências de execução fixadas no lock e verifica os imports
+sem depender da `.venv`. O resultado fica em `build/lambda/aplicacao.zip`, ignorado
+pelo Git. O synth rejeita pacotes desatualizados. Consulte o
+[guia de execução remota](docs/guias/execucao-remota.md) antes de fazer deploy.
 
-Veja a [arquitetura, configuração e operação](docs/execucao-remota.md),
-as [evidências reais e limitações](docs/evidencias/execucao-remota.md)
-e o [histórico dos testes locais](docs/evidencias/execucao-remota-preparacao.md).
+## Dependências
+
+O gerenciamento é feito pelo uv. Após alterar dependências, regenere o arquivo
+usado pela revisão de dependências do GitHub:
+
+```bash
+uv export --locked --all-groups --no-hashes --no-emit-project --no-header --output-file requirements.txt
+```
+
+Não edite `uv.lock` e `requirements.txt` manualmente.

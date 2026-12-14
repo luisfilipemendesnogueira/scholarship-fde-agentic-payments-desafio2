@@ -6,6 +6,7 @@ import time
 from datetime import UTC, datetime
 from getpass import getpass
 from pathlib import Path
+from typing import Any
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
@@ -46,7 +47,9 @@ def main() -> None:
     escolha = parser.add_mutually_exclusive_group(required=True)
     escolha.add_argument("--cenario", nargs="+", choices=[*CENARIOS, "todos"])
     escolha.add_argument("--consultar", metavar="TAREFA_ID")
-    parser.add_argument("--evidencias", type=Path, default=Path("docs/evidencias/extra3"))
+    parser.add_argument(
+        "--evidencias", type=Path, default=Path("docs/evidencias/execucao-remota/cenarios")
+    )
     args = parser.parse_args()
     if args.cenario and (
         len(set(args.cenario)) != len(args.cenario)
@@ -92,7 +95,7 @@ def main() -> None:
     token = login["AuthenticationResult"]["AccessToken"]
     del login
 
-    def chamar(caminho, dados=None):
+    def chamar(caminho: str, dados: dict[str, str] | None = None) -> dict[str, Any]:
         corpo = None if dados is None else json.dumps(dados).encode()
         requisicao = Request(
             api + caminho,
@@ -105,7 +108,8 @@ def main() -> None:
         )
         try:
             with urlopen(requisicao, timeout=40) as resposta:
-                return json.load(resposta)
+                documento: dict[str, Any] = json.load(resposta)
+                return documento
         except HTTPError as erro:
             print("HTTP:", erro.code)
             print(erro.read().decode())
@@ -113,7 +117,7 @@ def main() -> None:
                 "Não reenvie o pedido antes de conferir o identificador da tarefa."
             ) from None
 
-    def acompanhar(tarefa_id, nome):
+    def acompanhar(tarefa_id: str, nome: str) -> dict[str, Any]:
         tarefa_id = str(UUID(tarefa_id))
         print("Tarefa:", tarefa_id, flush=True)
         anterior = None

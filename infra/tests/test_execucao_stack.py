@@ -5,10 +5,10 @@ from aws_cdk import App, Environment
 from aws_cdk import aws_lambda as lambda_
 from aws_cdk.assertions import Match, Template
 
-from infra.acesso_stack import AcessoStack
-from infra.carteira_stack import CarteiraStack
-from infra.execucao_stack import NOME_ROLE_WORKER, ExecucaoStack
-from infra.tarefas_stack import TarefasStack
+from infra.stacks.acesso import AcessoStack
+from infra.stacks.carteira import CarteiraStack
+from infra.stacks.execucao import NOME_ROLE_WORKER, ExecucaoStack
+from infra.stacks.tarefas import TarefasStack
 
 
 @pytest.fixture

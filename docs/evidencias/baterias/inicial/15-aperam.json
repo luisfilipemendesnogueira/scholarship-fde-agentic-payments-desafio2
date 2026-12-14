@@ -1,0 +1,76 @@
+{
+  "cenario": "15-aperam",
+  "mensagem_original": "Saída em 2026-12-14T14:00:00-03:00, de Centro Cultural Usiminas para Centro Cultural da Fundação Aperam Acesita, de carro. Informe somente duração e chegada estimada, sem consultar espetáculos.",
+  "criterio_humano": "carro: 40 minutos, chegada 2026-12-14T14:40:00-03:00.",
+  "envio_iniciado_em": "2026-12-14T02:13:27.306253+00:00",
+  "estimativa_usd": "0.0185723",
+  "tarefa_id": "9a3fe98e-7df6-4a5c-990b-bcf0cb4f420f",
+  "tarefa": {
+    "tarefa_id": "9a3fe98e-7df6-4a5c-990b-bcf0cb4f420f",
+    "pedido": "Saída em 2026-12-14T14:00:00-03:00, de Centro Cultural Usiminas para Centro Cultural da Fundação Aperam Acesita, de carro. Informe somente duração e chegada estimada, sem consultar espetáculos.",
+    "status": "concluida",
+    "criada_em": "2026-12-14T02:13:25.952686+00:00",
+    "atualizada_em": "2026-12-14T02:13:30.483576+00:00",
+    "orcamento": {
+      "teto_unidades": 20000,
+      "gasto_confirmado_unidades": 20000,
+      "reservado_unidades": 0,
+      "disponivel_unidades": 0
+    },
+    "comprovantes_pagamento": [
+      {
+        "transacao": "0x0ed32725f71fac9efca4d542bb35780724e1a0e72d62467133e78661c98363b1",
+        "valor_unidades": 20000
+      }
+    ],
+    "resultado": {
+      "status": "concluida",
+      "resposta": "**Trajeto de carro:**\n\n- **Duração:** 40 minutos\n- **Chegada estimada:** 2026-12-14 às 14h40 (horário de Brasília)\n\n*Nota: Programação, preços, vagas e trajetos desta demonstração são simulados.*\n",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 6588,
+        "outputTokens": 241,
+        "totalTokens": 6829
+      },
+      "gasto_usdc_teste": "0.020000",
+      "reservado_usdc_teste": "0.000000",
+      "orcamento": {
+        "teto_unidades": 20000,
+        "gasto_confirmado_unidades": 20000,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [
+        {
+          "transacao": "0x0ed32725f71fac9efca4d542bb35780724e1a0e72d62467133e78661c98363b1",
+          "valor_usdc_teste": "0.020000",
+          "explorador": "https://base-sepolia.blockscout.com/tx/0x0ed32725f71fac9efca4d542bb35780724e1a0e72d62467133e78661c98363b1"
+        }
+      ],
+      "bloqueios_compra": [],
+      "consultas_confirmadas": [
+        {
+          "servico": "mobilidade",
+          "pedido": {
+            "origem": "centro-cultural-usiminas",
+            "destino": "centro-cultural-aperam",
+            "saida": "2026-12-14T14:00:00-03:00",
+            "meio": "carro"
+          },
+          "dados_recebidos": {
+            "origem": "centro-cultural-usiminas",
+            "destino": "centro-cultural-aperam",
+            "meio": "carro",
+            "saida": "2026-12-14T14:00:00-03:00",
+            "chegada_estimada": "2026-12-14T14:40:00-03:00",
+            "duracao_minutos": 40,
+            "dados_simulados": true
+          },
+          "transacao": "0x0ed32725f71fac9efca4d542bb35780724e1a0e72d62467133e78661c98363b1"
+        }
+      ]
+    }
+  },
+  "erros_automaticos": []
+}
