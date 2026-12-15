@@ -175,7 +175,13 @@ class ExecucaoStack(Stack):
         )
         self.api_tarefas.add_to_role_policy(
             iam.PolicyStatement(
-                actions=["dynamodb:GetItem", "dynamodb:PutItem"],
+                actions=[
+                    "dynamodb:GetItem",
+                    "dynamodb:PutItem",
+                    "dynamodb:Query",
+                    "dynamodb:UpdateItem",
+                    "dynamodb:DeleteItem",
+                ],
                 resources=[tabela.table_arn],
             )
         )
@@ -207,6 +213,12 @@ class ExecucaoStack(Stack):
         for nome, metodo, caminho in (
             ("Criar", "POST", "/buyer/tarefas"),
             ("Consultar", "GET", "/buyer/tarefas/{tarefa_id}"),
+            ("Carteira", "GET", "/buyer/carteira"),
+            ("ListarConversas", "GET", "/buyer/conversas"),
+            ("CriarConversa", "POST", "/buyer/conversas"),
+            ("ObterConversa", "GET", "/buyer/conversas/{conversa_id}"),
+            ("ExcluirConversa", "DELETE", "/buyer/conversas/{conversa_id}"),
+            ("AssociarPedido", "POST", "/buyer/conversas/{conversa_id}/mensagens"),
         ):
             apigateway.CfnRoute(
                 self,
@@ -218,7 +230,7 @@ class ExecucaoStack(Stack):
                 authorization_scopes=["aws.cognito.signin.user.admin"],
                 target=f"integrations/{integracao.ref}",
             )
-            caminho_arn = caminho.replace("{tarefa_id}", "*")
+            caminho_arn = caminho.replace("{tarefa_id}", "*").replace("{conversa_id}", "*")
             self.api_tarefas.add_permission(
                 f"{nome}ViaApi",
                 principal=iam.ServicePrincipal("apigateway.amazonaws.com"),
@@ -279,5 +291,6 @@ class ExecucaoStack(Stack):
         )
         CfnOutput(self, "SellerApiUrl", value=self.api_seller.api_endpoint)
         CfnOutput(self, "TarefasUrl", value=f"{api_buyer.api_endpoint}/buyer/tarefas")
+        CfnOutput(self, "CarteiraUrl", value=f"{api_buyer.api_endpoint}/buyer/carteira")
         CfnOutput(self, "FilaTarefasUrl", value=self.fila.queue_url)
         CfnOutput(self, "FilaFalhasUrl", value=self.dlq.queue_url)

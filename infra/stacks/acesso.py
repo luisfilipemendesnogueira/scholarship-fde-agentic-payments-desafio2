@@ -159,6 +159,7 @@ class AcessoStack(Stack):
                 allow_methods=[
                     apigateway.CorsHttpMethod.GET,
                     apigateway.CorsHttpMethod.POST,
+                    apigateway.CorsHttpMethod.DELETE,
                     apigateway.CorsHttpMethod.OPTIONS,
                 ],
                 allow_headers=["Authorization", "Content-Type"],

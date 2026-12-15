@@ -33,6 +33,57 @@ O backend aceita teto entre zero e 50.000 unidades (0,05 USDC de teste).
 Zero desabilita compras; não desabilita o modelo nem elimina o custo Bedrock.
 O chat não altera teto, usuário, role, chave, fila ou URL do seller.
 
+## Consulta de saldo
+
+`GET /buyer/carteira` usa o mesmo autorizador JWT e a Lambda da API de tarefas.
+Depois de validar as claims do access token, consulta o saldo ERC-20 do USDC
+na carteira compartilhada do comprador pelo RPC fixo `https://sepolia.base.org`.
+Primeiro confere `eth_chainId` e depois executa `eth_call` com `balanceOf`.
+Não aceita URL, rede, ativo ou endereço fornecido pelo cliente.
+
+Retorna endereço público, rede, ativo, decimais, `saldo_unidades` como texto,
+horário da consulta e indicação de carteira compartilhada, com `Cache-Control:
+no-store`. Falhas retornam 503 sem detalhes internos e sem saldo fictício.
+Essa rota não prepara clientes DynamoDB/SQS nem solicita STS, KMS ou Bedrock;
+as permissões IAM da API permanecem as mesmas. Não há assinatura nem transação.
+
+A rota exige novo empacotamento e deploy manual da stack `execucao`. A síntese
+publica o output `CarteiraUrl`; o build do frontend deve ser atualizado também.
+As evidências de rodadas anteriores não validam automaticamente essa rota nova.
+
+## Conversas persistentes
+
+As rotas `GET/POST /buyer/conversas`, `GET/DELETE /buyer/conversas/{conversa_id}`
+e `POST /buyer/conversas/{conversa_id}/mensagens` usam o mesmo autorizador JWT,
+escopo e Lambda da API de tarefas. Não criam inferências nem pagamentos.
+O dono vem das claims validadas, nunca do corpo da requisição.
+
+Metadados `CHAT#...` e referências `MENSAGEM#...` são armazenados na tabela
+existente, na partição do usuário. Históricos são lidos em páginas de até 20
+referências, com resultados hidratados das tarefas originais. O cliente não
+envia respostas ou gastos para substituir dados financeiros no servidor.
+
+O POST de tarefa mantém compatibilidade com `pedido` e `teto`. O frontend novo
+também envia `conversa_id`, `pergunta` e `requisicao_id`. Uma transação DynamoDB
+associa a mensagem, atualiza o chat e cria a tarefa antes do envio SQS. A criação
+falha se o chat não pertence ao usuário ou está em exclusão. O identificador de
+envio permite reconhecer uma tarefa no histórico se a resposta HTTP se perder;
+isso não adiciona reenvio automático nem promete idempotência global de POST.
+
+A exclusão marca primeiro o chat para impedir novos vínculos, remove as
+referências e por último os metadados. Falhas permitem tentar concluir a exclusão.
+Tarefas e registros financeiros são preservados, inclusive se o worker ainda
+estiver executando; a exclusão do chat não é cancelamento de uma transação.
+
+A role da API recebe Query, UpdateItem e DeleteItem somente na tabela do
+projeto, além de GetItem e PutItem já existentes. Não recebe KMS, STS ou Bedrock.
+As transações usam as permissões das operações subjacentes, conforme a
+[documentação DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis-iam.html).
+O CORS passa a permitir DELETE para clientes que acessam a API diretamente.
+Essas alterações exigem novo pacote, synth e deploy manual antes de publicar
+o frontend novo. Uma consulta automática de saldo a cada 30 segundos também
+gera leituras RPC e chamadas API/Lambda enquanto a página estiver visível.
+
 ## Configuração das Lambdas
 
 | Entrada | Variáveis definidas pelo CDK |

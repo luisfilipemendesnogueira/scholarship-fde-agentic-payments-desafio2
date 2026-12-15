@@ -24,10 +24,16 @@ export interface Task {
   comprovantes_pagamento?: { transacao: string; valor_unidades: number }[];
   resultado?: {
     resposta?: string;
+    consultas_confirmadas?: {
+      servico: string;
+      pedido: Record<string, string>;
+      transacao?: string;
+    }[];
     bloqueios_compra?: {
       servico: string;
       motivo: string;
       assinatura_solicitada: boolean;
+      valor_solicitado_unidades?: number;
     }[];
   };
   aviso?: string;
@@ -38,6 +44,14 @@ export interface Session {
   expires: number;
   email: string;
   user: string;
+}
+
+export interface Chat {
+  conversa_id: string;
+  titulo: string;
+  criada_em: string;
+  atualizada_em: string;
+  excluindo: boolean;
 }
 
 export interface Challenge {
@@ -168,9 +182,10 @@ export async function request(
   token: string,
   body?: object,
   signal?: AbortSignal,
+  method: "GET" | "POST" | "DELETE" = body ? "POST" : "GET",
 ): Promise<any> {
   const response = await fetch(`${config.api}${path}`, {
-    method: body ? "POST" : "GET",
+    method,
     headers: {
       Authorization: `Bearer ${token}`,
       ...(body ? { "Content-Type": "application/json" } : {}),

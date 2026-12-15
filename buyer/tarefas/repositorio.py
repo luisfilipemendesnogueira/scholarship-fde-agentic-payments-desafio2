@@ -9,6 +9,8 @@ from uuid import uuid4
 
 from botocore.exceptions import ClientError
 
+from buyer.tarefas.conversas import RepositorioConversas
+
 if TYPE_CHECKING:
     from mypy_boto3_dynamodb.service_resource import Table
 
@@ -18,6 +20,7 @@ LIMITE_EXECUCAO_SEGUNDOS = 600
 class RepositorioTarefas:
     def __init__(self, tabela: Table) -> None:
         self._tabela = tabela
+        self.conversas = RepositorioConversas(tabela)
 
     @staticmethod
     def chave(usuario_id: str, tarefa_id: str) -> dict[str, str]:
@@ -34,6 +37,10 @@ class RepositorioTarefas:
         usuario_id: str,
         pedido: str,
         teto_unidades: int,
+        *,
+        conversa_id: str | None = None,
+        pergunta: str | None = None,
+        requisicao_id: str | None = None,
     ) -> str:
         if not usuario_id.strip():
             raise ValueError("Usuário precisa ser informado.")
@@ -47,26 +54,31 @@ class RepositorioTarefas:
         tarefa_id = str(uuid4())
         agora = datetime.now(UTC).isoformat()
 
-        self._tabela.put_item(
-            Item={
-                **self.chave(usuario_id, tarefa_id),
-                "usuario_id": usuario_id,
-                "tarefa_id": tarefa_id,
-                "pedido": pedido.strip(),
-                "status": "pendente",
-                "criada_em": agora,
-                "atualizada_em": agora,
-                "teto_unidades": teto_unidades,
-                "gasto_confirmado_unidades": 0,
-                "reservado_unidades": 0,
-                "disponivel_unidades": teto_unidades,
-                "reservas": {},
-                "confirmadas": {},
-                "comprovantes": {},
-                "versao": 0,
-            },
-            ConditionExpression="attribute_not_exists(pk)",
-        )
+        item: dict[str, Any] = {
+            **self.chave(usuario_id, tarefa_id),
+            "usuario_id": usuario_id,
+            "tarefa_id": tarefa_id,
+            "pedido": pedido.strip(),
+            "status": "pendente",
+            "criada_em": agora,
+            "atualizada_em": agora,
+            "teto_unidades": teto_unidades,
+            "gasto_confirmado_unidades": 0,
+            "reservado_unidades": 0,
+            "disponivel_unidades": teto_unidades,
+            "reservas": {},
+            "confirmadas": {},
+            "comprovantes": {},
+            "versao": 0,
+        }
+        if conversa_id is not None:
+            if pergunta is None:
+                raise ValueError("Informe a pergunta da conversa.")
+            self.conversas.adicionar_tarefa(
+                usuario_id, conversa_id, item, pergunta, requisicao_id=requisicao_id
+            )
+        else:
+            self._tabela.put_item(Item=item, ConditionExpression="attribute_not_exists(pk)")
 
         return tarefa_id
 

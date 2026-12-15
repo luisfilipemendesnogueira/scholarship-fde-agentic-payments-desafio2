@@ -115,9 +115,19 @@ npm --prefix frontend run dev
 
 Abra **http://localhost:5173** e use o e-mail e a senha do convite Cognito.
 O chat recebe pedido e teto, acompanha a tarefa e mostra resposta, gasto e
-comprovantes. Cada envio tem seu próprio teto; a interface também soma os gastos
-da conversa. O [guia da interface](docs/guias/interface-local.md) explica a
+comprovantes. O teto é digitado com vírgula ou ponto e até seis casas decimais,
+entre zero e 0,05 USDC de teste. O painel também consulta o saldo da carteira
+compartilhada do comprador, separado do orçamento do pedido. A rota de saldo
+precisa estar publicada conforme o [guia remoto](docs/guias/execucao-remota.md#consulta-de-saldo).
+Cada envio tem seu próprio teto; a interface também soma os gastos
+da conversa. Os chats ficam salvos na conta, com abas e lixeira na navegação;
+as respostas incluem o rastreio das consultas registradas. O saldo da carteira
+é atualizado automaticamente enquanto o chat está visível. O
+[guia da interface](docs/guias/interface-local.md) explica a
 configuração e como testar pelo celular.
+
+Os destinos com mais de uma página aceitam arrasto com o mouse ou deslize com
+o dedo, além da navegação pelos indicadores e teclado.
 
 ## Executar o seller localmente
 

@@ -1,0 +1,70 @@
+{
+  "verificado_em": "2026-12-15T14:21:48.188320+00:00",
+  "stack": "luis-filipe-mendes-nogueira-desafio2-execucao",
+  "status_stack": "UPDATE_COMPLETE",
+  "pacote_sha256_base64": "KV6jjgoxEI1MVC3bsA2V2KSggyb890GPulRP60A96sw=",
+  "fontes_sha256": "7b49e34342c5c38b23a18e11a37a8bce58acb8d010c01a16940baa76ca0fadd0",
+  "funcoes": [
+    {
+      "funcao": "luis-filipe-mendes-nogueira-desafio2-seller",
+      "estado": "Active",
+      "atualizacao": "Successful",
+      "pacote_confere": true
+    },
+    {
+      "funcao": "luis-filipe-mendes-nogueira-desafio2-tarefas-api",
+      "estado": "Active",
+      "atualizacao": "Successful",
+      "pacote_confere": true
+    },
+    {
+      "funcao": "luis-filipe-mendes-nogueira-desafio2-worker",
+      "estado": "Active",
+      "atualizacao": "Successful",
+      "pacote_confere": true
+    }
+  ],
+  "rota_carteira": {
+    "route_key": "GET /buyer/carteira",
+    "autorizacao": "JWT",
+    "escopos": [
+      "aws.cognito.signin.user.admin"
+    ]
+  },
+  "rotas": [
+    {
+      "url": "https://iesmv4v8hj.execute-api.us-east-1.amazonaws.com/health",
+      "http": 200,
+      "esperado": 200
+    },
+    {
+      "url": "https://c92i8asi3a.execute-api.us-east-1.amazonaws.com/buyer/carteira",
+      "http": 401,
+      "esperado": 401
+    },
+    {
+      "url": "http://127.0.0.1:5173/",
+      "http": 200,
+      "esperado": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/healthz",
+      "http": 200,
+      "esperado": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/buyer/carteira",
+      "http": 401,
+      "esperado": 401
+    }
+  ],
+  "frontend": {
+    "arquivo_js": "/assets/index-BMKVPuqV.js",
+    "sha256": "12a730f0720a44c89db6e1f8837bdcee75784d408482c4661190ebfbd45ffcb6",
+    "marcadores_novos_presentes": true
+  },
+  "inferencia_executada": false,
+  "compra_executada": false,
+  "login_cognito_executado": false,
+  "observacao": "Hashes e autorização conferidos. O saldo autenticado pela interface e o gesto em navegador real ainda devem ser conferidos pelo usuário."
+}

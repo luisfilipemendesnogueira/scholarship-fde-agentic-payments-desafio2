@@ -1,5 +1,6 @@
 import { Wallet, ShieldCheck } from "lucide-react";
 import { money, type Task } from "../services/api";
+import { parseCap } from "../utils/budget";
 
 export default function BudgetPanel({
   task,
@@ -12,7 +13,9 @@ export default function BudgetPanel({
 }) {
   const budget = task?.orcamento;
   const waiting = !!task && !budget;
-  const total = budget?.teto_unidades ?? Math.round(Number(cap) * 1_000_000);
+  const parsedCap = parseCap(cap);
+  const unknown = waiting || (!budget && !parsedCap);
+  const total = budget?.teto_unidades ?? parsedCap?.units ?? 0;
   const spent = budget?.gasto_confirmado_unidades ?? 0;
   const reserved = budget?.reservado_unidades ?? 0;
   const available = budget?.disponivel_unidades ?? total;
@@ -25,9 +28,9 @@ export default function BudgetPanel({
         <h3>Orçamento do pedido</h3>
       </div>
       <div className="budget-total">
-        <span>{task ? "Teto do último pedido" : "Teto selecionado"}</span>
+        <span>{task ? "Teto do último pedido" : "Teto digitado"}</span>
         <strong>
-          {waiting ? "—" : money(total)} <small>USDC de teste</small>
+          {unknown ? "—" : money(total)} <small>USDC de teste</small>
         </strong>
       </div>
       <div className="budget-track" aria-hidden="true">
@@ -43,21 +46,21 @@ export default function BudgetPanel({
             <i className="dot gold-dot" />
             Gasto confirmado
           </dt>
-          <dd>{waiting ? "—" : money(spent)}</dd>
+          <dd>{unknown ? "—" : money(spent)}</dd>
         </div>
         <div>
           <dt>
             <i className="dot reserved-dot" />
             Reservado
           </dt>
-          <dd>{waiting ? "—" : money(reserved)}</dd>
+          <dd>{unknown ? "—" : money(reserved)}</dd>
         </div>
         <div>
           <dt>
             <i className="dot available-dot" />
             Disponível
           </dt>
-          <dd>{waiting ? "—" : money(available)}</dd>
+          <dd>{unknown ? "—" : money(available)}</dd>
         </div>
       </dl>
       {waiting && (

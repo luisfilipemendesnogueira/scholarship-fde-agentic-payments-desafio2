@@ -1,0 +1,92 @@
+{
+  "verificado_em": "2026-12-15T17:26:14.513341+00:00",
+  "stack": "luis-filipe-mendes-nogueira-desafio2-execucao",
+  "status_stack": "UPDATE_COMPLETE",
+  "pacote_sha256_base64": "qTGLLjeIzxxOt4Ec8hBVHGv6vyh0MI2Escxoc2G4pFs=",
+  "fontes_sha256": "60e2572b1199fba751d9fba290876b0974b70394f95316206af699c882f75de1",
+  "funcoes": [
+    {
+      "funcao": "luis-filipe-mendes-nogueira-desafio2-seller",
+      "estado": "Active",
+      "atualizacao": "Successful",
+      "pacote_confere": true
+    },
+    {
+      "funcao": "luis-filipe-mendes-nogueira-desafio2-tarefas-api",
+      "estado": "Active",
+      "atualizacao": "Successful",
+      "pacote_confere": true
+    },
+    {
+      "funcao": "luis-filipe-mendes-nogueira-desafio2-worker",
+      "estado": "Active",
+      "atualizacao": "Successful",
+      "pacote_confere": true
+    }
+  ],
+  "rota_carteira": {
+    "route_key": "GET /buyer/carteira",
+    "autorizacao": "JWT",
+    "escopos": [
+      "aws.cognito.signin.user.admin"
+    ]
+  },
+  "rotas": [
+    {
+      "url": "https://iesmv4v8hj.execute-api.us-east-1.amazonaws.com/health",
+      "http": 200,
+      "esperado": 200
+    },
+    {
+      "url": "https://c92i8asi3a.execute-api.us-east-1.amazonaws.com/buyer/conversas",
+      "http": 401,
+      "esperado": 401
+    },
+    {
+      "url": "http://127.0.0.1:5173/",
+      "http": 200,
+      "esperado": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/healthz",
+      "http": 200,
+      "esperado": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/buyer/conversas",
+      "http": 401,
+      "esperado": 401
+    }
+  ],
+  "frontend": {
+    "arquivo_js": "/assets/index-BMJnhqFT.js",
+    "sha256": "df0063b1cf3fa902e5abf699d1d1f6c0418e1ae316563a626b01a1dd792fe004",
+    "marcadores_novos_presentes": true
+  },
+  "inferencia_executada": false,
+  "compra_executada": false,
+  "login_cognito_executado": false,
+  "observacao": "Deploy e frontend conferidos; rotas exigem JWT. Testes locais: 340 Python e 68 frontend. Gestos e ajuste visual em navegador real dependem de conferência do usuário.",
+  "rotas_conversas": [
+    {
+      "rota": "GET /buyer/conversas",
+      "autorizacao": "JWT"
+    },
+    {
+      "rota": "DELETE /buyer/conversas/{conversa_id}",
+      "autorizacao": "JWT"
+    },
+    {
+      "rota": "POST /buyer/conversas/{conversa_id}/mensagens",
+      "autorizacao": "JWT"
+    },
+    {
+      "rota": "GET /buyer/conversas/{conversa_id}",
+      "autorizacao": "JWT"
+    },
+    {
+      "rota": "POST /buyer/conversas",
+      "autorizacao": "JWT"
+    }
+  ]
+}
