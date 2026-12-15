@@ -1,5 +1,10 @@
 # Evidências
 
+O [README principal](../../README.md#evidências-da-entrega) reúne a seleção
+para os requisitos. A [revisão de entrega](../guias/entrega.md) distingue
+registros locais, registros remotos e pendências, incluindo o par obrigatório
+de tetos 0,05 e 0,03 aprovado em uma rodada anterior.
+
 ## Etapas de construção
 
 | Etapa | Registro |

@@ -2,10 +2,13 @@
 
 ## Estado da entrega
 
-Infraestrutura publicada e fluxo remoto validado em 13/12/2026 no extra 3,
-com autenticação Cognito, Haiku no Bedrock e pagamentos em Base Sepolia.
-Veja as [evidências e o incidente preservado](../evidencias/execucao-remota/README.md).
-A interface e sua integração permanecem pendentes, em ambiente local, sem CloudFront.
+Infraestrutura publicada com autenticação Cognito, Haiku no Bedrock e pagamentos
+em Base Sepolia. Há [cenários reais de 14/12/2026](../evidencias/baterias/entrega-final/README.md)
+e [evidências anteriores, incluindo incidentes](../evidencias/execucao-remota/README.md).
+A interface de login e chat está implementada, roda localmente por
+[Docker Compose](docker.md) ou [Vite](interface-local.md) e usa o buyer publicado
+na AWS. Não há hospedagem da interface em CloudFront. O seller local do Compose
+não substitui o seller remoto usado pelo worker.
 
 ## Fluxo
 
@@ -41,7 +44,9 @@ O chat não altera teto, usuário, role, chave, fila ou URL do seller.
 São usados tokens temporários da role de execução, sem perfis locais ou chaves
 de acesso gravadas em arquivos. O CLI local continua usando os perfis existentes.
 As origens do frontend autorizadas são `http://localhost:5173` e
-`http://127.0.0.1:5173`; outro endereço exige alterar o CORS no CDK.
+`http://127.0.0.1:5173`. Um navegador que acesse a API diretamente a partir de
+outra origem exige ajustar CORS; usando o proxy `/api` do Vite ou Nginx, o
+navegador mantém a mesma origem, inclusive no acesso pelo celular.
 
 ## Falhas e mensagens repetidas
 
@@ -110,8 +115,9 @@ cdk bootstrap aws://631570928305/us-east-1 \
 ```
 
 3. Gerar o pacote, sintetizar e revisar `cdk diff --profile luisfilipe`.
-   O diff deve acrescentar recursos de tarefas/execução, CORS e a confiança
-   restrita no worker; não deve substituir as carteiras ou o pool Cognito.
+   Os recursos de tarefas/execução, CORS e confiança restrita no worker já foram
+   publicados. Uma atualização deve mostrar somente as mudanças pretendidas;
+   não aceitar substituição inesperada das carteiras ou do pool Cognito.
 4. Publicar manualmente a stack de execução e suas dependências:
 
 ```bash
