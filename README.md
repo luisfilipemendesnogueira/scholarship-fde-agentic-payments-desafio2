@@ -16,6 +16,7 @@ vagas não reserva ingressos. Usar o modelo gera custo AWS mesmo com teto zero.
 - [Índice das evidências](docs/evidencias/README.md): resultados e limitações por rodada.
 - [KPI medido](docs/analises/kpi.md) e [viabilidade econômica](docs/analises/viabilidade-economica.md): comparação retrospectiva, fontes e simulação Mainnet em dois volumes.
 - [Instruções para agentes de código](AGENTS.md).
+- [Proteção da main e Dependabot](docs/guias/github.md): configuração versionada e ativação manual no GitHub.
 
 ## Evidências da entrega
 
