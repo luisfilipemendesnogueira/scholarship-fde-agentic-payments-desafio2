@@ -5,6 +5,21 @@ do buyer, validações e CDK. Não exige instalar Python, uv ou Node no computad
 Requer Docker com Compose **2 ou superior**, incluindo Compose 5.
 Em WSL, habilite a integração do Docker Desktop.
 
+Todos os modos ficam no único `compose.yaml`. Os profiles habilitam serviços
+opcionais; os campos `x-tools` e `x-aws-tools` apenas compartilham configuração.
+
+| Profile | Serviços | Uso |
+|---|---|---|
+| Padrão, sem profile | `frontend`, `seller` | Interface estática na porta 5173 e API local na 8000. |
+| `dev` | `frontend-dev` | Vite com atualização automática na porta 5174. |
+| `tools` | `tools` | Testes, cálculos e empacotamento, sem montar credenciais. |
+| `aws` | `tools-aws`, `buyer-local` | Comandos autenticados e CLI local, com perfis do host montados para leitura. |
+
+`docker compose run --rm SERVICO ...` ativa o profile do serviço informado.
+Os comandos abaixo selecionam o serviço necessário; não é preciso habilitar
+todos os profiles. Os serviços padrão também são incluídos se usar apenas
+`docker compose --profile dev up`, sem selecionar um serviço.
+
 ## Abrir a aplicação
 
 Na raiz de um clone do repositório:
@@ -54,13 +69,18 @@ As imagens base usam tags de versão; não são fixadas por digest.
 ## Desenvolvimento da interface
 
 ```bash
-docker compose -f compose.yaml -f compose.dev.yaml up -d --build
+docker compose --profile dev up -d --build frontend-dev
 ```
 
-Usa Vite na mesma porta 5173, com atualização das alterações em `frontend/src`
+Abra **http://localhost:5174**. Usa Vite com atualização das alterações em `frontend/src`
 e `frontend/public`, montadas somente para leitura. Alterar dependências,
 configuração do Vite ou Dockerfile exige reconstruir a imagem.
-Para voltar ao build estático, execute `docker compose up -d --build`.
+`FRONTEND_DEV_PORT` altera essa porta. O build estático continua em 5173,
+permitindo conferir os dois modos ao mesmo tempo. Para encerrar o Vite:
+
+```bash
+docker compose stop frontend-dev
+```
 
 Para testar no celular da mesma rede:
 
@@ -93,9 +113,9 @@ O comando sem argumento roda a suíte pytest simulada, sem chamar AWS.
 Para check, testes e build da interface:
 
 ```bash
-docker compose -f compose.yaml -f compose.dev.yaml run --rm --no-deps frontend npm run check
-docker compose -f compose.yaml -f compose.dev.yaml run --rm --no-deps frontend npm test
-docker compose -f compose.yaml -f compose.dev.yaml run --rm --no-deps frontend npm run build
+docker compose run --rm --no-deps frontend-dev npm run check
+docker compose run --rm --no-deps frontend-dev npm test
+docker compose run --rm --no-deps frontend-dev npm run build
 ```
 
 Os artefatos desse build de frontend ficam no container temporário. O build
@@ -103,14 +123,15 @@ estático usado para servir a aplicação é produzido pelo Dockerfile.
 
 ## Comandos que acessam AWS
 
-Somente o override `compose.aws.yaml` disponibiliza os perfis locais ao serviço
-`tools`, montando `~/.aws` **somente para leitura**. Esse diretório não entra
+Somente `tools-aws` e `buyer-local`, no profile `aws`, disponibilizam os perfis
+locais, montando `~/.aws` **somente para leitura**. O serviço `tools` continua
+sem essa montagem. Esse diretório não entra
 nas imagens. Autentique-se antes pelo SSO/CLI no host; renove o login no host
 quando expirar. Perfis que dependem de programas externos via `credential_process`
 exigem que esses programas também existam no container.
 
 ```bash
-docker compose -f compose.yaml -f compose.aws.yaml run --rm tools \
+docker compose run --rm tools-aws \
   python scripts/validar_bateria.py \
   --executar --email SEU_EMAIL_CONVIDADO --orcamento-usd 1 \
   --pasta docs/evidencias/baterias/docker --cenario 01-gratuito
@@ -122,13 +143,13 @@ cria tarefa e gera custo AWS; não é executado ao subir o Compose.
 ### Buyer CLI e seller, ambos locais
 
 O comando abaixo executa o agente CLI no container, com o seller também no
-Compose. O override compartilha a rede do seller, permitindo usar loopback sem
+Compose. O serviço `buyer-local` compartilha a rede do seller, permitindo usar loopback sem
 relaxar a validação de HTTPS para sellers remotos. Bedrock, KMS, RPC e facilitador
 continuam externos; o orçamento da CLI é em memória.
 
 ```bash
 docker compose up -d seller
-docker compose -f compose.yaml -f compose.aws.yaml -f compose.local-buyer.yaml run --rm tools \
+docker compose run --rm buyer-local \
   python -m buyer.executar --teto 0 \
   --pedido "Liste as atrações de natureza em Ipatinga usando somente o catálogo gratuito."
 ```
@@ -137,6 +158,9 @@ O perfil de inferência esperado pelo CLI é `luisfilipe`; compras usam o perfil
 `desafio2-pagamento`, conforme a configuração existente. Teto zero evita compras,
 mas ainda gera inferência paga. A API de tarefas autenticada e o processamento
 SQS usados pelo chat permanecem na AWS; o comando CLI não os substitui.
+Sem um comando explícito, `buyer-local` mostra a ajuda da CLI e encerra;
+iniciar o profile não executa o agente. A dependência inicia o seller e aguarda
+seu healthcheck quando necessário.
 
 ## Empacotamento e deploy manual
 
@@ -153,8 +177,8 @@ wheels do lock e verifica os imports isolados das entradas Lambda.
 Após revisar o diff, o deploy pode ser feito manualmente pelo mesmo ambiente:
 
 ```bash
-docker compose -f compose.yaml -f compose.aws.yaml run --rm tools cdk diff --profile luisfilipe
-docker compose -f compose.yaml -f compose.aws.yaml run --rm tools \
+docker compose run --rm tools-aws cdk diff --profile luisfilipe
+docker compose run --rm tools-aws \
   cdk deploy luis-filipe-mendes-nogueira-desafio2-execucao \
   --profile luisfilipe --outputs-file cdk.out/execucao-outputs.json
 ```

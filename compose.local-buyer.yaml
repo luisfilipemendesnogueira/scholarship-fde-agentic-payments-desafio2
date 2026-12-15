@@ -1,9 +1,0 @@
-# CLI local compartilha a rede do seller; preserva a regra que limita HTTP a loopback.
-services:
-  tools:
-    network_mode: service:seller
-    depends_on:
-      seller:
-        condition: service_healthy
-    environment:
-      SELLER_URL: http://127.0.0.1:8000
