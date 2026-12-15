@@ -1,5 +1,37 @@
 name: viagens-vale-aco
 
+x-tools: &tools
+  profiles: [tools]
+  build:
+    context: .
+    target: tools
+  working_dir: /workspace
+  user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+  environment:
+    SELLER_URL: https://iesmv4v8hj.execute-api.us-east-1.amazonaws.com
+  volumes:
+    - .:/workspace
+  security_opt:
+    - no-new-privileges:true
+
+# Somente estes serviços recebem os perfis AWS do host, sempre para leitura.
+x-aws-tools: &aws-tools
+  <<: *tools
+  profiles: [aws]
+  environment: &aws-environment
+    SELLER_URL: https://iesmv4v8hj.execute-api.us-east-1.amazonaws.com
+    AWS_PROFILE: ${AWS_PROFILE:-luisfilipe}
+    AWS_REGION: us-east-1
+    AWS_DEFAULT_REGION: us-east-1
+  volumes:
+    - .:/workspace
+    - type: bind
+      source: ${AWS_CONFIG_DIRECTORY:-${HOME}/.aws}
+      target: /home/app/.aws
+      read_only: true
+      bind:
+        create_host_path: false
+
 services:
   frontend:
     build:
@@ -13,6 +45,30 @@ services:
       - "${FRONTEND_BIND:-127.0.0.1}:${FRONTEND_PORT:-5173}:8080"
     environment:
       BUYER_API_HOST: ${BUYER_API_HOST:-c92i8asi3a.execute-api.us-east-1.amazonaws.com}
+    security_opt:
+      - no-new-privileges:true
+
+  frontend-dev:
+    profiles: [dev]
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      target: development
+    ports:
+      - "${FRONTEND_BIND:-127.0.0.1}:${FRONTEND_DEV_PORT:-5174}:8080"
+    environment:
+      BUYER_PROXY_TARGET: https://${BUYER_API_HOST:-c92i8asi3a.execute-api.us-east-1.amazonaws.com}
+      VITE_COGNITO_CLIENT_ID: ${VITE_COGNITO_CLIENT_ID:-geb355b9p04bpn3je207muk8r}
+      VITE_COGNITO_REGION: ${VITE_COGNITO_REGION:-us-east-1}
+      VITE_BUYER_API_URL: /api
+    volumes:
+      - ./frontend/src:/app/src:ro
+      - ./frontend/public:/app/public:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
     security_opt:
       - no-new-privileges:true
 
@@ -33,15 +89,20 @@ services:
       - no-new-privileges:true
 
   tools:
-    profiles: [tools]
-    build:
-      context: .
-      target: tools
-    working_dir: /workspace
-    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    <<: *tools
+
+  tools-aws:
+    <<: *aws-tools
+
+  buyer-local:
+    <<: *aws-tools
+    # Preserva a regra do buyer que limita HTTP a loopback.
+    network_mode: service:seller
+    depends_on:
+      seller:
+        condition: service_healthy
     environment:
-      SELLER_URL: https://iesmv4v8hj.execute-api.us-east-1.amazonaws.com
-    volumes:
-      - .:/workspace
-    security_opt:
-      - no-new-privileges:true
+      <<: *aws-environment
+      SELLER_URL: http://127.0.0.1:8000
+    # Subir profiles não deve iniciar inferências ou compras.
+    command: ["python", "-m", "buyer.executar", "--help"]

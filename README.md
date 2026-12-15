@@ -93,6 +93,11 @@ o chat usa o backend autenticado já publicado na AWS. Veja o
 [guia Docker](docs/guias/docker.md) para desenvolvimento, testes, buyer CLI,
 celular e deploy manual pelo container de ferramentas.
 
+Todos os modos ficam em um único `compose.yaml`, com profiles `dev`, `tools` e
+`aws`. Para editar a interface com atualização automática, use
+`docker compose --profile dev up -d --build frontend-dev` e abra
+**http://localhost:5174**. A interface estática continua na porta 5173.
+
 Para usar o chat com os serviços locais de backend desligados, inicie somente
 a interface: `docker compose up -d --build frontend`. Ela encaminha os pedidos
 ao buyer AWS; não depende de seller ou worker rodando no computador.
