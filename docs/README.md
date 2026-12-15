@@ -7,6 +7,7 @@ Comece pelo [README do projeto](../README.md) para executar a aplicação e pelo
 
 | Guia | Conteúdo |
 |---|---|
+| [Docker Compose](guias/docker.md) | Interface, seller, ferramentas Python/Node, testes e comandos manuais AWS. |
 | [Interface local](guias/interface-local.md) | Login, chat, configuração, desktop e celular. |
 | [Execução remota](guias/execucao-remota.md) | Fluxo AWS, configuração, empacotamento e deploy. |
 | [Bateria de testes](guias/bateria-remota.md) | Testes com Haiku, estimativa de custo, evidências e retomada. |
@@ -16,6 +17,8 @@ Comece pelo [README do projeto](../README.md) para executar a aplicação e pelo
 
 | Análise | Conteúdo |
 |---|---|
+| [Comparação do KPI](analises/kpi.md) | Baseline simulada, decisões do agente, fontes e limites da amostra. |
+| [Viabilidade econômica](analises/viabilidade-economica.md) | Simulação Mainnet em dois volumes, seller e buyer separados, fontes e hipóteses. |
 | [Correções do agente](analises/correcoes-bateria37.md) | Horários, vagas, preços, orçamento e validação da cobertura. |
 | [Economia de consultas](analises/economia-consultas.md) | Quando dispensar mobilidade e preservar consultas independentes. |
 

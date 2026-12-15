@@ -1,0 +1,14 @@
+# Uso explícito para comandos autenticados; credenciais nunca entram na imagem.
+services:
+  tools:
+    environment:
+      AWS_PROFILE: ${AWS_PROFILE:-luisfilipe}
+      AWS_REGION: us-east-1
+      AWS_DEFAULT_REGION: us-east-1
+    volumes:
+      - type: bind
+        source: ${AWS_CONFIG_DIRECTORY:-${HOME}/.aws}
+        target: /home/app/.aws
+        read_only: true
+        bind:
+          create_host_path: false

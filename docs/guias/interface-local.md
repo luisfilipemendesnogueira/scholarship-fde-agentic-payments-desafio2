@@ -1,5 +1,7 @@
 # Interface local — Viagens no Vale do Aço
 
+Para executar sem instalar Node no host, use o [guia Docker Compose](docker.md).
+
 React e TypeScript com Vite. A aplicação abre em uma tela de login própria e,
 após autenticar, mostra um chat de agente de viagens. Mantém a base visual do
 [Cerebro X-Men](https://github.com/luisfilipemendesnogueira/Cerebro_X-Men):

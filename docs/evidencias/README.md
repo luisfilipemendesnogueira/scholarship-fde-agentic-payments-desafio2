@@ -14,6 +14,7 @@
 
 | Rodada | Revisão e dados |
 |---|---|
+| Entrega final, cenários obrigatórios | [Compra útil, bloqueio e gasto zero](baterias/entrega-final/README.md), com a tentativa interrompida identificada separadamente. |
 | Inicial, 37 pedidos | [Revisão](baterias/inicial/README.md). Inclui os problemas encontrados antes das correções. |
 | Correções, 10 pedidos | [Revisão](baterias/correcoes/README.md). Verifica as correções publicadas. |
 | Economia, 4 pedidos | [Revisão](baterias/economia/README.md). Inclui a falha de liquidação e a economia confirmada por preço. |
@@ -23,6 +24,12 @@ o dono da rodada para retomada; não contém senha nem access token.
 
 ## Registros auxiliares
 
+- [Docker Compose](docker.md): builds, testes nos containers, HTTP 402 das três rotas e proxy autenticado.
+
+- [Cálculos econômicos](economia/calculos.json) e [resumo](economia/resumo.txt):
+  simulação local com fontes e hipóteses em [Viabilidade econômica](../analises/viabilidade-economica.md), sem transações Mainnet.
+- [Saída da baseline do KPI](kpi/baseline.txt): cálculo local dos quatro casos;
+  metodologia e avaliação do agente em [Comparação do KPI](../analises/kpi.md).
 - [Prévia local das respostas corrigidas](baterias/previas/correcoes-local.json):
   recomposição dos dados antigos; não é nova execução do Haiku.
 - [Verificação do deploy da economia](deploy/economia.json): hashes das Lambdas
