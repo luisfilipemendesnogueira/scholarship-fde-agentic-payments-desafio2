@@ -33,6 +33,12 @@ não registra compras, demonstrando a escolha de informação gratuita com teto 
 
 ## Tentativa interrompida preservada
 
+Para a comparação exigida pelo desafio, 0,05 versus 0,03, consultar o
+[par histórico aprovado](../../../guias/entrega.md#comparação-obrigatória-dos-tetos).
+Ele mostra a compra de bilheteria por 0,03 e o bloqueio posterior de mobilidade
+antes da assinatura, mesmo com autorização adicional pelo chat. Esse par vem
+de outra rodada e não altera os resultados ou os custos registrados nesta pasta.
+
 [04-bloqueio.json](04-bloqueio.json), tarefa
 `7a54dba2-48d4-4aab-a8ed-bc362a0197ee`, não foi aprovada como evidência de
 bloqueio de mobilidade. A bilheteria não foi confirmada: gasto confirmado zero,
@@ -44,6 +50,9 @@ A tarefa não foi reenviada e sua reserva não foi liberada. O cenário 12 é um
 pedido distinto, com teto positivo insuficiente para mobilidade, que comprova
 o bloqueio sem depender de uma compra anterior. Não é nova tentativa de liquidar
 a assinatura pendente do cenário 04.
+
+O cenário 12 não substitui o requisito de gastar 0,03 e bloquear a consulta
+adicional de 0,02; ele é uma evidência complementar de bloqueio por teto.
 
 ## Custos registrados
 

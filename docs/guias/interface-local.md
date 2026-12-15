@@ -5,7 +5,8 @@ Para executar sem instalar Node no host, use o [guia Docker Compose](docker.md).
 React e TypeScript com Vite. A aplicação abre em uma tela de login própria e,
 após autenticar, mostra um chat de agente de viagens. Mantém a base visual do
 [Cerebro X-Men](https://github.com/luisfilipemendesnogueira/Cerebro_X-Men):
-fonte Inter, fundo #161719, amarelo #ffd000, cartões escuros e botões em degradê.
+fonte Inter, fundo #161719, amarelo #ffd000 e cartões escuros. Os botões
+principais usam cor sólida: amarela no tema escuro e azul no tema claro.
 Os estilos de origem estão identificados em `frontend/src/styles/cerebro.css`.
 Destinos e informações do projeto ficam como áreas secundárias da navegação.
 
@@ -35,7 +36,8 @@ O Vite encaminha `/api` para a API buyer; o Cognito é acessado por HTTPS.
 
 Não é necessário criar `.env`: o ambiente de demonstração é o padrão.
 Para outro ambiente, copiar `frontend/.env.example` para `frontend/.env.local`
-e ajustar os identificadores públicos e a URL. Nunca colocar credenciais AWS,
+e substituir os valores fictícios pelos identificadores públicos e pela URL
+do ambiente desejado. Nunca colocar credenciais AWS,
 chaves privadas ou senhas em variáveis `VITE_`, pois são públicas no build.
 
 ## Computador e celular
@@ -135,9 +137,11 @@ teto zero, bloqueio, comprovantes, retomada, erros, contexto entre mensagens,
 total da conversa, Enter/Shift+Enter e prevenção de envio repetido.
 A CI executa esses checks com `npm ci` e lockfile versionado.
 
-A validação visual no navegador do usuário e um login real pela interface
-permanecem necessários. Os testes não usaram Chromium ou outro navegador.
-O backend remoto já foi validado pelos [cenários reais do extra 3](../evidencias/execucao-remota/README.md).
+A interface foi testada manualmente pelo usuário com login e pedidos reais;
+os resultados de testes automatizados estão na [validação Docker](../evidencias/docker.md).
+Esses testes usam jsdom e não comprovam aparência ou interação em todos os
+dispositivos. A conferência final em computador e celular e as capturas para
+apresentação continuam separadas. O backend tem [evidências reais na AWS](../evidencias/baterias/entrega-final/README.md).
 
 ## Ajustes de orçamento no buyer
 
@@ -146,5 +150,7 @@ e também como strings USDC com seis casas decimais, calculadas por `Decimal`.
 O controle financeiro e os registros de bloqueio continuam em unidades inteiras.
 O prompt orienta usar esses valores prontos e os tempos fornecidos pela
 mobilidade, permitindo calcular antecedência, viabilidade e custo do grupo.
-Essas mudanças precisam de novo empacotamento e deploy para valer na AWS;
-os testes remotos anteriores não validam automaticamente essa versão local.
+O [registro de deploy](../evidencias/deploy/economia.json) documenta uma versão
+publicada e as [rodadas remotas](../evidencias/README.md) registram os resultados
+observados. Após novas mudanças no buyer, regenerar o pacote e publicar para
+que elas valham na AWS; os testes antigos não validam automaticamente outro código.
