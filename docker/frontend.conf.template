@@ -1,0 +1,31 @@
+server {
+    listen 8080;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+    client_max_body_size 32k;
+
+    location = /healthz {
+        access_log off;
+        return 200 "ok\n";
+    }
+
+    location /api/ {
+        proxy_pass https://${BUYER_API_HOST}/;
+        proxy_ssl_server_name on;
+        proxy_ssl_name ${BUYER_API_HOST};
+        proxy_ssl_verify on;
+        proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+        proxy_set_header Host ${BUYER_API_HOST};
+        proxy_set_header Authorization $http_authorization;
+        proxy_connect_timeout 10s;
+        proxy_read_timeout 40s;
+        proxy_redirect off;
+        add_header Cache-Control "no-store" always;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+        add_header Cache-Control "no-cache";
+    }
+}

@@ -1,0 +1,47 @@
+name: viagens-vale-aco
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      target: production
+      args:
+        VITE_COGNITO_CLIENT_ID: ${VITE_COGNITO_CLIENT_ID:-geb355b9p04bpn3je207muk8r}
+        VITE_COGNITO_REGION: ${VITE_COGNITO_REGION:-us-east-1}
+    ports:
+      - "${FRONTEND_BIND:-127.0.0.1}:${FRONTEND_PORT:-5173}:8080"
+    environment:
+      BUYER_API_HOST: ${BUYER_API_HOST:-c92i8asi3a.execute-api.us-east-1.amazonaws.com}
+    security_opt:
+      - no-new-privileges:true
+
+  seller:
+    build:
+      context: .
+      target: seller
+    ports:
+      - "127.0.0.1:${SELLER_PORT:-8000}:8000"
+    environment:
+      SELLER_ADDRESS: ${SELLER_ADDRESS:-0x26509a79B8470B05848DaAf506f695b04F39B0dd}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+    security_opt:
+      - no-new-privileges:true
+
+  tools:
+    profiles: [tools]
+    build:
+      context: .
+      target: tools
+    working_dir: /workspace
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    environment:
+      SELLER_URL: https://iesmv4v8hj.execute-api.us-east-1.amazonaws.com
+    volumes:
+      - .:/workspace
+    security_opt:
+      - no-new-privileges:true

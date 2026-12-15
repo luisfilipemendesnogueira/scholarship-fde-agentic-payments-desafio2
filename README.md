@@ -14,6 +14,7 @@ vagas não reserva ingressos. Usar o modelo gera custo AWS mesmo com teto zero.
 - [Mapa do código e da arquitetura](docs/arquitetura.md).
 - [Índice da documentação](docs/README.md): guias de uso, operação e análises.
 - [Índice das evidências](docs/evidencias/README.md): resultados e limitações por rodada.
+- [KPI medido](docs/analises/kpi.md) e [viabilidade econômica](docs/analises/viabilidade-economica.md): comparação retrospectiva, fontes e simulação Mainnet em dois volumes.
 
 ## Estrutura
 
@@ -45,6 +46,19 @@ Buyer, seller e infraestrutura compartilham o projeto uv da raiz. As entradas
 CLI e Lambda permanecem nos caminhos documentados no [mapa do projeto](docs/arquitetura.md).
 
 ## Instalar e abrir a interface
+
+Com Docker Compose, na raiz do projeto:
+
+```bash
+docker compose up -d --build
+```
+
+Abra **http://localhost:5173**. O Compose sobe a interface e o seller local;
+o chat usa o backend autenticado já publicado na AWS. Veja o
+[guia Docker](docs/guias/docker.md) para desenvolvimento, testes, buyer CLI,
+celular e deploy manual pelo container de ferramentas.
+
+Também é possível executar diretamente no computador:
 
 ```bash
 uv sync --locked --dev

@@ -1,0 +1,6 @@
+A: sessão 14:30; correta=False; motivos=chegada após o início
+B: sessão 14:30; correta=False; motivos=chegada após o início, vagas insuficientes
+C: sessão 14:30; correta=False; motivos=chegada após o início, vagas insuficientes
+D: sessão 14:30; correta=False; motivos=chegada após o início, preço final acima do limite
+
+KPI da baseline: 0/4 = 0.0%

@@ -4,6 +4,8 @@ Execute os comandos na raiz do repositório.
 
 | Script | Uso |
 |---|---|
+| `avaliar_baseline.py` | Reproduz a baseline local dos quatro casos do KPI, sem chamadas AWS ou pagamentos. |
+| `calcular_viabilidade.py` | Calcula receita, custos e equilíbrio na simulação Mainnet; `--salvar` registra os resultados localmente. |
 | `empacotar_lambda.py` | Gera o ZIP Linux e verifica imports isolados antes do CDK synth/deploy. |
 | `validar_remoto.py` | Executa os cenários básicos gratuito, zero, compra e bloqueio. Exige login Cognito. |
 | `validar_bateria.py` | Planeja ou executa a bateria completa, seleciona cenários e retoma pedidos por identificador. |
