@@ -19,8 +19,10 @@ docker compose ps
 - Saúde do seller: **http://localhost:8000/health**.
 
 Não precisa criar `.env`. O arquivo [.env.example](../../.env.example) contém
-as opções públicas e pode ser copiado para `.env` para personalizar portas,
-endereço do seller ou ambiente AWS. Se uma porta já estiver ocupada, encerre
+as opções com valores fictícios: para outro ambiente, copie para `.env` e
+substitua os exemplos pelos identificadores reais. Para mudar somente uma porta
+na demo, use uma variável no comando, sem copiar os exemplos fictícios.
+Se uma porta já estiver ocupada, encerre
 seu servidor anterior ou use, por exemplo, `FRONTEND_PORT=5174 docker compose up -d`.
 
 A interface é um build React servido pelo Nginx, com `/api` encaminhado por

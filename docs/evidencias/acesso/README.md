@@ -27,7 +27,11 @@ Senhas e tokens não foram incluídos nesta evidência.
 - CDK synth concluído.
 - Aviso AwsSolutions-COG2 mantido: MFA não obrigatório nesta demonstração.
 
-## Escopo atual
+## Escopo desta etapa em 13/12/2026
 
 O acesso remoto cobre a sessão autenticada.
 O agente e as compras continuam em execução local.
+
+Esse era o escopo na conclusão desta etapa. O fluxo posterior com agente e
+pagamentos na AWS está nas [evidências remotas](../execucao-remota/README.md);
+o estado atual está no [README do projeto](../../../README.md).

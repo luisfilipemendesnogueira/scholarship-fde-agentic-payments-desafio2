@@ -68,8 +68,10 @@ a tentativa com reserva e o primeiro teste de bloqueio, as execuções remotas
 registradas somam 0,14 confirmado e 0,02 ainda reservado. Isso não mede a fatura
 AWS; teto USDC não limita custos de modelo, execução ou armazenamento.
 
-A interface local e sua integração, KPI, viabilidade econômica e ensaio da
-apresentação permanecem para a próxima etapa. Não há reconciliação automática
+Na conclusão desta rodada, interface local e integração, KPI, viabilidade
+econômica e ensaio da apresentação ficaram para as etapas seguintes. Consulte
+o [README atual](../../../README.md) para o que já foi entregue depois.
+Não há reconciliação automática
 de reservas incertas ou retomada automática de uma conversa interrompida.
 
 ## Reprodução
