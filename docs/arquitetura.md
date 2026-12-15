@@ -21,8 +21,10 @@ Sepolia. Teto zero desativa compras, mas não elimina o uso do modelo na AWS.
 | `agente/modelo.py`, `agente/prompt.py` | Modelo Bedrock e instruções. |
 | `agente/horarios.py`, `agente/planejamento.py`, `agente/relato.py` | Cálculos e composição de respostas a partir dos dados confirmados. |
 | `pagamentos/` | Carteira pública, assinatura KMS, cliente x402, serviços e diagnóstico. |
+| `pagamentos/saldo.py` | Leitura pública do saldo USDC da carteira compartilhada, disponibilizada pela rota autenticada `/buyer/carteira`, sem assinatura. |
 | `orcamento/` | Contrato do orçamento, implementação em memória e implementação DynamoDB. |
 | `tarefas/` | Repositório de tarefas e API autenticada. |
+| `tarefas/conversas.py` | Histórico por conta, referências às tarefas e exclusão de chats sem apagar os registros financeiros. |
 | `acesso/` | Validação do contexto autenticado da sessão. |
 | `configuracao.py` | Configuração compartilhada da URL do seller. |
 | `tests/` | Testes agrupados pelas mesmas responsabilidades. |

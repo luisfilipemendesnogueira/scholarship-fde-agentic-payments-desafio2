@@ -6,10 +6,12 @@ from functools import lru_cache
 from typing import Any
 
 import boto3
+import httpx
 from botocore.config import Config
 from botocore.exceptions import BotoCoreError, ClientError
 
 from buyer.acesso.handler import handler as consultar_sessao
+from buyer.pagamentos.saldo import consultar_saldo
 from buyer.tarefas.api import Handler, criar_handler, resposta_http
 from buyer.tarefas.repositorio import RepositorioTarefas
 
@@ -61,6 +63,12 @@ def handler(
 
     if sessao["statusCode"] != 200:
         return sessao
+
+    if evento.get("routeKey") == "GET /buyer/carteira":
+        try:
+            return resposta_http(200, consultar_saldo())
+        except (httpx.HTTPError, ValueError, TypeError, AttributeError):
+            return resposta_http(503, {"erro": "Saldo da carteira temporariamente indisponível."})
 
     nome_tabela = os.environ.get("TABELA_TAREFAS_NOME", "").strip()
     url_fila = os.environ.get("FILA_TAREFAS_URL", "").strip()

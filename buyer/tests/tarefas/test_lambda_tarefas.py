@@ -5,6 +5,7 @@ from collections.abc import Iterator
 from typing import TYPE_CHECKING
 
 import boto3
+import httpx
 import pytest
 from botocore.exceptions import EndpointConnectionError
 
@@ -47,6 +48,34 @@ def nao_preparar(nome_tabela: str, url_fila: str) -> None:
 def test_sem_sessao_nao_prepara_clientes(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(lambda_tarefas, "preparar_handler", nao_preparar)
     assert lambda_tarefas.handler({"routeKey": "POST /buyer/tarefas"}, None)["statusCode"] == 401
+
+
+def test_carteira_sem_token_nao_consulta_rpc(monkeypatch: pytest.MonkeyPatch) -> None:
+    def consultar() -> dict[str, object]:
+        raise AssertionError("Sem autenticação não deve consultar saldo.")
+
+    monkeypatch.setattr(lambda_tarefas, "consultar_saldo", consultar)
+    assert lambda_tarefas.handler({"routeKey": "GET /buyer/carteira"}, None)["statusCode"] == 401
+
+
+def test_carteira_autenticada_nao_cria_clientes_de_tarefa(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(lambda_tarefas, "preparar_handler", nao_preparar)
+    monkeypatch.setattr(lambda_tarefas, "consultar_saldo", lambda: {"saldo_unidades": "0"})
+    resposta = lambda_tarefas.handler(evento("GET /buyer/carteira"), None)
+    assert resposta["statusCode"] == 200
+    assert json.loads(resposta["body"]) == {"saldo_unidades": "0"}
+    assert resposta["headers"]["Cache-Control"] == "no-store"
+
+
+def test_falha_rpc_nao_expoe_detalhes_ou_saldo_inventado(monkeypatch: pytest.MonkeyPatch) -> None:
+    def consultar() -> dict[str, object]:
+        raise httpx.ConnectError("detalhe interno de conexão")
+
+    monkeypatch.setattr(lambda_tarefas, "consultar_saldo", consultar)
+    resposta = lambda_tarefas.handler(evento("GET /buyer/carteira"), None)
+    assert resposta["statusCode"] == 503
+    assert "saldo_unidades" not in resposta["body"]
+    assert "interno" not in resposta["body"]
 
 
 @pytest.mark.parametrize(("tabela", "fila"), [("", "https://fila.example"), ("tarefas", "")])

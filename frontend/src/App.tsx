@@ -27,6 +27,7 @@ import {
   Settings2,
   Sun,
   Ticket,
+  Trash2,
   UserRound,
   X,
 } from "lucide-react";
@@ -41,6 +42,7 @@ import {
   validTaskId,
   type Session,
   type Task,
+  type Chat,
 } from "./services/api";
 import {
   conversationRequest,
@@ -50,11 +52,17 @@ import {
 } from "./utils/conversation";
 import LoginPage from "./pages/LoginPage";
 import BudgetPanel from "./components/BudgetPanel";
+import WalletPanel from "./components/WalletPanel";
+import TaskTrace from "./components/TaskTrace";
+import { highlightFacts } from "./utils/highlight";
+import { parseCap } from "./utils/budget";
 import Destinations from "./components/Destinations";
 import { suggestions } from "./data/catalog";
 
 const storageKey = (user: string) => `vale:tarefa:${user}`;
 const themeKey = "vale:theme";
+const chatKey = (user: string) => `vale:chat:${user}`;
+const pendingKey = (user: string, chat: string) => `vale:envio:${user}:${chat}`;
 type Theme = "light" | "dark";
 const initialTheme = (): Theme => {
   try {
@@ -142,6 +150,8 @@ function Message({
                 remarkPlugins={[remarkGfm]}
                 skipHtml
                 components={{
+                  p: ({ children }) => <p>{highlightFacts(children)}</p>,
+                  li: ({ children }) => <li>{highlightFacts(children)}</li>,
                   a: ({ children, href }) => (
                     <a href={href} target="_blank" rel="noopener noreferrer">
                       {children}
@@ -180,6 +190,7 @@ function Message({
               )}
             </div>
           )}
+          {task && <TaskTrace task={task} />}
           {(task?.comprovantes_pagamento?.length ?? 0) > 0 && (
             <details className="message-receipts">
               <summary>
@@ -233,13 +244,255 @@ export default function App() {
   const [pollCycle, setPollCycle] = useState(0);
   const [showSettings, setShowSettings] = useState(false);
   const [showBudget, setShowBudget] = useState(false);
+  const [chats, setChats] = useState<Chat[]>([]);
+  const [chatId, setChatId] = useState("");
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [historyError, setHistoryError] = useState("");
+  const [chatMutation, setChatMutation] = useState(false);
+  const chatIdRef = useRef("");
+  const historyAbort = useRef<AbortController | null>(null);
+  const optionsDialog = useRef<HTMLDialogElement>(null);
   const composer = useRef<HTMLTextAreaElement>(null);
   const log = useRef<HTMLDivElement>(null);
   const submitLock = useRef(false);
   const previousUser = useRef("");
   const active = hasUnfinished(turns);
-  const frozen = submitting || active || uncertain;
+  const frozen =
+    submitting ||
+    active ||
+    uncertain ||
+    historyLoading ||
+    chatMutation ||
+    !!historyError;
   const totals = conversationTotals(turns);
+  const parsedCap = parseCap(cap);
+
+  useEffect(() => {
+    const dialog = optionsDialog.current;
+    if (showSettings && session) dialog?.showModal();
+    else if (dialog?.open) dialog.close();
+  }, [showSettings, session]);
+
+  useEffect(() => {
+    if (!session) return;
+    const controller = new AbortController();
+    setHistoryLoading(true);
+    setHistoryError("");
+    async function load() {
+      let opened = false;
+      try {
+        const data = await request(
+          "/buyer/conversas",
+          session!.token,
+          undefined,
+          controller.signal,
+        );
+        if (controller.signal.aborted) return;
+        const list: Chat[] = data.conversas;
+        setChats(list);
+        let remembered = "";
+        try {
+          remembered = sessionStorage.getItem(chatKey(session!.user)) || "";
+        } catch {
+          /* opcional */
+        }
+        const selected =
+          list.find(
+            (chat) => chat.conversa_id === remembered && !chat.excluindo,
+          ) || list.find((chat) => !chat.excluindo);
+        if (selected) {
+          opened = true;
+          await openChat(selected.conversa_id);
+        } else {
+          let legacy = "";
+          try {
+            legacy = sessionStorage.getItem(storageKey(session!.user)) || "";
+          } catch {
+            /* opcional */
+          }
+          if (validTaskId(legacy)) {
+            let old: Task;
+            try {
+              old = await request(
+                `/buyer/tarefas/${legacy}`,
+                session!.token,
+                undefined,
+                controller.signal,
+              );
+            } catch (err) {
+              if (err instanceof ApiError && err.status === 404) {
+                sessionStorage.removeItem(storageKey(session!.user));
+                selectChatId("");
+                setTurns([]);
+                setTask(null);
+                setError(
+                  "Tarefa não encontrada. Você pode iniciar outra conversa.",
+                );
+                return;
+              }
+              throw err;
+            }
+            if (controller.signal.aborted) return;
+            const chat = await createChat("Pedido acompanhado");
+            await request(
+              `/buyer/conversas/${chat.conversa_id}/mensagens`,
+              session!.token,
+              { tarefa_id: old.tarefa_id },
+            );
+            opened = true;
+            await openChat(chat.conversa_id);
+          } else {
+            setTurns([]);
+            setTask(null);
+            setChatId("");
+            chatIdRef.current = "";
+          }
+        }
+      } catch (err) {
+        if (controller.signal.aborted) return;
+        if (err instanceof ApiError && [401, 403].includes(err.status))
+          expire();
+        else
+          setHistoryError(
+            "Não foi possível carregar suas conversas. Tente entrar novamente.",
+          );
+      } finally {
+        if (!controller.signal.aborted && !opened) setHistoryLoading(false);
+      }
+    }
+    void load();
+    return () => {
+      controller.abort();
+      historyAbort.current?.abort();
+    };
+  }, [session?.user, session?.token]);
+
+  function selectChatId(id: string) {
+    chatIdRef.current = id;
+    setChatId(id);
+    try {
+      if (id && session) sessionStorage.setItem(chatKey(session.user), id);
+      else if (session) sessionStorage.removeItem(chatKey(session.user));
+    } catch {
+      /* O histórico fica no servidor. */
+    }
+  }
+  async function createChat(title = "Nova conversa"): Promise<Chat> {
+    const chat: Chat = await request("/buyer/conversas", session!.token, {
+      titulo: title.slice(0, 80),
+    });
+    setChats((previous) => [
+      chat,
+      ...previous.filter((item) => item.conversa_id !== chat.conversa_id),
+    ]);
+    return chat;
+  }
+  async function openChat(id: string) {
+    historyAbort.current?.abort();
+    const controller = new AbortController();
+    historyAbort.current = controller;
+    selectChatId(id);
+    setHistoryLoading(true);
+    setHistoryError("");
+    setError("");
+    setTask(null);
+    setTurns([]);
+    setPolling(false);
+    setUncertain(false);
+    setPrompt("");
+    navigate("chat");
+    try {
+      let next = "";
+      const loaded: Turn[] = [];
+      do {
+        const data = await request(
+          `/buyer/conversas/${id}${next ? `?apos=${encodeURIComponent(next)}` : ""}`,
+          session!.token,
+          undefined,
+          controller.signal,
+        );
+        loaded.push(...data.mensagens);
+        next = data.proxima || "";
+      } while (next && !controller.signal.aborted);
+      if (controller.signal.aborted || chatIdRef.current !== id) return;
+      let pending = "";
+      try {
+        pending = sessionStorage.getItem(pendingKey(session!.user, id)) || "";
+      } catch {
+        /* opcional */
+      }
+      if (pending && loaded.some((turn) => turn.key === pending)) {
+        sessionStorage.removeItem(pendingKey(session!.user, id));
+        pending = "";
+      }
+      setTurns(loaded);
+      const current =
+        loaded.findLast((turn) => turn.task && !terminal(turn.task.status))
+          ?.task ||
+        loaded.at(-1)?.task ||
+        null;
+      setTask(current);
+      setResumeId(current?.tarefa_id || "");
+      if (pending) {
+        setUncertain(true);
+        setError(
+          "Há um envio sem confirmação nesta conversa. Reabra para verificar se a tarefa foi registrada; não repita a compra sem revisão.",
+        );
+      }
+    } catch (err) {
+      if (controller.signal.aborted) return;
+      if (err instanceof ApiError && [401, 403].includes(err.status)) expire();
+      else
+        setHistoryError(
+          "Não foi possível abrir esta conversa. Selecione-a novamente para tentar.",
+        );
+    } finally {
+      if (!controller.signal.aborted) setHistoryLoading(false);
+    }
+  }
+  async function deleteChat(chat: Chat) {
+    if (submitting || chatMutation) return;
+    setChatMutation(true);
+    try {
+      await request(
+        `/buyer/conversas/${chat.conversa_id}`,
+        session!.token,
+        undefined,
+        undefined,
+        "DELETE",
+      );
+      setChats((previous) =>
+        previous.filter((item) => item.conversa_id !== chat.conversa_id),
+      );
+      try {
+        sessionStorage.removeItem(pendingKey(session!.user, chat.conversa_id));
+      } catch {
+        /* opcional */
+      }
+      if (chatIdRef.current === chat.conversa_id) {
+        historyAbort.current?.abort();
+        setHistoryLoading(false);
+        selectChatId("");
+        setTask(null);
+        setTurns([]);
+        setError("");
+        setHistoryError("");
+        setPrompt("");
+        setUncertain(false);
+        setPolling(false);
+        setResumeId("");
+        sessionStorage.removeItem(storageKey(session!.user));
+      }
+    } catch (err) {
+      if (err instanceof ApiError && [401, 403].includes(err.status)) expire();
+      else
+        setError(
+          "Não foi possível concluir a exclusão. Tente novamente pela lixeira.",
+        );
+    } finally {
+      setChatMutation(false);
+    }
+  }
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -313,18 +566,14 @@ export default function App() {
       setTurns([]);
       setTask(null);
       setUncertain(false);
+      setChats([]);
+      selectChatId("");
+      setHistoryError("");
     }
     previousUser.current = value.user;
     setSession(value);
     setError("");
     navigate("chat");
-    let id = "";
-    try {
-      id = sessionStorage.getItem(storageKey(value.user)) || "";
-    } catch {
-      /* opcional */
-    }
-    if (validTaskId(id)) track(id);
   }
   useEffect(() => {
     if (!session) return;
@@ -334,6 +583,7 @@ export default function App() {
   useEffect(() => {
     if (!session || !task?.tarefa_id || terminal(task.status)) return;
     const controller = new AbortController();
+    const expectedChat = chatIdRef.current;
     let timer: ReturnType<typeof setTimeout>;
     let count = 0;
     setPolling(true);
@@ -345,7 +595,8 @@ export default function App() {
           undefined,
           controller.signal,
         );
-        if (controller.signal.aborted) return;
+        if (controller.signal.aborted || expectedChat !== chatIdRef.current)
+          return;
         updateTask(data);
         setError("");
         if (terminal(data.status)) {
@@ -361,7 +612,8 @@ export default function App() {
         }
         timer = setTimeout(poll, 3000);
       } catch (err) {
-        if (controller.signal.aborted) return;
+        if (controller.signal.aborted || expectedChat !== chatIdRef.current)
+          return;
         setPolling(false);
         if (err instanceof ApiError && [401, 403].includes(err.status))
           expire();
@@ -388,7 +640,14 @@ export default function App() {
       controller.abort();
       clearTimeout(timer);
     };
-  }, [session, task?.tarefa_id, pollCycle]);
+  }, [session, task?.tarefa_id, pollCycle, chatId]);
+  useEffect(() => {
+    if (!task || !terminal(task.status)) return;
+    const next = turns.find(
+      (turn) => turn.task && !terminal(turn.task.status),
+    )?.task;
+    if (next) setTask(next);
+  }, [task?.status, turns]);
   useEffect(() => {
     const node = log.current;
     node?.scrollTo({
@@ -401,7 +660,14 @@ export default function App() {
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (submitLock.current || frozen || !prompt.trim() || !session) return;
+    if (
+      submitLock.current ||
+      frozen ||
+      !prompt.trim() ||
+      !session ||
+      !parsedCap
+    )
+      return;
     if (session.expires <= Date.now()) {
       expire();
       return;
@@ -415,17 +681,56 @@ export default function App() {
     setPrompt("");
     setTask(null);
     setTurns((previous) => [...previous, { key, question, sending: true }]);
+    let taskSent = false;
+    let destination = chatIdRef.current;
     try {
+      if (!destination) {
+        const chat = await createChat(question);
+        destination = chat.conversa_id;
+        selectChatId(destination);
+      }
+      sessionStorage.setItem(pendingKey(session.user, destination), key);
+      taskSent = true;
       const data = await request("/buyer/tarefas", session.token, {
         pedido: payload,
-        teto: cap,
+        teto: parsedCap.value,
+        conversa_id: destination,
+        pergunta: question,
+        requisicao_id: key,
       });
       if (!validTaskId(data.tarefa_id))
         throw new Error("Identificador ausente.");
       remember(session.user, data.tarefa_id);
+      sessionStorage.removeItem(pendingKey(session.user, destination));
+      setChats((previous) =>
+        previous.map((chat) =>
+          chat.conversa_id === destination
+            ? {
+                ...chat,
+                titulo:
+                  chat.titulo === "Nova conversa"
+                    ? question.slice(0, 80)
+                    : chat.titulo,
+                atualizada_em: new Date().toISOString(),
+              }
+            : chat,
+        ),
+      );
       track(data.tarefa_id, question, key);
     } catch (err) {
+      if (!taskSent) {
+        setTurns((previous) => previous.filter((turn) => turn.key !== key));
+        setPrompt(question);
+        if (err instanceof ApiError && [401, 403].includes(err.status))
+          expire();
+        else
+          setError(
+            "Não foi possível preparar a conversa para salvar este pedido. Tente novamente.",
+          );
+        return;
+      }
       if (err instanceof ApiError && [401, 403].includes(err.status)) {
+        sessionStorage.removeItem(pendingKey(session.user, destination));
         setTurns((previous) => previous.filter((turn) => turn.key !== key));
         setPrompt(question);
         expire();
@@ -436,10 +741,13 @@ export default function App() {
         validTaskId(err.taskId)
       ) {
         remember(session.user, err.taskId);
+        sessionStorage.removeItem(pendingKey(session.user, destination));
         track(err.taskId, question, key);
       } else {
         const rejected =
           err instanceof ApiError && err.status >= 400 && err.status < 500;
+        if (rejected)
+          sessionStorage.removeItem(pendingKey(session.user, destination));
         const message = rejected
           ? err.message
           : "Não foi possível confirmar o envio. O pedido pode ter sido criado. Verifique com o responsável antes de enviar novamente.";
@@ -469,6 +777,11 @@ export default function App() {
     setResumeId("");
     setPolling(false);
     setUncertain(false);
+    setChats([]);
+    selectChatId("");
+    setHistoryError("");
+    setHistoryLoading(false);
+    setShowSettings(false);
     previousUser.current = "";
     navigate("chat");
     if (token) {
@@ -479,22 +792,30 @@ export default function App() {
       }
     }
   }
-  function newConversation() {
-    if (frozen) return;
-    if (session) {
-      try {
-        sessionStorage.removeItem(storageKey(session.user));
-      } catch {
-        /* opcional */
-      }
+  async function newConversation() {
+    if (submitting || chatMutation || historyLoading || !session) return;
+    setChatMutation(true);
+    try {
+      const chat = await createChat();
+      historyAbort.current?.abort();
+      selectChatId(chat.conversa_id);
+      sessionStorage.removeItem(storageKey(session.user));
+      setTurns([]);
+      setTask(null);
+      setPrompt("");
+      setResumeId("");
+      setError("");
+      setHistoryError("");
+      setUncertain(false);
+      setPolling(false);
+      navigate("chat");
+      composer.current?.focus();
+    } catch (err) {
+      if (err instanceof ApiError && [401, 403].includes(err.status)) expire();
+      else setError("Não foi possível criar a conversa. Tente novamente.");
+    } finally {
+      setChatMutation(false);
     }
-    setTurns([]);
-    setTask(null);
-    setPrompt("");
-    setResumeId("");
-    setError("");
-    navigate("chat");
-    composer.current?.focus();
   }
   function choose(index: number) {
     if (frozen) return;
@@ -503,18 +824,41 @@ export default function App() {
     navigate("chat");
     setTimeout(() => composer.current?.focus(), 0);
   }
-  function resume(event: FormEvent) {
+  async function resume(event: FormEvent) {
     event.preventDefault();
     if (!validTaskId(resumeId)) {
       setError("Informe um identificador de tarefa válido.");
       return;
     }
     if (!session) return;
-    remember(session.user, resumeId);
-    setUncertain(false);
-    setError("");
-    navigate("chat");
-    track(resumeId);
+    setChatMutation(true);
+    try {
+      let destination = chatIdRef.current;
+      if (!destination) {
+        const chat = await createChat("Pedido acompanhado");
+        destination = chat.conversa_id;
+        selectChatId(destination);
+      }
+      await request(
+        `/buyer/conversas/${destination}/mensagens`,
+        session.token,
+        { tarefa_id: resumeId },
+      );
+      remember(session.user, resumeId);
+      setUncertain(false);
+      setError("");
+      navigate("chat");
+      track(resumeId);
+      setShowSettings(false);
+    } catch (err) {
+      setError(
+        err instanceof ApiError
+          ? err.message
+          : "Não foi possível acompanhar este pedido.",
+      );
+    } finally {
+      setChatMutation(false);
+    }
   }
   function download(value: Task) {
     const url = URL.createObjectURL(
@@ -611,7 +955,7 @@ export default function App() {
         >
           <button
             className="botao new-chat"
-            disabled={frozen}
+            disabled={submitting || chatMutation || historyLoading}
             onClick={newConversation}
           >
             <Plus size={17} />
@@ -640,6 +984,46 @@ export default function App() {
               Sobre o projeto
             </button>
           </nav>
+          <section className="saved-chats" aria-label="Histórico de conversas">
+            <h2>Conversas</h2>
+            <p className="history-note">
+              Apagar um chat não cancela pedidos nem apaga comprovantes
+              financeiros.
+            </p>
+            {historyLoading && <p role="status">Carregando histórico…</p>}
+            {!chats.length && !historyLoading && (
+              <p>Seus chats ficam salvos aqui.</p>
+            )}
+            {chats.map((chat) => (
+              <div className="saved-chat-row" key={chat.conversa_id}>
+                <button
+                  className="saved-chat-tab"
+                  aria-current={
+                    chatId === chat.conversa_id && view === "chat"
+                      ? "page"
+                      : undefined
+                  }
+                  disabled={submitting || chatMutation || chat.excluindo}
+                  title={chat.titulo}
+                  onClick={() => void openChat(chat.conversa_id)}
+                >
+                  <MessageSquare size={15} />
+                  <span>
+                    {chat.excluindo ? "Exclusão incompleta" : chat.titulo}
+                  </span>
+                </button>
+                <button
+                  className="icon-button delete-chat"
+                  aria-label={`Excluir conversa: ${chat.titulo}`}
+                  title="Excluir chat e histórico. Não cancela tarefas nem apaga comprovantes financeiros."
+                  disabled={submitting || chatMutation}
+                  onClick={() => void deleteChat(chat)}
+                >
+                  <Trash2 size={15} />
+                </button>
+              </div>
+            ))}
+          </section>
           <div className="sidebar-footer">
             <span className="sidebar-region">Vale do Aço · Minas Gerais</span>
             <a
@@ -662,14 +1046,23 @@ export default function App() {
                   <h1>Agente de viagens</h1>
                   <p>Vale do Aço · Minas Gerais</p>
                 </div>
-                <button
-                  className="icon-button budget-toggle"
-                  aria-label="Mostrar orçamento"
-                  aria-expanded={showBudget}
-                  onClick={() => setShowBudget(!showBudget)}
-                >
-                  <Settings2 size={20} />
-                </button>
+                <div className="chat-title-actions">
+                  <button
+                    className="icon-button"
+                    aria-label="Opções do agente"
+                    onClick={() => setShowSettings(true)}
+                  >
+                    <Settings2 size={19} />
+                  </button>
+                  <button
+                    className="icon-button budget-toggle"
+                    aria-label="Mostrar orçamento"
+                    aria-expanded={showBudget}
+                    onClick={() => setShowBudget(!showBudget)}
+                  >
+                    <Settings2 size={20} />
+                  </button>
+                </div>
               </div>
               <div
                 className="chat-log"
@@ -679,6 +1072,11 @@ export default function App() {
                 aria-live="polite"
                 aria-relevant="additions text"
               >
+                {historyError && (
+                  <p className="message-error" role="alert">
+                    {historyError}
+                  </p>
+                )}
                 {!turns.length && (
                   <div className="chat-welcome">
                     <h2>Como posso ajudar na sua visita?</h2>
@@ -753,28 +1151,24 @@ export default function App() {
                   <div className="chat-composer-toolbar">
                     <div className="chat-cap">
                       <label htmlFor="teto">Teto deste pedido</label>
-                      <select
+                      <input
                         id="teto"
+                        type="text"
+                        inputMode="decimal"
                         value={cap}
                         onChange={(event) => setCap(event.target.value)}
                         disabled={frozen}
-                      >
-                        {["0", "0.01", "0.02", "0.03", "0.04", "0.05"].map(
-                          (value) => (
-                            <option key={value} value={value}>
-                              {money(Number(value) * 1000000)}{" "}
-                              {value === "0"
-                                ? "· sem compras"
-                                : "USDC de teste"}
-                            </option>
-                          ),
-                        )}
-                      </select>
+                        placeholder="0,05"
+                        maxLength={14}
+                        aria-invalid={!parsedCap}
+                        aria-describedby="teto-ajuda"
+                      />
+                      <span className="cap-unit">USDC de teste</span>
                     </div>
                     <button
                       className="botao chat-send"
                       aria-label="Enviar mensagem"
-                      disabled={frozen || !prompt.trim()}
+                      disabled={frozen || !prompt.trim() || !parsedCap}
                     >
                       {submitting ? (
                         <LoaderCircle className="spin" size={19} />
@@ -784,6 +1178,13 @@ export default function App() {
                       <span>Enviar</span>
                     </button>
                   </div>
+                  <p
+                    id="teto-ajuda"
+                    className={`cap-help ${!parsedCap ? "warning" : ""}`}
+                  >
+                    Digite de 0 a 0,05, com até seis casas decimais. Zero
+                    desativa compras.
+                  </p>
                 </form>
                 <p className="chat-composer-note">
                   <span>Cada mensagem cria um pedido com teto próprio.</span>
@@ -804,6 +1205,13 @@ export default function App() {
               >
                 <X size={20} />
               </button>
+              <WalletPanel
+                key={session.user}
+                token={session.token}
+                completedTaskId={
+                  task && terminal(task.status) ? task.tarefa_id : ""
+                }
+              />
               <BudgetPanel task={task} cap={cap} working={active} />
               <div className="conversation-total">
                 <h3>Total desta conversa</h3>
@@ -816,39 +1224,9 @@ export default function App() {
                   <strong>{money(totals.reserved)}</strong>
                 </p>
                 <small>
-                  Soma dos pedidos acompanhados nesta conversa, não do saldo da
-                  carteira. Ao atualizar a página, apenas o último pedido é
-                  recuperado.
+                  Soma dos pedidos deste chat, separada do saldo da carteira.
                 </small>
               </div>
-              <details
-                className="advanced"
-                open={showSettings}
-                onToggle={(event) => setShowSettings(event.currentTarget.open)}
-              >
-                <summary>
-                  <Settings2 size={16} />
-                  Opções do agente <ChevronDown size={14} />
-                </summary>
-                <form onSubmit={resume}>
-                  <label htmlFor="tarefa">Acompanhar pedido existente</label>
-                  <input
-                    id="tarefa"
-                    value={resumeId}
-                    onChange={(event) => setResumeId(event.target.value.trim())}
-                    placeholder="Identificador do pedido"
-                    required
-                  />
-                  <button className="botao" disabled={submitting || polling}>
-                    Consultar pedido
-                  </button>
-                  <p>Consulta o mesmo pedido sem repetir uma compra.</p>
-                </form>
-                <p>
-                  Transporte: carro, ônibus, a pé ou bicicleta. Informe sua
-                  escolha na mensagem.
-                </p>
-              </details>
               <p className="chat-cost-note">
                 Dados turísticos simulados; consultas não reservam ingressos. Os
                 pagamentos usam USDC de teste. O uso do agente gera custo AWS,
@@ -902,6 +1280,45 @@ export default function App() {
           </main>
         )}
       </div>
+      <dialog
+        className="agent-options"
+        ref={optionsDialog}
+        aria-label="Opções do agente"
+        onCancel={() => setShowSettings(false)}
+      >
+        <header>
+          <h2>Opções do agente</h2>
+          <button
+            type="button"
+            className="icon-button"
+            aria-label="Fechar opções do agente"
+            onClick={() => setShowSettings(false)}
+          >
+            <X size={18} />
+          </button>
+        </header>
+        <form onSubmit={resume}>
+          <label htmlFor="tarefa">Acompanhar pedido existente</label>
+          <input
+            id="tarefa"
+            value={resumeId}
+            onChange={(event) => setResumeId(event.target.value.trim())}
+            placeholder="Identificador do pedido"
+            required
+          />
+          <button
+            className="botao"
+            disabled={submitting || polling || chatMutation}
+          >
+            Consultar pedido
+          </button>
+          <p>Consulta o mesmo pedido sem repetir uma compra.</p>
+        </form>
+        <p>
+          Transporte: carro, ônibus, a pé ou bicicleta. Informe sua escolha na
+          mensagem.
+        </p>
+      </dialog>
     </div>
   );
 }

@@ -29,6 +29,14 @@ o dono da rodada para retomada; não contém senha nem access token.
 
 ## Registros auxiliares
 
+- [Deploy de conversas e rastreio](deploy/conversas-rastreio.json):
+  hashes das Lambdas, cinco rotas de conversas com JWT e frontend atualizado;
+  sem inferências ou pagamentos.
+
+- [Deploy de carteira, teto digitável e destinos](deploy/carteira-teto-destinos.json):
+  hashes das Lambdas, nova rota protegida por JWT, HTTP 401 sem token e frontend
+  atualizado em localhost; sem inferências ou compras.
+
 - [Docker Compose](docker.md): builds, testes nos containers, HTTP 402 das três rotas e proxy autenticado.
 
 - [Cálculos econômicos](economia/calculos.json) e [resumo](economia/resumo.txt):

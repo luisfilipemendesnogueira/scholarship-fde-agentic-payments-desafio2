@@ -66,7 +66,8 @@ para aceitar conexões de outros dispositivos; localhost no PC não depende diss
 1. Entrar com o e-mail convidado e a senha atual ou temporária do Cognito.
    No primeiro acesso, a tela solicita uma nova senha conforme a política do pool.
 2. Escrever uma mensagem ou escolher um dos exemplos do chat.
-3. Selecionar o teto do novo pedido entre zero e 0,05 USDC de teste.
+3. Digitar o teto do novo pedido entre zero e 0,05 USDC de teste, usando vírgula
+   ou ponto e até seis casas decimais, por exemplo `0,025001`.
    O orçamento para ingressos em reais deve estar na mensagem.
 4. Clicar em “Enviar” ou usar Enter; Shift + Enter insere uma nova linha.
    É enviado somente `pedido` e `teto` como texto.
@@ -83,11 +84,70 @@ Não existe um teto agregado da conversa imposto pelo backend; a autorização
 financeira do backend continua sendo por tarefa. O contexto textual também não
 substitui o cache de consultas ou garante atualidade de vagas e preços.
 
-O histórico visual completo fica apenas em memória. Depois de atualizar a página,
-é possível acompanhar o último pedido pelo identificador salvo, mas não recuperar
-toda a conversa. “Nova conversa” limpa o contexto local e não dispara compras.
+Os chats e o histórico ficam salvos na conta, na AWS. As abas aparecem abaixo
+de “Sobre o projeto”; cada uma tem a própria lixeira à direita. “Nova conversa”
+cria um chat vazio e não dispara o agente nem uma compra. Ao reabrir um chat,
+o contexto usa somente as mensagens desse histórico, e as tarefas são consultadas
+pelos identificadores existentes, sem repetir POST de compra.
+
+Apagar um chat remove seus metadados e mensagens do histórico disponível na
+interface. Não cancela tarefas em execução, não movimenta fundos e não apaga
+reservas ou comprovantes do registro financeiro das tarefas. Esses registros
+continuam vinculados ao dono para revisão operacional. Em uma exclusão que
+falhou, a lixeira permite tentar concluir a limpeza; novos pedidos não podem
+ser associados ao chat marcado para exclusão.
+
+Login e expiração da sessão não apagam os chats. O último chat aberto fica
+identificado no `sessionStorage`, separado por usuário; o conteúdo fica no
+servidor. Um marcador de envio sem confirmação também fica nessa sessão local:
+reabrir o chat recupera a tarefa registrada sem repetir a compra. Se o envio
+ainda não puder ser confirmado, novos envios naquele chat continuam bloqueados.
 Após o login, navegar nos destinos não envia mensagens; ao escolher uma atração, o texto é
 preenchido no chat e o teto sugerido é zero.
+
+O carrossel de destinos pode ser arrastado horizontalmente com o mouse. No
+celular, deslize com o dedo; a rolagem vertical continua disponível. Indicadores
+e botões de navegação acompanham a página, e as setas do teclado também funcionam
+quando o carrossel está em foco. Arrastar não aciona “Consultar no catálogo”.
+
+## Saldo da carteira e teto digitado
+
+O painel mostra o saldo de **USDC de teste na Base Sepolia** da carteira
+compartilhada do comprador, com seis casas decimais, horário da consulta e link
+para o endereço público. Não é uma carteira individual de cada convidado nem
+uma estimativa em reais ou dólares. ETH e outros ativos não entram nesse saldo.
+
+O saldo é consultado após o login, quando uma tarefa acompanhada termina e
+automaticamente a cada 30 segundos enquanto a aba está visível. Ao voltar
+para a janela, ele também pode ser atualizado, respeitando um intervalo mínimo
+de 15 segundos entre atualizações automáticas. O botão “Atualizar saldo da carteira”
+permite consultar novamente. Não há compras, assinaturas ou inferências nessa atualização.
+Falha na consulta mostra indisponibilidade, sem transformar erro em saldo zero;
+se houver uma consulta anterior, ela fica identificada como último saldo.
+
+A consulta usa a rota autenticada `GET /buyer/carteira`, que lê o saldo pelo RPC
+da rede. Não assina, movimenta fundos, cria tarefa ou executa o modelo. Requisições
+da API/Lambda podem gerar custo AWS; a consulta não é uma compra x402.
+O saldo mostrado pode mudar com outras tarefas da carteira compartilhada e não
+garante fundos para uma compra futura.
+
+O campo do teto substitui a lista de valores fixos. Valores negativos, acima de
+0,05, com mais de seis casas ou em notação científica impedem o envio. A vírgula
+é convertida em ponto antes do JSON; o backend continua validando o limite.
+Apagar o campo não significa autorizar teto zero: é necessário digitar `0`.
+
+Saldo da carteira, teto por tarefa, gasto da conversa e disponível após reservas
+são informações distintas. Aumentar o saldo não altera o teto de um pedido em
+andamento; editar o campo só configura o próximo pedido. O painel do pedido
+anterior continua mostrando o teto confirmado pelo servidor.
+
+Para a nova consulta de saldo funcionar na AWS, é necessário regenerar o pacote
+e fazer deploy manual da stack de execução, que adiciona a rota e sua permissão
+de invocação. A API não recebe permissões novas de KMS, inferência ou assinatura.
+Depois reconstrua a interface (`docker compose up -d --build frontend`).
+A [verificação desta publicação](../evidencias/deploy/carteira-teto-destinos.json)
+registra os hashes publicados, a proteção JWT e o build servido localmente.
+Não inclui login Cognito real nem conferência visual do gesto em um navegador.
 
 Senhas, sessão de desafio e access token ficam apenas na memória da aba.
 Não há refresh token persistido. Ao atualizar ou expirar a sessão, entrar
@@ -97,7 +157,9 @@ solicitação, o token remoto ainda fica sujeito à própria expiração.
 
 O último identificador de tarefa fica no `sessionStorage`, separado por usuário.
 Depois de entrar novamente, ele permite consultar o resultado sem criar outra
-tarefa. “Opções do agente” também aceita um identificador existente em “Acompanhar pedido” e informa
+tarefa; a interface pode associar esse pedido a um chat para recuperar o histórico
+da versão anterior. “Opções do agente”, no cabeçalho do chat, abre uma janela
+que aceita um identificador existente em “Acompanhar pedido” e informa
 os quatro meios de transporte disponíveis. O usuário deve pedir o transporte
 no texto; o modelo não recebe opções para alterar configuração de pagamento.
 
@@ -134,8 +196,25 @@ npm --prefix frontend run build
 Os testes usam Vitest, jsdom, Testing Library e HTTP simulado: não abrem navegador,
 não pedem senha real e não chamam AWS. Cobrem login, troca de senha temporária,
 teto zero, bloqueio, comprovantes, retomada, erros, contexto entre mensagens,
-total da conversa, Enter/Shift+Enter e prevenção de envio repetido.
+total da conversa, Enter/Shift+Enter, prevenção de envio repetido, teto digitado,
+saldo da carteira e eventos de arrasto. O gesto nativo de toque e a aparência
+devem ser conferidos em um navegador real pelo usuário; jsdom não emula física de rolagem.
 A CI executa esses checks com `npm ci` e lockfile versionado.
+
+## Rastreio e apresentação
+
+Cada resposta inclui um rastreio do pedido baseado em consultas confirmadas,
+comprovantes, bloqueios e reservas fornecidos pelo backend. Uma reserva pendente
+nunca aparece como pagamento confirmado. O rastreio não inventa chamadas de
+catálogo, ordem temporal ou etapas internas do modelo; é um resumo dos registros
+disponíveis, não transmissão de ferramentas em tempo real.
+
+Preços em reais, horários e valores em USDC no texto são destacados em negrito
+sem alterar os dados ou executar HTML do modelo. O painel direito resume carteira,
+orçamento e total do chat, com layout compacto e sem rolagem própria. Os detalhes
+ficam na resposta e as opções avançadas em uma janela. “Sobre o projeto” centraliza
+texto, imagem e botão. A conferência visual nas alturas de tela e dispositivos
+da apresentação continua necessária; jsdom não mede geometria ou gestos reais.
 
 A interface foi testada manualmente pelo usuário com login e pedidos reais;
 os resultados de testes automatizados estão na [validação Docker](../evidencias/docker.md).

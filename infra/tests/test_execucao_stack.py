@@ -45,7 +45,16 @@ def test_rotas_de_tarefas_exigem_access_token(
     templates: tuple[Template, Template, Template],
 ) -> None:
     template, _, _ = templates
-    for rota in ("POST /buyer/tarefas", "GET /buyer/tarefas/{tarefa_id}"):
+    for rota in (
+        "POST /buyer/tarefas",
+        "GET /buyer/tarefas/{tarefa_id}",
+        "GET /buyer/carteira",
+        "GET /buyer/conversas",
+        "POST /buyer/conversas",
+        "GET /buyer/conversas/{conversa_id}",
+        "DELETE /buyer/conversas/{conversa_id}",
+        "POST /buyer/conversas/{conversa_id}/mensagens",
+    ):
         template.has_resource_properties(
             "AWS::ApiGatewayV2::Route",
             {
@@ -157,7 +166,7 @@ def test_frontend_local_tem_cors_sem_curinga(
             "CorsConfiguration": {
                 "AllowOrigins": ["http://localhost:5173", "http://127.0.0.1:5173"],
                 "AllowHeaders": ["Authorization", "Content-Type"],
-                "AllowMethods": ["GET", "POST", "OPTIONS"],
+                "AllowMethods": ["GET", "POST", "DELETE", "OPTIONS"],
                 "MaxAge": 600,
             },
         },
