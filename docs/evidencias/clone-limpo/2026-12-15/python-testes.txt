@@ -1,0 +1,14 @@
+ Container desafio2-clone-limpo-tools-run-82c558b51ad5 Creating
+ Container desafio2-clone-limpo-tools-run-82c558b51ad5 Created
+........................................................................ [ 21%]
+........................................................................ [ 42%]
+........................................................................ [ 63%]
+........................................................................ [ 84%]
+....................................................                     [100%]
+=============================== warnings summary ===============================
+../opt/venv/lib/python3.13/site-packages/mangum/adapter.py:65
+  /opt/venv/lib/python3.13/site-packages/mangum/adapter.py:65: DeprecationWarning: There is no current event loop
+    asyncio.get_event_loop()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+340 passed, 1 warning in 53.23s

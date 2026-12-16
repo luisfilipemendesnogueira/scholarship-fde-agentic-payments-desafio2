@@ -1,0 +1,129 @@
+[
+  {
+    "comando": [
+      "docker",
+      "compose",
+      "-p",
+      "desafio2-clone-limpo",
+      "run",
+      "--rm",
+      "--no-deps",
+      "tools",
+      "ruff",
+      "check",
+      "."
+    ],
+    "exit_code": 0,
+    "segundos": 2.01,
+    "log": "python-lint.txt"
+  },
+  {
+    "comando": [
+      "docker",
+      "compose",
+      "-p",
+      "desafio2-clone-limpo",
+      "run",
+      "--rm",
+      "--no-deps",
+      "tools",
+      "ruff",
+      "format",
+      "--check",
+      "."
+    ],
+    "exit_code": 0,
+    "segundos": 1.38,
+    "log": "python-format.txt"
+  },
+  {
+    "comando": [
+      "docker",
+      "compose",
+      "-p",
+      "desafio2-clone-limpo",
+      "run",
+      "--rm",
+      "--no-deps",
+      "tools",
+      "mypy"
+    ],
+    "exit_code": 137,
+    "segundos": 345.51,
+    "log": "python-tipos.txt"
+  },
+  {
+    "comando": [
+      "docker",
+      "compose",
+      "-p",
+      "desafio2-clone-limpo",
+      "run",
+      "--rm",
+      "--no-deps",
+      "tools",
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "exit_code": 0,
+    "segundos": 61.69,
+    "log": "python-testes.txt"
+  },
+  {
+    "comando": [
+      "docker",
+      "compose",
+      "-p",
+      "desafio2-clone-limpo",
+      "run",
+      "--rm",
+      "--no-deps",
+      "frontend-dev",
+      "npm",
+      "run",
+      "check"
+    ],
+    "exit_code": 0,
+    "segundos": 5.71,
+    "log": "frontend-check.txt"
+  },
+  {
+    "comando": [
+      "docker",
+      "compose",
+      "-p",
+      "desafio2-clone-limpo",
+      "run",
+      "--rm",
+      "--no-deps",
+      "frontend-dev",
+      "npm",
+      "test"
+    ],
+    "exit_code": 0,
+    "segundos": 15.71,
+    "log": "frontend-testes.txt"
+  },
+  {
+    "comando": [
+      "docker",
+      "compose",
+      "-p",
+      "desafio2-clone-limpo",
+      "run",
+      "--rm",
+      "--no-deps",
+      "frontend-dev",
+      "npm",
+      "run",
+      "build"
+    ],
+    "exit_code": 0,
+    "segundos": 3.29,
+    "log": "frontend-build.txt"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "verificado_em": "2026-12-16T01:49:17.961964+00:00",
+  "commit": "bb1e330147002ccfa92b30d3a6379caba6d227e9",
+  "diretorio": "/tmp/desafio2-clone-limpo-20261215",
+  "git_status": "",
+  "sem_env_host": true,
+  "sem_venv_host": true,
+  "sem_node_modules_host": true,
+  "frontend": {
+    "url": "http://localhost:15173/",
+    "http_status": "200",
+    "exit_code": 0
+  },
+  "health": {
+    "url": "http://localhost:15173/healthz",
+    "http_status": "200",
+    "exit_code": 0
+  },
+  "proxy_buyer_sem_token": {
+    "url": "http://localhost:15173/api/buyer/sessao",
+    "http_status": "401",
+    "exit_code": 0
+  }
+}

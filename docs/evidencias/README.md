@@ -29,6 +29,8 @@ o dono da rodada para retomada; não contém senha nem access token.
 
 ## Registros auxiliares
 
+- [Clone limpo](clone-limpo/2026-12-15/README.md): instalação isolada, versões, checks e tela de login, sem compras ou deploy.
+
 - [Capturas do frontend e terminal](capturas/2026-12-15/README.md): dez categorias, ofertas remotas HTTP 402 e POST sem token com verificação no DynamoDB.
 
 - [Deploy de conversas e rastreio](deploy/conversas-rastreio.json):

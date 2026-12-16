@@ -1,0 +1,44 @@
+ Container desafio2-clone-limpo-frontend-dev-run-79f8b30816db Creating
+ Container desafio2-clone-limpo-frontend-dev-run-79f8b30816db Created
+
+> viagens-no-vale@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /app
+
+ Vitest  fsModuleCache is enabled, but its directory "/app/node_modules/.vitest-cache" could not be created (EACCES: permission denied, mkdir '/app/node_modules/.vitest-cache'). Continuing without caching modules on disk. Set `fsModuleCache: false` to disable the cache and this warning.
+ ✓ tests/budget.test.ts (17 tests) 12ms
+ ✓ tests/conversation.test.ts (5 tests) 11ms
+ ✓ tests/trace.test.tsx (4 tests) 192ms
+ ✓ tests/wallet.test.tsx (7 tests) 352ms
+ ✓ tests/destinations.test.tsx (6 tests) 368ms
+ ✓ tests/app.test.tsx (29 tests) 9630ms
+   ✓ Planejamento local com backend remoto simulado (29)
+     ✓ salva chats separados na conta, reabre o histórico e mantém após novo login 1235ms
+     ✓ lixeira exclui o chat e histórico da conta sem reenviar ou cancelar tarefas 565ms
+     ✓ recupera envio sem resposta pelo histórico sem criar outra compra 369ms
+     ✓ aceita teto digitado com vírgula e seis casas sem alterar o teto confirmado 414ms
+     ✓ não cria tarefa com teto inválido -1 324ms
+     ✓ não cria tarefa com teto inválido 0,050001 328ms
+     ✓ não cria tarefa com teto inválido 0.0000001 347ms
+     ✓ não cria tarefa com teto inválido 1e-2 363ms
+     ✓ acompanha a tarefa devolvida no HTTP 503 sem criar outra 359ms
+     ✓ bloqueia reenvio enquanto a tarefa está pendente 340ms
+     ✓ não reenvia um POST que sofreu falha de conexão 314ms
+     ✓ não executa HTML retornado pelo modelo nem carrega imagens externas 303ms
+     ✓ mantém o teto de 0,03 e mostra bloqueio sem propor crédito pelo chat 452ms
+     ✓ recupera sessão expirada acompanhando o mesmo identificador 418ms
+     ✓ mantém mensagens anteriores e envia contexto com o teto do novo pedido 619ms
+     ✓ nova conversa limpa mensagens e contexto sem criar pedido 313ms
+
+ Test Files  6 passed (6)
+      Tests  68 passed (68)
+   Start at  01:54:55
+   Duration  13.20s (environment 41%, tests 40%, setup 9%, import 6%, transform 4%)
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
