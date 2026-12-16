@@ -11,19 +11,26 @@ Os estilos de origem estão identificados em `frontend/src/styles/cerebro.css`.
 Destinos e informações do projeto ficam como áreas secundárias da navegação.
 
 O seletor de tema oferece modo claro e escuro; a preferência fica no navegador.
-Somente essa preferência é persistida no `localStorage`, sem credenciais. Todas
-as áreas da aplicação, inclusive destinos, exigem login.
+O chat persiste suas conversas na AWS. A tela MetaMask também mantém pendências
+e histórico financeiro em `localStorage`, sem credenciais, assinaturas ou payloads
+de pagamento. Todas as áreas da aplicação, inclusive destinos e MetaMask, exigem login.
 
-As fotografias são das atrações reais, obtidas do Wikimedia Commons; os créditos,
-licenças e enquadramentos estão disponíveis em `/creditos.html`. Atrações sem
-fotografia identificada mostram um espaço neutro com o nome, sem imagem inventada.
+As fotografias são das atrações reais. Parque Ipanema e Centro Cultural Usiminas
+usam imagens do Wikimedia Commons; Usipa, Fundação Aperam, Tijota, Cachoeira Bela
+Vista, Pico do Ana Moura, Parque das Cachoeiras e Serra dos Cocais usam os arquivos
+fornecidos pelo responsável pelo projeto. Os créditos e a origem estão em
+`/creditos.html` e `frontend/src/data/photos.json`. Para os arquivos fornecidos,
+autoria e licença não foram informadas; eles não herdam os créditos das fotos
+anteriores. Atrações sem fotografia identificada mostram um espaço neutro com
+o nome, sem imagem inventada.
 A fonte Inter é servida localmente, com sua licença em `public/`.
 
 A Usipa está no catálogo do seller e na lista editorial de cartões em
-`frontend/src/data/catalog.ts`, na categoria Lazer. A foto do lago, de HVL,
-foi obtida do [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lago_da_Usipa,_Ipatinga_MG.JPG)
-e está em domínio público. É servida localmente como `/images/usipa.jpg`,
-com referência em `photos.json` e nos créditos. A programação continua fictícia.
+`frontend/src/data/catalog.ts`, na categoria Lazer. A nova foto aérea é servida
+localmente como `/images/usipa.jpg`. As sete fotos fornecidas foram preparadas
+como JPEG para web, com dimensões máximas de 1600 × 1200 e menos de 480 KiB por
+arquivo, sem alterar os originais em Downloads. A foto da Serra dos Cocais
+também é usada no fundo da página. A programação continua fictícia.
 Ao incluir destinos, atualize também essa lista do frontend; publicar apenas o
 seller não cria um cartão. No frontend de produção em Docker, reconstrua com
 `docker compose up -d --build frontend` para disponibilizar a alteração na tela.
@@ -79,7 +86,8 @@ para aceitar conexões de outros dispositivos; localhost no PC não depende diss
    ou ponto e até seis casas decimais, por exemplo `1,025001`.
    O orçamento para ingressos em reais deve estar na mensagem.
 4. Clicar em “Enviar” ou usar Enter; Shift + Enter insere uma nova linha.
-   É enviado somente `pedido` e `teto` como texto.
+   O envio inclui `pedido` e `teto` como texto e os identificadores e campos de
+   contexto da conversa descritos no [guia remoto](execucao-remota.md#conversas-persistentes).
 5. A resposta aparece na conversa. A tarefa é acompanhada por GET a cada três
    segundos, sem simular transmissão de tokens ou passos internos do modelo.
 6. Continuar a conversa ou iniciar uma nova. Cada resposta mantém seus gastos,
@@ -197,10 +205,12 @@ no texto; o modelo não recebe opções para alterar configuração de pagamento
 - HTTP 503 com identificador é seguido por GET dessa tarefa, sem repetir POST.
 - Falha de rede no envio pode ter criado uma tarefa. A tela bloqueia novo envio
   e orienta verificar o estado antes de tentar de novo. Não há chave de
-  idempotência de criação no backend; o frontend não promete deduplicação global.
+  idempotência global de criação no backend. O identificador de envio ajuda a
+  localizar a mensagem, mas o frontend não promete deduplicação global de POST.
 - Sessão expirada exige login e retoma a consulta pelo mesmo identificador.
-- Reserva pendente é destacada. A interface não libera reservas nem reconcilia
-  pagamentos; usa o estado financeiro confirmado pelo backend.
+- Reserva pendente do agente é destacada. O chat não libera nem reconcilia essas
+  reservas; usa o estado financeiro confirmado pelo backend. A conferência da
+  página MetaMask trata somente autorizações da carteira do visitante.
 - Depois de aproximadamente 11 minutos de acompanhamento, é necessário clicar
   para consultar a mesma tarefa novamente; isso não cancela a execução na AWS.
 - Resposta Markdown não executa HTML nem carrega imagens externas do modelo.

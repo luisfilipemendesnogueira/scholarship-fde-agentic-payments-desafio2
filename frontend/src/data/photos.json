@@ -18,48 +18,66 @@
     "changes": "Miniatura do Commons; recorte de enquadramento na interface."
   },
   "serra-dos-cocais": {
-    "title": "File:Panorama da Serra dos Cocais a partir do Mirante do Cachoeirão, Coronel Fabriciano MG.JPG",
+    "title": "Serra dos Cocais",
     "file": "/images/serra-dos-cocais.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Panorama_da_Serra_dos_Cocais_a_partir_do_Mirante_do_Cachoeir%C3%A3o,_Coronel_Fabriciano_MG.JPG",
-    "author": "HVL",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "changes": "Miniatura do Commons; recorte de enquadramento na interface."
+    "source": "",
+    "author": "Autoria não informada",
+    "license": "Licença não informada",
+    "licenseUrl": "",
+    "changes": "Arquivo fornecido pelo responsável pelo projeto; JPEG otimizado para web e recorte de enquadramento na interface."
   },
   "parque-das-cachoeiras": {
-    "title": "File:Piscina natural no Parque das Cachoeiras, Ipatinga MG.jpg",
+    "title": "Parque das Cachoeiras",
     "file": "/images/parque-das-cachoeiras.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Piscina_natural_no_Parque_das_Cachoeiras,_Ipatinga_MG.jpg",
-    "author": "HVL",
-    "license": "Public domain",
+    "source": "",
+    "author": "Autoria não informada",
+    "license": "Licença não informada",
     "licenseUrl": "",
-    "changes": "Miniatura do Commons; recorte de enquadramento na interface."
+    "changes": "Arquivo fornecido pelo responsável pelo projeto; JPEG otimizado para web e recorte de enquadramento na interface."
   },
   "pico-ana-moura": {
-    "title": "File:Pico do Ana Moura em Timóteo MG visto de Coronel Fabriciano2.JPG",
+    "title": "Pico do Ana Moura",
     "file": "/images/pico-ana-moura.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Pico_do_Ana_Moura_em_Tim%C3%B3teo_MG_visto_de_Coronel_Fabriciano2.JPG",
-    "author": "HVL",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "changes": "Miniatura do Commons; recorte de enquadramento na interface."
+    "source": "",
+    "author": "Autoria não informada",
+    "license": "Licença não informada",
+    "licenseUrl": "",
+    "changes": "Arquivo fornecido pelo responsável pelo projeto; JPEG otimizado para web e recorte de enquadramento na interface."
   },
   "centro-cultural-aperam": {
-    "title": "File:Fachada do Centro Cultural da Fundação Aperam Acesita, Timóteo MG2.JPG",
+    "title": "Fundação Aperam Acesita",
     "file": "/images/centro-cultural-aperam.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Fachada_do_Centro_Cultural_da_Funda%C3%A7%C3%A3o_Aperam_Acesita,_Tim%C3%B3teo_MG2.JPG",
-    "author": "HVL",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "changes": "Miniatura do Commons; recorte de enquadramento na interface."
+    "source": "",
+    "author": "Autoria não informada",
+    "license": "Licença não informada",
+    "licenseUrl": "",
+    "changes": "Arquivo fornecido pelo responsável pelo projeto; JPEG otimizado para web e recorte de enquadramento na interface."
   },
   "usipa": {
-    "title": "File:Lago da Usipa, Ipatinga MG.JPG",
+    "title": "Usipa",
     "file": "/images/usipa.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Lago_da_Usipa,_Ipatinga_MG.JPG",
-    "author": "HVL",
-    "license": "Public domain",
+    "source": "",
+    "author": "Autoria não informada",
+    "license": "Licença não informada",
     "licenseUrl": "",
-    "changes": "Miniatura do Commons; recorte de enquadramento na interface."
+    "changes": "Arquivo fornecido pelo responsável pelo projeto; JPEG otimizado para web e recorte de enquadramento na interface."
+  },
+  "tijota": {
+    "title": "Tijota Park Hotel Fazenda",
+    "file": "/images/tijota.jpg",
+    "source": "",
+    "author": "Autoria não informada",
+    "license": "Licença não informada",
+    "licenseUrl": "",
+    "changes": "Arquivo fornecido pelo responsável pelo projeto; JPEG otimizado para web e recorte de enquadramento na interface."
+  },
+  "cachoeira-bela-vista": {
+    "title": "Cachoeira Bela Vista",
+    "file": "/images/cachoeira-bela-vista.jpg",
+    "source": "",
+    "author": "Autoria não informada",
+    "license": "Licença não informada",
+    "licenseUrl": "",
+    "changes": "Arquivo fornecido pelo responsável pelo projeto; JPEG otimizado para web e recorte de enquadramento na interface."
   }
 }

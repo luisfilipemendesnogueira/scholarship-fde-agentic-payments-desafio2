@@ -19,20 +19,27 @@ import {
   pending,
   quote,
   reconcile,
+  reviewPending,
+  paymentHistory,
   validateQuote,
   type Quote,
+  type Pending,
 } from "../src/services/humanPayment";
 import type { WalletProvider } from "../src/services/metamask";
 const mocks = vi.hoisted(() => ({
   read: vi.fn(),
   receipt: vi.fn(),
   sign: vi.fn(),
+  block: vi.fn(),
+  logs: vi.fn(),
 }));
 vi.mock("viem", async (importOriginal) => ({
   ...(await importOriginal<typeof import("viem")>()),
   createPublicClient: () => ({
     readContract: mocks.read,
     getTransactionReceipt: mocks.receipt,
+    getBlock: mocks.block,
+    getLogs: mocks.logs,
   }),
   createWalletClient: () => ({ signTypedData: mocks.sign }),
 }));
@@ -75,6 +82,7 @@ function offer(): Quote {
 function receipt(nonce: Hex) {
   return {
     status: "success",
+    blockNumber: 1000n,
     logs: [
       {
         address: USDC,
@@ -98,6 +106,7 @@ function receipt(nonce: Hex) {
   };
 }
 beforeEach(() => {
+  vi.restoreAllMocks();
   vi.clearAllMocks();
   localStorage.clear();
   request.mockImplementation(async (args) =>
@@ -114,6 +123,154 @@ beforeEach(() => {
         callback: (lock: object) => unknown,
       ) => callback({}),
     },
+  });
+});
+
+function interrupted(): Pending {
+  const p: Pending = {
+    account: wallet.address,
+    service: "agenda",
+    amount: "10000",
+    nonce: `0x${"b".repeat(64)}`,
+    created: Date.now() - 3600000,
+  };
+  localStorage.setItem(
+    `vale:human-payment:${wallet.address.toLowerCase()}`,
+    JSON.stringify(p),
+  );
+  return p;
+}
+
+describe("conferência sem hash e sem repetir pagamento", () => {
+  it("libera autorização antiga expirada e não utilizada, preservando histórico", async () => {
+    const p = interrupted();
+    mocks.block.mockResolvedValue({
+      number: 10000n,
+      hash,
+      timestamp: BigInt(Math.floor(Date.now() / 1000)) - 600n,
+    });
+    mocks.read.mockResolvedValue(false);
+    const fetch = vi.fn();
+    vi.stubGlobal("fetch", fetch);
+    const result = await reviewPending(provider, wallet.address);
+    expect(result.outcome).toBe("expired_unused");
+    expect(result.expirySource).toBe("legacy_policy_300_seconds");
+    expect(pending(wallet.address)).toBeNull();
+    expect(paymentHistory(wallet.address)[0]?.pending).toEqual(p);
+    expect(mocks.read).toHaveBeenCalledWith(
+      expect.objectContaining({
+        functionName: "authorizationState",
+        args: [wallet.address, p.nonce],
+        blockNumber: 10000n,
+      }),
+    );
+    expect(mocks.block).toHaveBeenCalledWith({ blockTag: "finalized" });
+    expect(fetch).not.toHaveBeenCalled();
+    expect(mocks.sign).not.toHaveBeenCalled();
+  });
+  it("não usa só o relógio do navegador para liberar uma pendência", async () => {
+    const p = interrupted();
+    mocks.block.mockResolvedValue({
+      number: 10000n,
+      hash,
+      timestamp: BigInt(Math.floor(p.created / 1000)) + 299n,
+    });
+    mocks.read.mockResolvedValue(false);
+    await expect(reviewPending(provider, wallet.address)).rejects.toThrow(
+      /finalização|expiração/,
+    );
+    expect(pending(wallet.address)).toEqual(p);
+    expect(paymentHistory(wallet.address)).toEqual([]);
+  });
+  it("localiza AuthorizationUsed e verifica a transferência exata sem exigir hash", async () => {
+    const p = interrupted();
+    const base = BigInt(Math.floor(p.created / 1000)) - 600n;
+    mocks.block.mockImplementation(async (args) => ({
+      number: args.blockNumber ?? 10000n,
+      hash,
+      timestamp: base + (args.blockNumber ?? 10000n),
+    }));
+    mocks.logs.mockResolvedValue([{ transactionHash: hash }]);
+    mocks.read.mockResolvedValue(true);
+    mocks.receipt.mockResolvedValue(receipt(p.nonce));
+    const fetch = vi.fn();
+    vi.stubGlobal("fetch", fetch);
+    const result = await reviewPending(provider, wallet.address);
+    expect(result.outcome).toBe("confirmed");
+    expect(result.transaction).toBe(hash);
+    expect(mocks.logs).toHaveBeenCalledWith(
+      expect.objectContaining({
+        address: USDC,
+        args: { authorizer: wallet.address, nonce: p.nonce },
+      }),
+    );
+    expect(paymentHistory(wallet.address)[0]?.transaction).toBe(hash);
+    expect(pending(wallet.address)).toBeNull();
+    expect(fetch).not.toHaveBeenCalled();
+    expect(mocks.sign).not.toHaveBeenCalled();
+  });
+  it("autorização usada sem recibo correspondente continua bloqueada", async () => {
+    const p = { ...interrupted(), transaction: hash };
+    localStorage.setItem(
+      `vale:human-payment:${wallet.address.toLowerCase()}`,
+      JSON.stringify(p),
+    );
+    mocks.block.mockResolvedValue({
+      number: 10000n,
+      hash,
+      timestamp: BigInt(Math.floor(Date.now() / 1000)),
+    });
+    mocks.read.mockResolvedValue(true);
+    mocks.receipt.mockResolvedValue(receipt(`0x${"c".repeat(64)}`));
+    await expect(reviewPending(provider, wallet.address)).rejects.toThrow(
+      /autorização/,
+    );
+    expect(pending(wallet.address)).toEqual(p);
+    expect(paymentHistory(wallet.address)).toEqual([]);
+  });
+  it("falha RPC preserva o registro, mesmo após expirar no relógio local", async () => {
+    const p = interrupted();
+    mocks.block.mockRejectedValue(Error("RPC indisponível"));
+    await expect(reviewPending(provider, wallet.address)).rejects.toThrow();
+    expect(pending(wallet.address)).toEqual(p);
+  });
+  it("não libera autorização ainda não finalizada na rede", async () => {
+    const p = { ...interrupted(), transaction: hash };
+    localStorage.setItem(
+      `vale:human-payment:${wallet.address.toLowerCase()}`,
+      JSON.stringify(p),
+    );
+    mocks.block.mockResolvedValue({
+      number: 999n,
+      hash,
+      timestamp: BigInt(Math.floor(Date.now() / 1000)),
+    });
+    mocks.read.mockResolvedValue(true);
+    mocks.receipt.mockResolvedValue(receipt(p.nonce));
+    await expect(reviewPending(provider, wallet.address)).rejects.toThrow(
+      /finalizada/,
+    );
+    expect(pending(wallet.address)).toEqual(p);
+  });
+  it("falha ao arquivar não remove o bloqueio ativo", async () => {
+    const p = interrupted();
+    mocks.block.mockResolvedValue({
+      number: 10000n,
+      hash,
+      timestamp: BigInt(Math.floor(Date.now() / 1000)),
+    });
+    mocks.read.mockResolvedValue(false);
+    const original = Storage.prototype.setItem;
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(function (
+      this: Storage,
+      key,
+      value,
+    ) {
+      if (key.includes(":history:")) throw Error("Quota");
+      original.call(this, key, value);
+    });
+    await expect(reviewPending(provider, wallet.address)).rejects.toThrow();
+    expect(pending(wallet.address)).toEqual(p);
   });
 });
 describe("política humana e transporte x402", () => {

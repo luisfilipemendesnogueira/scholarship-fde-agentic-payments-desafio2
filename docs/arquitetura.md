@@ -60,15 +60,26 @@ permanecem os mesmos.
 
 - `main.tsx`: inicialização do React e carregamento dos estilos.
 - `App.tsx`: coordenação do chat, navegação e sessão.
-- `components/`: componentes reutilizados no chat e nos destinos.
-- `pages/`: tela de login e primeiro acesso.
-- `services/`: comunicação com a API e autenticação Cognito.
+- `components/`: componentes do chat e dos destinos; `HumanQueryResult.tsx`
+  organiza as consultas MetaMask por serviço, com comprovante e JSON recolhidos.
+- `pages/`: login, primeiro acesso e `CarteiraPage.tsx`, a página MetaMask
+  protegida pela sessão Cognito.
+- `services/`: comunicação com a API e autenticação Cognito. `metamask.ts`
+  conecta a carteira; `humanPayment.ts` valida e assina pagamentos x402 e confere
+  pendências na rede, preservando os metadados financeiros no navegador.
 - `utils/`: contexto e totais da conversa.
 - `data/`: sugestões, catálogo editorial e referências das fotos.
+  `simulatedSchedule.ts` mantém os atalhos locais das datas simuladas da MetaMask;
+  não substitui o catálogo do seller nem confirma vagas.
 - `styles/`: estilos de origem, estilos gerais e adaptações do chat.
 
 Os testes da interface continuam em `frontend/tests/`; os arquivos públicos
 continuam em `frontend/public/`.
+
+O chat usa a carteira KMS e os registros de tarefas na AWS. A página MetaMask
+usa a carteira do visitante e guarda pendências e histórico financeiro localmente,
+sem assinatura ou payload em `localStorage`. Os fluxos compartilham o seller;
+a conferência de uma pendência MetaMask não reconcilia uma reserva do agente.
 
 ## Infraestrutura e operação
 

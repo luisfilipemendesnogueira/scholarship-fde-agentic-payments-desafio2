@@ -8,6 +8,11 @@ import {
   Wallet,
 } from "lucide-react";
 import { getAddress, type Address, type Hex } from "viem";
+import HumanQueryResult, {
+  readableDay,
+  type DisplayedQuery,
+} from "../components/HumanQueryResult";
+import { DEMO_SESSION_DATES } from "../data/simulatedSchedule";
 import {
   discoverMetaMask,
   switchToSepolia,
@@ -23,26 +28,29 @@ import {
   pending,
   quote,
   reconcile,
+  reviewPending,
+  paymentHistory,
   PaymentError,
   type Quote,
-  type Result,
   type Service,
+  type PaymentReview,
 } from "../services/humanPayment";
 
 type Catalog = {
-  ofertas: { id: string; cobertura: string; atualizacao: string }[];
+  ofertas: {
+    id: string;
+    cobertura: string;
+    atualizacao: string;
+    trajetos?: [string, string][];
+  }[];
 };
-const locations = {
+const initialLocations: Record<string, string> = {
   "parque-das-cachoeiras": "Parque das Cachoeiras",
   "centro-cultural-usiminas": "Centro Cultural Usiminas",
   "parque-ipanema": "Parque Ipanema",
   "centro-cultural-aperam": "Centro Cultural Aperam",
+  usipa: "Usipa — CEBUS e atividades educativas",
 };
-const pairs = [
-  ["parque-das-cachoeiras", "centro-cultural-usiminas"],
-  ["parque-ipanema", "centro-cultural-usiminas"],
-  ["centro-cultural-usiminas", "centro-cultural-aperam"],
-];
 export default function CarteiraPage({
   embedded = false,
   onBack,
@@ -62,8 +70,10 @@ export default function CarteiraPage({
   const [to, setTo] = useState("centro-cultural-usiminas");
   const [transport, setTransport] = useState("carro");
   const [offer, setOffer] = useState<Quote>();
-  const [result, setResult] = useState<Result>();
+  const [result, setResult] = useState<DisplayedQuery>();
   const [catalog, setCatalog] = useState<Catalog>();
+  const [locations, setLocations] = useState(initialLocations);
+  const [history, setHistory] = useState<PaymentReview[]>([]);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [uncertain, setUncertain] = useState(false);
@@ -95,6 +105,27 @@ export default function CarteiraPage({
             "Não foi possível carregar o catálogo público. Confira a conexão.",
           );
       });
+    fetch("/seller/catalogo/atracoes", {
+      credentials: "omit",
+      signal: controller.signal,
+    })
+      .then((r) => {
+        if (!r.ok) throw Error();
+        return r.json();
+      })
+      .then((data: { atracoes: { id: string; nome: string }[] }) => {
+        const names = Object.fromEntries(
+          data.atracoes
+            .filter(
+              (a) => typeof a.id === "string" && typeof a.nome === "string",
+            )
+            .map((a) => [a.id, a.nome]),
+        );
+        setLocations({ ...initialLocations, ...names });
+      })
+      .catch(() => {
+        /* Mantém os nomes locais; a cobertura vem das ofertas. */
+      });
     return () => controller.abort();
   }, []);
   useEffect(() => {
@@ -103,6 +134,9 @@ export default function CarteiraPage({
       setAccount(undefined);
       setOffer(undefined);
       setAmount(undefined);
+      setUncertain(false);
+      setHistory([]);
+      setResult(undefined);
       setMessage("A rede ou conta mudou. Conecte novamente.");
     };
     for (const event of ["accountsChanged", "chainChanged", "disconnect"])
@@ -153,6 +187,7 @@ export default function CarteiraPage({
       if (account) {
         try {
           setUncertain(Boolean(pending(account)));
+          setHistory(paymentHistory(account));
         } catch {
           setUncertain(true);
         }
@@ -162,6 +197,8 @@ export default function CarteiraPage({
     }
   }
   const description = catalog?.ofertas.find((o) => o.id === service);
+  const pairs =
+    catalog?.ofertas.find((o) => o.id === "mobilidade")?.trajetos ?? [];
   return (
     <div className="human-page">
       {!embedded && (
@@ -250,8 +287,10 @@ export default function CarteiraPage({
                 const value = await balance(provider!, selected);
                 const p = pending(selected);
                 setAccount(selected);
+                if (selected !== account) setResult(undefined);
                 setAmount(money(value));
                 setUncertain(Boolean(p));
+                setHistory(paymentHistory(selected));
                 setOffer(undefined);
               })
             }
@@ -301,7 +340,6 @@ export default function CarteiraPage({
               e.preventDefault();
               void action(async () => {
                 setOffer(undefined);
-                setResult(undefined);
                 if (
                   service === "mobilidade" &&
                   !pairs.some(
@@ -347,6 +385,9 @@ export default function CarteiraPage({
                     required
                     value={day}
                     onChange={(e) => setDay(e.target.value)}
+                    aria-describedby={
+                      service !== "mobilidade" ? "human-dates-help" : undefined
+                    }
                   />
                 </label>
                 {service === "mobilidade" && (
@@ -407,8 +448,54 @@ export default function CarteiraPage({
                   </>
                 )}
               </div>
-              <p>{description?.cobertura}</p>
-              <small>{description?.atualizacao}</small>
+              <p>
+                {service === "agenda"
+                  ? "Horários, atividades e preços de referência. Não confirma vagas nem preço final."
+                  : service === "bilheteria"
+                    ? "Horários, preço final por pessoa e vagas informadas por sessão."
+                    : "Duração e chegada estimada para o trajeto e transporte escolhidos."}
+              </p>
+              {service !== "mobilidade" && (
+                <div className="human-demo-dates" id="human-dates-help">
+                  <p>Datas com programação simulada nesta demo:</p>
+                  <div
+                    className="human-date-options"
+                    role="group"
+                    aria-label="Datas com programação simulada"
+                  >
+                    {DEMO_SESSION_DATES.map((date) => (
+                      <button
+                        type="button"
+                        key={date}
+                        aria-pressed={day === date}
+                        onClick={() => setDay(date)}
+                      >
+                        {readableDay(date)}
+                      </button>
+                    ))}
+                  </div>
+                  {day && !DEMO_SESSION_DATES.some((date) => date === day) && (
+                    <p className="human-date-warning" role="status">
+                      Não há programação cadastrada nesta demo para{" "}
+                      {readableDay(day)}. Uma consulta nessa data pode retornar
+                      vazia; escolha uma das datas acima para ver as opções
+                      cadastradas.
+                    </p>
+                  )}
+                  <small>
+                    As datas indicam programação cadastrada, não disponibilidade
+                    de vagas. Você pode escolher outra data no campo acima.
+                  </small>
+                </div>
+              )}
+              {description && (
+                <details className="human-disclosure">
+                  <summary>Cobertura desta consulta</summary>
+                  <p className="human-disclosure-body">
+                    {description.cobertura}
+                  </p>
+                </details>
+              )}
               <button className="botao" type="submit">
                 Conferir preço · sem pagamento
               </button>
@@ -445,7 +532,7 @@ export default function CarteiraPage({
                     offer,
                     sessionValid,
                   );
-                  setResult(paid);
+                  setResult({ ...paid, service: offer.service });
                   try {
                     setAmount(money(await balance(provider, account)));
                   } catch {
@@ -464,13 +551,34 @@ export default function CarteiraPage({
             <h2>Pagamento pendente de conferência</h2>
             <p>
               Não repita a compra. O registro foi preservado neste navegador.
-              Confira o histórico da sua carteira e informe o hash da
-              transferência para reconciliar a mesma autorização.
+              Você pode conferir a autorização na rede mesmo sem saber o hash.
             </p>
             <p>
-              Se não houve transferência, solicite revisão operacional. Não
-              apague os dados do site para tentar novamente.
+              A conferência não pede assinatura nem faz um novo pagamento. Se a
+              rede comprovar que a autorização expirou sem uso, novas compras
+              serão liberadas e o registro ficará no histórico. Não apague os
+              dados do site para tentar novamente.
             </p>
+            <button
+              className="botao"
+              disabled={busy || !account}
+              onClick={() =>
+                void action(async () => {
+                  const review = await reviewPending(provider!, account!);
+                  setUncertain(false);
+                  setOffer(undefined);
+                  setHash(review.transaction ?? "");
+                  setHistory(paymentHistory(account!));
+                  setMessage(
+                    review.outcome === "expired_unused"
+                      ? "A rede confirmou: a autorização expirou sem pagamento. O registro foi preservado no histórico. Confira um novo preço antes de aprovar outra compra."
+                      : "Transferência localizada e confirmada. O comprovante foi preservado no histórico. Não pague a mesma consulta novamente; solicite ao operador a recuperação do recurso.",
+                  );
+                })
+              }
+            >
+              Verificar pendência na rede · sem pagamento
+            </button>
             <label>
               Hash da transação
               <input
@@ -486,6 +594,8 @@ export default function CarteiraPage({
                 void action(async () => {
                   await reconcile(provider!, account!, hash as Hex);
                   setUncertain(false);
+                  setOffer(undefined);
+                  setHistory(paymentHistory(account!));
                   setMessage(
                     "Transferência confirmada. A reconciliação não recupera automaticamente o recurso; não é necessário pagar novamente para reconciliar.",
                   );
@@ -501,23 +611,45 @@ export default function CarteiraPage({
             {message}
           </p>
         )}
-        {result && (
-          <section className="human-card">
-            <h2>Consulta confirmada</h2>
-            <p>
-              Gasto: <strong>{money(result.amount)} USDC de teste</strong>
-            </p>
-            <a
-              className="human-back"
-              href={`https://base-sepolia.blockscout.com/tx/${result.transaction}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Ver comprovante <ExternalLink size={16} />
-            </a>
-            <code className="human-address">{result.transaction}</code>
-            <pre>{JSON.stringify(result.data, null, 2)}</pre>
-          </section>
+        {result && <HumanQueryResult result={result} names={locations} />}
+        {history.length > 0 && (
+          <details className="human-card human-history">
+            <summary>
+              Histórico de pagamentos conferidos <span>({history.length})</span>
+            </summary>
+            <div className="human-history-list">
+              {[...history].reverse().map((review, index) => (
+                <div
+                  className="human-history-entry"
+                  key={`${review.pending.nonce}:${index}`}
+                >
+                  <p>
+                    {SERVICES[review.pending.service]?.name} ·{" "}
+                    {money(review.pending.amount)} USDC de teste —{" "}
+                    {review.outcome === "confirmed"
+                      ? "Transferência confirmada"
+                      : "Autorização expirada sem pagamento"}
+                  </p>
+                  <small>
+                    Conferido em{" "}
+                    {new Date(review.reviewedAt).toLocaleString("pt-BR", {
+                      timeZone: "America/Sao_Paulo",
+                    })}
+                  </small>
+                  {review.transaction && (
+                    <a
+                      className="human-back"
+                      href={`https://base-sepolia.blockscout.com/tx/${review.transaction}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Ver comprovante <ExternalLink size={14} />
+                    </a>
+                  )}
+                </div>
+              ))}
+            </div>
+          </details>
         )}
         <footer>
           Programação, preços, vagas e trajetos são simulados. Consultas não

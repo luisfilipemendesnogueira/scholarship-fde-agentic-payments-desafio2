@@ -49,10 +49,39 @@ Os exemplos `.env` continuam com valores fictícios; a demo usa os padrões do c
 O catálogo público mostra cobertura e atualização. A mobilidade cobre os pares
 publicados e seus inversos, com carro, ônibus, bicicleta ou caminhada; mesma
 atração não deve gerar compra de trajeto. Consultas não reservam ingressos.
+Os nomes são carregados do catálogo de atrações e os pares vêm da oferta pública
+de mobilidade, incluindo Usipa ↔ Usiminas, Usipa ↔ Aperam e Usipa ↔ Parque Ipanema.
+A tela sinaliza as datas simuladas de 20 a 26/12/2026; consultar outra data pode
+retornar uma lista vazia. A página não troca silenciosamente a data escolhida.
 
 A carteira desta tela e seu saldo são independentes do teto por tarefa do agente.
 Cada aprovação humana autoriza somente o preço exato mostrado. A página não
 inicia inferências no Bedrock; consultas reais ainda usam API/Lambda na AWS.
+
+## Apresentação das consultas
+
+A consulta confirmada mais recente aparece antes do histórico. Agenda e
+bilheteria agrupam atividades por local, com duração, horários e preço por pessoa.
+A agenda diferencia preços de referência; a bilheteria mostra as vagas de cada
+sessão, inclusive esgotadas. Mobilidade apresenta origem, destino, duração e os
+instantes de saída e chegada no fuso de Brasília, preservando a mudança de dia.
+
+**Pagamento e comprovante**, **Ver dados técnicos** e o histórico começam
+recolhidos. O JSON original continua disponível, sem modificar o recurso recebido.
+Mudar o serviço ou conferir outro preço não reinterpreta nem apaga o último
+resultado; ele mantém o serviço e a data comprados até uma nova compra confirmada.
+Mudar de conta ou rede remove esse resultado da tela. O histórico financeiro
+permanece no armazenamento da respectiva conta e não é apagado pela apresentação.
+
+Os atalhos de datas são uma referência local da demonstração, mantida em
+`frontend/src/data/simulatedSchedule.ts`: 14, 20, 21, 22, 23, 24 e 26/12/2026.
+Não há programação cadastrada em 25/12. A lista deve acompanhar alterações na
+programação do seller; ela não é uma nova API nem confirma vagas. Outras datas
+continuam selecionáveis, com aviso antes da aprovação de que a resposta pode
+ser vazia. Escolher uma data não consulta preços nem inicia um pagamento.
+
+Essas alterações são somente de apresentação no frontend. Para atualizar a
+interface local, reconstruir `frontend` pelo Compose; não exigem deploy AWS.
 
 ## Pagamento sem confirmação
 
@@ -60,18 +89,39 @@ A aprovação faz **um único envio pago**, sem retry automático. Rede, USDC,
 destinatário, preço, conta e saldo são verificados antes de assinar. A cotação
 expira após dois minutos. Mudança de conta/rede invalida a conexão e a cotação.
 
-Um marcador pendente guarda somente conta, serviço, valor, nonce e data em
-`localStorage`. Não armazena assinatura ou payload. Web Locks impede duas
+Um marcador pendente guarda somente conta, serviço, valor, nonce, data e prazo
+da autorização em `localStorage`. Se o seller devolver um hash válido, ele também
+é preservado para conferir o recibo. Não armazena assinatura ou payload. Web Locks impede duas
 compras simultâneas da mesma conta em abas desta origem. Isso não impede uma
 compra separada em outro navegador ou origem/porta.
 
 Se o envio ficar incerto, a pendência é mantida mesmo após recarregar a página.
-Não repita a compra e não apague os dados do site. Consulte o histórico da
-carteira e informe o hash no painel de reconciliação. Só um recibo com `Transfer`
+Não repita a compra e não apague os dados do site. Use **Verificar pendência na
+rede · sem pagamento**, mesmo sem saber o hash. Essa ação só consulta a rede;
+não solicita assinatura, não envia outra compra e não recupera automaticamente
+o recurso perdido.
+
+- Se um bloco `finalized` posterior ao prazo comprovar `authorizationState=false`,
+  a autorização expirou sem uso. O registro é arquivado no histórico local e o
+  bloqueio ativo é removido. É necessário conferir um novo preço antes de pagar.
+- Registros antigos não contêm o prazo. O cliente antigo validava um máximo de
+  300 segundos antes de gravar a data; a conferência usa esse limite superior
+  conservador, com arredondamento para cima. Não basta o relógio do navegador.
+- Se o nonce já foi utilizado, procura o evento `AuthorizationUsed` no intervalo
+  da autorização e confere o recibo finalizado. A busca usa margem de dez minutos
+  em cada extremidade, consultas de até mil blocos e limite de vinte mil blocos;
+  se não conseguir localizar um recibo único, mantém a pendência para revisão.
+  Nonce utilizado ou cancelado, isoladamente, não comprova pagamento.
+- Falha RPC, metadados inválidos, prazo ainda não finalizado, recibo incorreto ou
+  falha ao arquivar mantêm a pendência. Não existe botão para simplesmente apagá-la.
+
+Também é possível informar o hash manualmente. Só um recibo com `Transfer`
 para o seller no valor exato e `AuthorizationUsed` para o mesmo nonce confirma
-essa autorização. Reconciliar não envia pagamento nem recupera automaticamente
-o recurso perdido; solicite revisão ao operador quando necessário. Não há botão
-para liberar um pagamento incerto sem conferir sua liquidação.
+essa autorização. O histórico preserva o valor, a autorização, a conclusão e o
+comprovante ou bloco usado na conferência antes de remover o bloqueio ativo.
+Reconciliar não envia pagamento nem recupera automaticamente o recurso perdido;
+solicite revisão ao operador quando necessário. Não pague novamente a mesma
+consulta apenas porque o dado não foi entregue.
 
 Os erros anteriores ao envio distinguem recusa, solicitação já aberta, conta
 não autorizada e assinatura não suportada. Falhas desconhecidas mostram apenas
