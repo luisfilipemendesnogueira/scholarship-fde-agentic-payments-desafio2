@@ -1820,3 +1820,20 @@ html[data-theme="light"] .warning {
     padding-top: 5px;
   }
 }
+
+.human-entry {
+  display: block;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.chat-sidebar button.human-entry {
+  width: 100%;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}

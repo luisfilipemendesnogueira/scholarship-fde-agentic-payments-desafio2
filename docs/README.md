@@ -10,6 +10,7 @@ Comece pelo [README do projeto](../README.md) para executar a aplicação e pelo
 | [Revisão da entrega](guias/entrega.md) | Requisitos, comparação de tetos, evidências selecionadas e pendências antes da apresentação. |
 | [Docker Compose](guias/docker.md) | Interface, seller, ferramentas Python/Node, testes e comandos manuais AWS. |
 | [GitHub e dependências](guias/github.md) | Proteção da main, checks obrigatórios e Dependabot do frontend. |
+| [MetaMask local](guias/metamask-local.md) | Compra humana com carteira própria, sem Cognito; sem hospedagem AWS. |
 | [Interface local](guias/interface-local.md) | Login, chat, configuração, desktop e celular. |
 | [Execução remota](guias/execucao-remota.md) | Fluxo AWS, configuração, empacotamento e deploy. |
 | [Bateria de testes](guias/bateria-remota.md) | Testes com Haiku, estimativa de custo, evidências e retomada. |

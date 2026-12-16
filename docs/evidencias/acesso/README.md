@@ -35,3 +35,9 @@ O agente e as compras continuam em execução local.
 Esse era o escopo na conclusão desta etapa. O fluxo posterior com agente e
 pagamentos na AWS está nas [evidências remotas](../execucao-remota/README.md);
 o estado atual está no [README do projeto](../../../README.md).
+
+## Verificação posterior do mesmo pedido
+
+[POST sem token e repetição autenticada](sequencia-35816ec8-ead6-4433-99ae-3a0f879fb644/README.md):
+HTTP 401 sem item criado, conta convidada autenticada, tarefa em execução
+e conclusão com teto e gasto zero. Essa rodada complementa o registro inicial.

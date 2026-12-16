@@ -1,0 +1,44 @@
+Voltar ao chat
+
+VIAGENS NO VALE DO AÇO
+
+Uma consulta, sua escolha.
+
+Consulte agenda, vagas ou trajetos pagando com sua própria MetaMask. Acesso protegido pelo Cognito. Dados turísticos simulados.
+
+Sua carteira
+
+Base Sepolia · USDC de teste
+
+Essa carteira é sua. O saldo e o teto do agente com KMS são separados.
+
+Instale ou desbloqueie a extensão MetaMask e recarregue esta página no navegador do computador.
+
+Conectar MetaMask · Base Sepolia
+Escolha a informação
+Serviço
+Agenda · 0.01 USDC
+Bilheteria · 0.03 USDC
+Mobilidade · 0.02 USDC
+Data
+
+Sessões simuladas do espetáculo de demonstração do Centro Cultural Usiminas por data, com preços de referência. Não confirma vagas atuais.
+
+Programação simulada com atualização diária.
+Conferir preço · sem pagamento
+Confira antes de aprovar
+
+Oferta HTTP 402 · x402 v2 exact
+
+Agenda · 0.01 USDC de teste
+
+Destinatário:
+0x26509a79B8470B05848DaAf506f695b04F39B0dd
+
+A cotação vale por dois minutos. A MetaMask pedirá uma assinatura para esse valor exato.
+
+Aprovar pagamento na MetaMask
+
+Conecte a carteira para aprovar.
+
+Programação, preços, vagas e trajetos são simulados. Consultas não reservam ingressos. Esta página está em localhost; o seller está na AWS. Nenhuma chave privada é solicitada.

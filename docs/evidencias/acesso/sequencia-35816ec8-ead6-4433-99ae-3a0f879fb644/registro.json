@@ -1,0 +1,236 @@
+{
+  "inicio": "2026-12-16T02:03:17.766821+00:00",
+  "api": "https://c92i8asi3a.execute-api.us-east-1.amazonaws.com",
+  "teto": "0",
+  "eventos": [
+    {
+      "evento": "post_sem_token",
+      "em": "2026-12-16T02:03:23.830632+00:00",
+      "http": 401,
+      "resposta": {
+        "message": "Unauthorized"
+      },
+      "itens_antes": 0
+    },
+    {
+      "evento": "apos_tentativa_sem_token",
+      "em": "2026-12-16T02:03:27.089304+00:00",
+      "itens_depois": 0
+    },
+    {
+      "evento": "sessao_autenticada",
+      "em": "2026-12-16T02:03:55.839342+00:00",
+      "http": 200,
+      "autenticado": true
+    },
+    {
+      "evento": "post_com_token_mesmo_corpo",
+      "em": "2026-12-16T02:04:02.214387+00:00",
+      "http": 202,
+      "resposta": {
+        "tarefa_id": "ea5df194-36ca-4f06-9915-3c4325e6dee3",
+        "status": "pendente"
+      }
+    },
+    {
+      "evento": "andamento",
+      "em": "2026-12-16T02:04:03.004500+00:00",
+      "http": 200,
+      "tarefa_id": "ea5df194-36ca-4f06-9915-3c4325e6dee3",
+      "status": "pendente",
+      "orcamento": {
+        "teto_unidades": 0,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      }
+    },
+    {
+      "evento": "andamento",
+      "em": "2026-12-16T02:04:04.363667+00:00",
+      "http": 200,
+      "tarefa_id": "ea5df194-36ca-4f06-9915-3c4325e6dee3",
+      "status": "pendente",
+      "orcamento": {
+        "teto_unidades": 0,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      }
+    },
+    {
+      "evento": "andamento",
+      "em": "2026-12-16T02:04:05.615558+00:00",
+      "http": 200,
+      "tarefa_id": "ea5df194-36ca-4f06-9915-3c4325e6dee3",
+      "status": "pendente",
+      "orcamento": {
+        "teto_unidades": 0,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      }
+    },
+    {
+      "evento": "andamento",
+      "em": "2026-12-16T02:04:06.856175+00:00",
+      "http": 200,
+      "tarefa_id": "ea5df194-36ca-4f06-9915-3c4325e6dee3",
+      "status": "pendente",
+      "orcamento": {
+        "teto_unidades": 0,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      }
+    },
+    {
+      "evento": "andamento",
+      "em": "2026-12-16T02:04:08.204662+00:00",
+      "http": 200,
+      "tarefa_id": "ea5df194-36ca-4f06-9915-3c4325e6dee3",
+      "status": "pendente",
+      "orcamento": {
+        "teto_unidades": 0,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      }
+    },
+    {
+      "evento": "andamento",
+      "em": "2026-12-16T02:04:09.583196+00:00",
+      "http": 200,
+      "tarefa_id": "ea5df194-36ca-4f06-9915-3c4325e6dee3",
+      "status": "em_execucao",
+      "orcamento": {
+        "teto_unidades": 0,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      }
+    },
+    {
+      "evento": "andamento",
+      "em": "2026-12-16T02:04:10.978600+00:00",
+      "http": 200,
+      "tarefa_id": "ea5df194-36ca-4f06-9915-3c4325e6dee3",
+      "status": "em_execucao",
+      "orcamento": {
+        "teto_unidades": 0,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      }
+    },
+    {
+      "evento": "andamento",
+      "em": "2026-12-16T02:04:12.325120+00:00",
+      "http": 200,
+      "tarefa_id": "ea5df194-36ca-4f06-9915-3c4325e6dee3",
+      "status": "em_execucao",
+      "orcamento": {
+        "teto_unidades": 0,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      }
+    },
+    {
+      "evento": "andamento",
+      "em": "2026-12-16T02:04:13.655643+00:00",
+      "http": 200,
+      "tarefa_id": "ea5df194-36ca-4f06-9915-3c4325e6dee3",
+      "status": "em_execucao",
+      "orcamento": {
+        "teto_unidades": 0,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      }
+    },
+    {
+      "evento": "andamento",
+      "em": "2026-12-16T02:04:15.033312+00:00",
+      "http": 200,
+      "tarefa_id": "ea5df194-36ca-4f06-9915-3c4325e6dee3",
+      "status": "em_execucao",
+      "orcamento": {
+        "teto_unidades": 0,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      }
+    },
+    {
+      "evento": "andamento",
+      "em": "2026-12-16T02:04:16.393939+00:00",
+      "http": 200,
+      "tarefa_id": "ea5df194-36ca-4f06-9915-3c4325e6dee3",
+      "status": "em_execucao",
+      "orcamento": {
+        "teto_unidades": 0,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      }
+    },
+    {
+      "evento": "andamento",
+      "em": "2026-12-16T02:04:17.529231+00:00",
+      "http": 200,
+      "tarefa_id": "ea5df194-36ca-4f06-9915-3c4325e6dee3",
+      "status": "concluida",
+      "orcamento": {
+        "teto_unidades": 0,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      }
+    }
+  ],
+  "limites": "Uma tarefa real, teto zero; ha custo de inferencia AWS. Nenhuma repeticao automatica de POST.",
+  "usuario_id": "2408b438-9011-704d-6968-fb683cdd7c30",
+  "conta_status_cognito": "CONFIRMED",
+  "pedido": "Quais atracoes de natureza estao cadastradas em Ipatinga? Responda apenas com o nome usando o catalogo gratuito. Nao consulte sessoes, vagas ou deslocamentos. Identificador desta verificacao: 35816ec8-ead6-4433-99ae-3a0f879fb644",
+  "tarefa_id": "ea5df194-36ca-4f06-9915-3c4325e6dee3",
+  "tarefa_final": {
+    "tarefa_id": "ea5df194-36ca-4f06-9915-3c4325e6dee3",
+    "pedido": "Quais atracoes de natureza estao cadastradas em Ipatinga? Responda apenas com o nome usando o catalogo gratuito. Nao consulte sessoes, vagas ou deslocamentos. Identificador desta verificacao: 35816ec8-ead6-4433-99ae-3a0f879fb644",
+    "status": "concluida",
+    "criada_em": "2026-12-16T02:04:03.510113+00:00",
+    "atualizada_em": "2026-12-16T02:04:19.026997+00:00",
+    "orcamento": {
+      "teto_unidades": 0,
+      "gasto_confirmado_unidades": 0,
+      "reservado_unidades": 0,
+      "disponivel_unidades": 0
+    },
+    "comprovantes_pagamento": [],
+    "resultado": {
+      "status": "concluida",
+      "resposta": "Com base no catálogo gratuito, a atração de natureza cadastrada em Ipatinga é:\n\n- **Parque Ipanema**\n",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 8733,
+        "outputTokens": 108,
+        "totalTokens": 8841
+      },
+      "gasto_usdc_teste": "0.000000",
+      "reservado_usdc_teste": "0.000000",
+      "orcamento": {
+        "teto_unidades": 0,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [],
+      "bloqueios_compra": [],
+      "consultas_confirmadas": []
+    }
+  },
+  "observou_em_execucao": true,
+  "fim": "2026-12-16T02:04:17.530079+00:00",
+  "itens_apos_autenticacao": 1
+}

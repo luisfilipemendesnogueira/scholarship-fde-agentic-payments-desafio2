@@ -66,6 +66,13 @@ As imagens não incluem credenciais, `.env`, `.aws`, `.git`, caches ou a `.venv`
 da máquina. As dependências Python e JavaScript vêm dos respectivos lockfiles.
 As imagens base usam tags de versão; não são fixadas por digest.
 
+## Pagamento humano local
+
+A página `http://localhost:5173/carteira.html` compra nas mesmas rotas x402
+do seller AWS usando a MetaMask da pessoa. O proxy `/seller` é independente
+do seller local. Veja o [guia MetaMask](metamask-local.md). Não há deploy
+ou pagamento ao iniciar o Compose.
+
 ## Desenvolvimento da interface
 
 ```bash
