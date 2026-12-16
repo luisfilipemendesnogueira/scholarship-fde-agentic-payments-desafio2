@@ -7,7 +7,8 @@ em Base Sepolia. Há [cenários reais de 14/12/2026](../evidencias/baterias/entr
 e [evidências anteriores, incluindo incidentes](../evidencias/execucao-remota/README.md).
 A interface de login e chat está implementada, roda localmente por
 [Docker Compose](docker.md) ou [Vite](interface-local.md) e usa o buyer publicado
-na AWS. Não há hospedagem da interface em CloudFront. O seller local do Compose
+na AWS. A interface também está publicada no [Amplify Hosting](amplify.md).
+O seller local do Compose
 não substitui o seller remoto usado pelo worker.
 
 ## Programação do seller

@@ -2,7 +2,7 @@
 
 ## Fluxo da aplicação
 
-1. A interface local autentica no Cognito e envia pedido e teto à API buyer.
+1. A interface no Amplify Hosting ou local autentica no Cognito e envia pedido e teto à API buyer.
 2. A API registra a tarefa no DynamoDB e a encaminha para a fila SQS.
 3. O worker executa o agente, que escolhe catálogos gratuitos ou consultas pagas.
 4. O backend controla orçamento e assinatura KMS; o seller atende ao protocolo x402.
@@ -83,6 +83,8 @@ a conferência de uma pendência MetaMask não reconcilia uma reserva do agente.
 
 ## Infraestrutura e operação
 
+- Amplify Hosting: interface estática, publicação manual e proxies HTTPS das APIs;
+  veja o [guia de publicação](guias/amplify.md).
 - `infra/app.py`: composição das stacks e verificações CDK Nag.
 - `infra/stacks/`: acesso, carteiras, tarefas e execução.
 - `infra/policies/`: políticas usadas no deploy.
