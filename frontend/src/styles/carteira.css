@@ -141,3 +141,131 @@ button.human-back {
   padding: 0;
   justify-self: start;
 }
+
+.human-disclosure {
+  border-top: 1px solid var(--cor-borda);
+  padding-top: 14px;
+}
+.human-disclosure summary,
+.human-history summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 6px 0;
+}
+.human-disclosure summary:focus-visible,
+.human-history summary:focus-visible,
+.human-date-options button:focus-visible {
+  outline: 2px solid var(--cor-primaria-clara);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.human-disclosure-body,
+.human-history-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.human-result {
+  border-color: var(--cor-primaria-clara);
+}
+.human-result-label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.human-result-label strong {
+  color: var(--cor-primaria-clara);
+}
+.human-venue {
+  display: grid;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cor-borda);
+}
+.human-venue h3 {
+  font-size: 18px;
+}
+.human-activity {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--cor-fundo);
+}
+.human-activity h4 {
+  font-size: 16px;
+}
+.human-result-meta,
+.human-result-note {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.human-ticket-price strong,
+.human-duration strong {
+  font-size: 24px;
+}
+.human-session-slots {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.human-session-slots li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.human-sold-out,
+.human-date-warning {
+  color: var(--cor-texto-claro);
+  border-left: 3px solid #b87214;
+  padding-left: 10px;
+}
+.human-trip-times {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.human-trip-times dt {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.human-trip-times dd {
+  margin: 0;
+  font-weight: 600;
+}
+.human-demo-dates {
+  display: grid;
+  gap: 12px;
+}
+.human-date-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.human-date-options button {
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-fundo);
+  color: inherit;
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.human-date-options button[aria-pressed="true"] {
+  border-color: var(--cor-primaria-clara);
+  color: var(--cor-primaria-clara);
+  font-weight: 700;
+}
+.human-history-entry {
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid var(--cor-borda);
+  padding-top: 14px;
+}
+.human-history {
+  display: block;
+}

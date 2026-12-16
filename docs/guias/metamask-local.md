@@ -58,6 +58,31 @@ A carteira desta tela e seu saldo são independentes do teto por tarefa do agent
 Cada aprovação humana autoriza somente o preço exato mostrado. A página não
 inicia inferências no Bedrock; consultas reais ainda usam API/Lambda na AWS.
 
+## Apresentação das consultas
+
+A consulta confirmada mais recente aparece antes do histórico. Agenda e
+bilheteria agrupam atividades por local, com duração, horários e preço por pessoa.
+A agenda diferencia preços de referência; a bilheteria mostra as vagas de cada
+sessão, inclusive esgotadas. Mobilidade apresenta origem, destino, duração e os
+instantes de saída e chegada no fuso de Brasília, preservando a mudança de dia.
+
+**Pagamento e comprovante**, **Ver dados técnicos** e o histórico começam
+recolhidos. O JSON original continua disponível, sem modificar o recurso recebido.
+Mudar o serviço ou conferir outro preço não reinterpreta nem apaga o último
+resultado; ele mantém o serviço e a data comprados até uma nova compra confirmada.
+Mudar de conta ou rede remove esse resultado da tela. O histórico financeiro
+permanece no armazenamento da respectiva conta e não é apagado pela apresentação.
+
+Os atalhos de datas são uma referência local da demonstração, mantida em
+`frontend/src/data/simulatedSchedule.ts`: 14, 20, 21, 22, 23, 24 e 26/12/2026.
+Não há programação cadastrada em 25/12. A lista deve acompanhar alterações na
+programação do seller; ela não é uma nova API nem confirma vagas. Outras datas
+continuam selecionáveis, com aviso antes da aprovação de que a resposta pode
+ser vazia. Escolher uma data não consulta preços nem inicia um pagamento.
+
+Essas alterações são somente de apresentação no frontend. Para atualizar a
+interface local, reconstruir `frontend` pelo Compose; não exigem deploy AWS.
+
 ## Pagamento sem confirmação
 
 A aprovação faz **um único envio pago**, sem retry automático. Rede, USDC,
