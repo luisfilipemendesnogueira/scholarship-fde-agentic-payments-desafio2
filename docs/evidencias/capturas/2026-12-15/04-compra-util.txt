@@ -1,0 +1,45 @@
+Você
+
+Somos quatro pessoas. No dia 2026-12-14, sairemos do Parque das Cachoeiras às 14h e queremos assistir ao espetáculo de demonstração do Centro Cultural Usiminas. Precisamos de vagas para todos, preço final dos ingressos e de uma sessão à qual consigamos chegar de carro. Nosso orçamento total para os ingressos é R$ 150. Qual sessão devemos escolher?
+
+Agente de viagens
+
+Bilheteria para 2026-12-14:
+
+14:30: 4 vagas informadas; R$ 32,00 por pessoa; total para 4: R$ 128,00. 15 minutos de atraso.
+
+16:30: 8 vagas informadas; R$ 32,00 por pessoa; total para 4: R$ 128,00. vagas e preço atendem aos limites informados; 105 minutos de antecedência.
+
+Sessões que atendem a vagas, orçamento e chegada: 16:30.
+
+Trajeto de carro: parque-das-cachoeiras → centro-cultural-usiminas. Duração: 45 minutos. Chegada estimada: 2026-12-14T14:45:00-03:00.
+
+Gasto confirmado: 0.050000 USDC de teste. Reserva pendente: 0.000000 USDC de teste.
+
+Programação, preços, vagas e trajetos são simulados. Consultas não reservam ingressos. Reutilizar uma consulta nesta tarefa não gera outra cobrança.
+
+Pedido concluído
+Gasto: 0,05 USDC de teste
+PEDIDO
+ab7c1fe5
+0,05
+de 0,05 USDC de teste
+Conferir vagas e preço final
+0,03 USDC
+data: 2026-12-14
+Consulta confirmada
+Consultar tempo do trajeto
+0,02 USDC
+origem: parque-das-cachoeiras
+destino: centro-cultural-usiminas
+saida: 2026-12-14T14:00:00-03:00
+meio: carro
+Consulta confirmada
+Resumo dos registros do backend. Não representa reserva de ingressos.
+Comprovantes das consultas
+0,02 USDC de teste
+0x82c2acd6…2f8078
+0,03 USDC de teste
+0xc4552b23…e91ee5
+Identificador do pedido
+ab7c1fe5-580b-4ec4-b59a-9b02b4a6a8ec

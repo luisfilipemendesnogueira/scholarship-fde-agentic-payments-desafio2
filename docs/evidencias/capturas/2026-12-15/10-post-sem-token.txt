@@ -1,0 +1,16 @@
+EVIDENCIA 10 - POST SEM TOKEN NA AWS
+UTC: 2026-12-16T00:02:58.795466+00:00
+POST: https://c92i8asi3a.execute-api.us-east-1.amazonaws.com/buyer/tarefas
+Corpo: {"pedido": "EVIDENCIA-SEM-TOKEN-fb07f632-e9a4-4cab-87f7-783f74deb001", "teto": "0.05"}
+Authorization: AUSENTE
+HTTP: 401
+Resposta: {"message":"Unauthorized"}
+API Gateway request ID: Ic5AShWAoAMEbHQ=
+Rota: POST /buyer/tarefas | Autenticacao: JWT
+DynamoDB (leitura consistente), antes: 0
+DynamoDB (leitura consistente), depois: 0
+Inicios de execucao observados: luis-filipe-mendes-nogueira-desafio2-tarefas-api 0
+Inicios de execucao observados: luis-filipe-mendes-nogueira-desafio2-worker 0
+Janela observada: 2026-12-16T00:02:58.795466+00:00 ate 2026-12-16T00:03:19.580915+00:00
+Sem tarefa correspondente. JWT/401 bloqueia a integracao antes do buyer.
+Logs sao complementares e sujeitos a atraso de propagacao.

@@ -1,0 +1,54 @@
+{
+  "fuso_diretorio": "America/Sao_Paulo",
+  "origem": "Capturas reais do frontend local conectado ao backend AWS e de terminais Zutty",
+  "imagens": [
+    {
+      "arquivo": "01-terminal-local.png",
+      "sha256": "a914e070ece91fa3a551bd9c7957fce64d2d331f9cd9da3170d80d1e81d0831c"
+    },
+    {
+      "arquivo": "02-login.png",
+      "sha256": "e5fc310cfa8c9573c91118b46bdd905550728d4fe5657690c499ce9d8bb3b593"
+    },
+    {
+      "arquivo": "03-teto-antes-do-envio.png",
+      "sha256": "57c72f42ac63ddbe5f73dc168cab530cbe70315582fdda18bdd76f8768a63eb6"
+    },
+    {
+      "arquivo": "04-compra-util.png",
+      "sha256": "c57d940839035d69bfbed3efac861ad082b83cc378b3423a4c41a84aa9b61626"
+    },
+    {
+      "arquivo": "05-comprovantes.png",
+      "sha256": "fe12639738a87754637b91ebbfe4cf2c684dd4ea3eebf3363ddb2977b5efb313"
+    },
+    {
+      "arquivo": "06-teto-insuficiente.png",
+      "sha256": "bdf86e823d2ed8cc6898b771c4252f86c07714f3df07b88704086fd2cbdcc678"
+    },
+    {
+      "arquivo": "07-gratuito.png",
+      "sha256": "dc7804cd900efd30d2253c5d676a5b1d0ea4fb68698d7a165e2933eb76943559"
+    },
+    {
+      "arquivo": "08-agenda.png",
+      "sha256": "74b0351bdb48ad7628632b101ab66cddcd0d788ff40319356a417d4f1125611c"
+    },
+    {
+      "arquivo": "09-agenda.png",
+      "sha256": "322d194101a5e51ee851d491dc37c18ff7a07d22edfb31af7f2dfdcb9725b444"
+    },
+    {
+      "arquivo": "09-bilheteria.png",
+      "sha256": "a07e40c5b17e7e79a6ccfea183e91e3468530189bc636cb63eefcab1bcd1d664"
+    },
+    {
+      "arquivo": "09-mobilidade.png",
+      "sha256": "ee5d2366010c2bce35be7d4a255a0029e1e2b26398add4552ad578c48eaa3d33"
+    },
+    {
+      "arquivo": "10-post-sem-token.png",
+      "sha256": "4481b135b6c5e916802262ed5bea76ab50b1e877aeba9d8a8673a7a6d0cc469e"
+    }
+  ]
+}

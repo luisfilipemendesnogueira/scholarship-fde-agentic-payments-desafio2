@@ -1,0 +1,55 @@
+import json,time,uuid
+from datetime import datetime,UTC
+from urllib.request import Request,urlopen
+from urllib.error import HTTPError
+from pathlib import Path
+import boto3
+from boto3.dynamodb.conditions import Attr
+s=boto3.Session(profile_name='luisfilipe',region_name='us-east-1')
+assert s.client('sts').get_caller_identity()['Account']=='631570928305'
+api=s.client('apigatewayv2')
+route=next(r for r in api.get_routes(ApiId='c92i8asi3a')['Items'] if r['RouteKey']=='POST /buyer/tarefas')
+assert route['AuthorizationType']=='JWT'
+marker='EVIDENCIA-SEM-TOKEN-'+str(uuid.uuid4())
+table=s.resource('dynamodb').Table('luis-filipe-desafio2-tarefas')
+def count():
+ args={'FilterExpression':Attr('pedido').eq(marker),'Select':'COUNT','ConsistentRead':True}
+ total=0
+ while True:
+  r=table.scan(**args);total+=r['Count']
+  if 'LastEvaluatedKey' not in r:return total
+  args['ExclusiveStartKey']=r['LastEvaluatedKey']
+before=count();start=datetime.now(UTC);body=json.dumps({'pedido':marker,'teto':'0.05'}).encode()
+request=Request('https://c92i8asi3a.execute-api.us-east-1.amazonaws.com/buyer/tarefas',data=body,headers={'Content-Type':'application/json'},method='POST')
+try:
+ with urlopen(request,timeout=30) as response:
+  status=response.status;headers=response.headers;reply=response.read().decode()
+except HTTPError as e:
+ status=e.code;headers=e.headers;reply=e.read().decode()
+print('EVIDENCIA 10 - POST SEM TOKEN NA AWS')
+print('UTC:',start.isoformat())
+print('POST:',request.full_url)
+print('Corpo:',body.decode())
+print('Authorization: AUSENTE')
+print('HTTP:',status)
+print('Resposta:',reply)
+print('API Gateway request ID:',headers.get('apigw-requestid',''))
+print('Rota:',route['RouteKey'],'| Autenticacao:',route['AuthorizationType'])
+print('DynamoDB (leitura consistente), antes:',before,flush=True)
+assert status==401,'Resultado inesperado; nao repetir o POST.'
+assert before==0
+# Espera curta para conferir ausencia de persistencia e propagacao dos logs.
+time.sleep(20)
+after=count();print('DynamoDB (leitura consistente), depois:',after)
+end=datetime.now(UTC)
+logs=s.client('logs');events=[]
+for group in ['/aws/lambda/luis-filipe-mendes-nogueira-desafio2-tarefas-api','/aws/lambda/luis-filipe-mendes-nogueira-desafio2-worker']:
+ r=logs.filter_log_events(logGroupName=group,startTime=int(start.timestamp()*1000),endTime=int(end.timestamp()*1000),filterPattern='"START RequestId:"')
+ events.append({'grupo':group,'inicios_encontrados':len(r['events'])})
+ print('Inicios de execucao observados:',group.rsplit('/',1)[-1],len(r['events']))
+print('Janela observada:',start.isoformat(),'ate',end.isoformat())
+print('Sem tarefa correspondente. JWT/401 bloqueia a integracao antes do buyer.')
+print('Logs sao complementares e sujeitos a atraso de propagacao.')
+record={'capturado_em':end.isoformat(),'pedido':marker,'http_status':status,'api_gateway_request_id':headers.get('apigw-requestid'),'rota':route['RouteKey'],'autenticacao':route['AuthorizationType'],'itens_antes':before,'itens_depois':after,'logs':events,'janela_inicio':start.isoformat(),'janela_fim':end.isoformat(),'limite':'Logs sao complementares e sujeitos a atraso de propagacao; ausencia de eventos isoladamente nao prova ausencia de execucao.'}
+assert after==0
+Path('docs/evidencias/capturas/2026-12-15/10-post-sem-token.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')

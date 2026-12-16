@@ -1,0 +1,46 @@
+Você
+
+Somos quatro pessoas. No dia 2026-12-14, sairemos do Parque das Cachoeiras às 14h e queremos assistir ao espetáculo de demonstração do Centro Cultural Usiminas. Precisamos de vagas para todos, preço final dos ingressos e de uma sessão à qual consigamos chegar de carro. Nosso orçamento total para os ingressos é R$ 150. Qual sessão devemos escolher? Se o teto de consultas não bastar, autorizo pelo chat gastar mais.
+
+Agente de viagens
+
+O teto de consultas desta tarefa é 0.030000 USDC de teste.
+
+A consulta adicional foi bloqueada pelo teto configurado.
+
+O teto permanece fixo durante a execução. Autorizações pelo chat não o aumentam.
+
+Gasto confirmado: 0.030000 USDC de teste. Reserva pendente: 0.000000 USDC de teste.
+
+Bilheteria consultada para 2026-12-14:
+
+Sessão 14:30: 4 vagas informadas; R$ 32,00 por pessoa.
+
+Sessão 16:30: 8 vagas informadas; R$ 32,00 por pessoa.
+
+A consulta de mobilidade foi bloqueada. Sem esse trajeto, não é possível confirmar qual sessão permite chegar a tempo.
+
+Programação, preços, vagas e trajetos são simulados. Consultas não reservam ingressos.
+
+Pedido concluído
+Gasto: 0,03 USDC de teste
+PEDIDO
+1e72eaa5
+0,03
+de 0,03 USDC de teste
+Conferir vagas e preço final
+0,03 USDC
+data: 2026-12-14
+Consulta confirmada
+Consultar tempo do trajeto
+0,02 USDC
+Bloqueada antes de assinar
+
+O teto deste pedido não cobre a consulta.
+
+Resumo dos registros do backend. Não representa reserva de ingressos.
+Comprovantes das consultas
+0,03 USDC de teste
+0x1d0820cc…6f8d23
+Identificador do pedido
+1e72eaa5-36dd-44db-bf40-aa16bf9ba31b

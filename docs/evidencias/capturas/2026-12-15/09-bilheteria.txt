@@ -1,0 +1,15 @@
+EVIDENCIA 09 - OFERTA REMOTA BILHETERIA
+UTC: 2026-12-16T00:03:52.787833+00:00
+
+$ curl -sS -i --max-time 40 'https://iesmv4v8hj.execute-api.us-east-1.amazonaws.com/bilheteria/cotacoes?data=2026-12-14'
+HTTP/2 402
+date: Wed, 16 Dec 2026 00:03:54 GMT
+content-type: application/json
+content-length: 28
+payment-required: eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9pZXNtdjR2OGhqLmV4ZWN1dGUtYXBpLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tL2JpbGhldGVyaWEvY290YWNvZXM/ZGF0YT0yMDI2LTEyLTE0IiwiZGVzY3JpcHRpb24iOiJQcmXDp28gZmluYWwgcG9yIHBlc3NvYSwgaG9yw6FyaW9zIGUgdmFnYXMgc2ltdWxhZGFzIGRhcyBzZXNzw7VlcyBkbyBlc3BldMOhY3VsbyBkZSBkZW1vbnN0cmHDp8OjbyBkbyBDZW50cm8gQ3VsdHVyYWwgVXNpbWluYXMuIiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo4NDUzMiIsImFzc2V0IjoiMHgwMzZDYkQ1Mzg0MmM1NDI2NjM0ZTc5Mjk1NDFlQzIzMThmM2RDRjdlIiwiYW1vdW50IjoiMzAwMDAiLCJwYXlUbyI6IjB4MjY1MDlhNzlCODQ3MEIwNTg0OERhQWY1MDZmNjk1YjA0RjM5QjBkZCIsIm1heFRpbWVvdXRTZWNvbmRzIjozMDAsImV4dHJhIjp7Im5hbWUiOiJVU0RDIiwidmVyc2lvbiI6IjIifX1dfQ==
+cache-control: no-store
+apigw-requestid: Ic5IthsWoAMEcCw=
+
+{"error":"Payment required"}
+
+Consulta sem assinatura. Nenhum pagamento enviado.
