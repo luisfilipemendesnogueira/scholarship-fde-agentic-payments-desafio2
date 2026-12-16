@@ -1,6 +1,6 @@
 # Revisão da entrega técnica
 
-Revisão documental em 15/12/2026. O [README](../../README.md) reúne os links
+Revisão em 15/12/2026, horário de Brasília. O [README](../../README.md) reúne os links
 de implementação e evidências. Este documento separa o que já foi observado
 do que ainda precisa ser conferido antes de entregar e apresentar.
 
@@ -70,28 +70,49 @@ O teste [test_sem_autenticacao_nao_cria_nem_enfileira](../../buyer/tests/tarefas
 comprova localmente que POST sem autenticação retorna 401, não cria item na
 tabela simulada e não envia mensagem à fila. Não é uma medição na AWS.
 
-Ainda falta um registro remoto específico de **POST `/buyer/tarefas` sem token**,
-acompanhado da verificação de que a tentativa não criou tarefa nem iniciou
-compra. O 401 de um GET e o teste local não são apresentados como essa evidência.
+O [POST remoto sem token](../evidencias/capturas/2026-12-15/10-post-sem-token.json)
+foi registrado: HTTP 401 na rota `POST /buyer/tarefas`, com autenticação JWT.
+Um marcador UUID exclusivo não foi encontrado em duas leituras consistentes e
+paginadas do DynamoDB, antes e depois da tentativa. Na janela observada, não
+foram encontrados inícios de execução da API de tarefas ou do worker. A ausência
+de logs é complementar e sujeita a atraso de propagação; o registro explicita
+esse limite. O verificador não assinou nem enviou pagamentos.
 
-Os HTTP 402 das três rotas foram [conferidos no seller Docker](../evidencias/docker.md).
-O [registro de deploy](../evidencias/deploy/economia.json) contém 402 da agenda
-remota, mas não uma captura completa dos três anúncios remotos. Capturar esses
-anúncios na AWS e reuni-los à entrega continua sendo uma pendência de evidência,
-sem necessidade de pagar pelas consultas.
+As três ofertas remotas também foram registradas, sem assinatura ou compra:
+[agenda](../evidencias/capturas/2026-12-15/09-agenda.txt),
+[bilheteria](../evidencias/capturas/2026-12-15/09-bilheteria.txt) e
+[mobilidade](../evidencias/capturas/2026-12-15/09-mobilidade.txt). Todas retornaram
+HTTP 402 com `payment-required`. As [capturas](../evidencias/capturas/2026-12-15/README.md)
+reúnem login, teto, resposta, comprovantes e bloqueio. As respostas exibidas são
+de tarefas históricas recuperadas da AWS; não constituem uma nova rodada de compras.
+
+## Validação a partir de clone limpo
+
+O [registro do clone limpo](../evidencias/clone-limpo/2026-12-15/README.md) identifica
+commit, ferramentas, comandos e resultados. A instalação foi feita a partir da
+`main` em outro diretório, sem `.env`, `.venv` ou `node_modules` do host. O frontend
+foi iniciado isoladamente, usando o backend AWS, e os checks foram executados
+nos containers de ferramentas e desenvolvimento.
+
+O primeiro Mypy do clone ficou inconclusivo após encerramento manual por duração
+e uso de recursos; o registro não o apresenta como aprovado.
+O teste não refaz login Cognito nem compras. A tela de login e o proxy sem token
+são verificados separadamente das execuções autenticadas já documentadas.
 
 ## Fechamento antes da apresentação
 
-- Validar um clone limpo seguindo o README; registrar commit, ferramentas,
-  comandos e resultado. Build em uma pasta de trabalho existente não substitui isso.
-- Conferir os checks do PR final e entregar seu link junto do repositório.
-  Há [workflows versionados](../../.github/workflows/pr.yml); esta revisão não
-  afirma que uma execução específica do GitHub Actions passou.
-- Completar os registros remotos de acesso e anúncios descritos acima.
-- Conferir a interface no PC e celular usados na apresentação, preparar capturas
-  ou vídeo e ensaiar seis minutos, deixando um minuto para perguntas.
+- O [PR #38](https://github.com/luisfilipemendesnogueira/scholarship-fde-agentic-payments-desafio2/pull/38)
+  foi mergeado com os workflows
+  [de qualidade](https://github.com/luisfilipemendesnogueira/scholarship-fde-agentic-payments-desafio2/actions/runs/49682118415)
+  e [organização](https://github.com/luisfilipemendesnogueira/scholarship-fde-agentic-payments-desafio2/actions/runs/49682118504)
+  aprovados. Conferir os checks do PR desta revisão antes de mergear; o resultado
+  anterior não substitui a validação de novos commits.
+- Conferir a interface no PC e celular usados na apresentação e ensaiar seis
+  minutos, deixando um minuto para perguntas. As capturas e JSON são o plano B
+  caso a rede, o facilitador ou a AWS estejam indisponíveis.
 - Verificar login, disponibilidade AWS e saldo de teste antes da demonstração.
-  Reservas incertas continuam exigindo revisão operacional, sem liberação automática.
+  Reservas incertas exigem revisão operacional, sem liberação automática.
+- Entregar o link do repositório e apontar a revisão/PR correspondente.
 
-Esta revisão de documentação não executa novas tarefas, testes pagos ou deploy,
-nem altera os resultados históricos. Mainnet continua sendo somente simulação.
+Esta revisão não executa novas tarefas do agente, pagamentos ou deploy e não
+altera resultados históricos. Mainnet continua sendo somente simulação.

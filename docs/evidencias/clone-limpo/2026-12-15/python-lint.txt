@@ -1,0 +1,5 @@
+ Network desafio2-clone-limpo_default Creating
+ Network desafio2-clone-limpo_default Created
+ Container desafio2-clone-limpo-tools-run-cf6a91984f9f Creating
+ Container desafio2-clone-limpo-tools-run-cf6a91984f9f Created
+All checks passed!
