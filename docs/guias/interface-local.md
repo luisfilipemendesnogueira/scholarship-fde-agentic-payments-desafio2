@@ -19,6 +19,15 @@ licenças e enquadramentos estão disponíveis em `/creditos.html`. Atrações s
 fotografia identificada mostram um espaço neutro com o nome, sem imagem inventada.
 A fonte Inter é servida localmente, com sua licença em `public/`.
 
+A Usipa está no catálogo do seller e na lista editorial de cartões em
+`frontend/src/data/catalog.ts`, na categoria Lazer. A foto do lago, de HVL,
+foi obtida do [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lago_da_Usipa,_Ipatinga_MG.JPG)
+e está em domínio público. É servida localmente como `/images/usipa.jpg`,
+com referência em `photos.json` e nos créditos. A programação continua fictícia.
+Ao incluir destinos, atualize também essa lista do frontend; publicar apenas o
+seller não cria um cartão. No frontend de produção em Docker, reconstrua com
+`docker compose up -d --build frontend` para disponibilizar a alteração na tela.
+
 ## Abrir no computador
 
 Na raiz do repositório:
@@ -66,8 +75,8 @@ para aceitar conexões de outros dispositivos; localhost no PC não depende diss
 1. Entrar com o e-mail convidado e a senha atual ou temporária do Cognito.
    No primeiro acesso, a tela solicita uma nova senha conforme a política do pool.
 2. Escrever uma mensagem ou escolher um dos exemplos do chat.
-3. Digitar o teto do novo pedido entre zero e 0,05 USDC de teste, usando vírgula
-   ou ponto e até seis casas decimais, por exemplo `0,025001`.
+3. Definir o teto do novo pedido em USDC de teste, usando vírgula
+   ou ponto e até seis casas decimais, por exemplo `1,025001`.
    O orçamento para ingressos em reais deve estar na mensagem.
 4. Clicar em “Enviar” ou usar Enter; Shift + Enter insere uma nova linha.
    É enviado somente `pedido` e `teto` como texto.
@@ -96,6 +105,15 @@ reservas ou comprovantes do registro financeiro das tarefas. Esses registros
 continuam vinculados ao dono para revisão operacional. Em uma exclusão que
 falhou, a lixeira permite tentar concluir a limpeza; novos pedidos não podem
 ser associados ao chat marcado para exclusão.
+
+Ao excluir o chat aberto, o painel limpa o último pedido e seu aviso de reserva;
+o identificador de retomada também é removido da sessão local. O teste de exclusão
+cobre conversas com reserva pendente. Isso não libera nem apaga o registro financeiro
+no servidor: uma autorização enviada pode liquidar mesmo após excluir o chat.
+O aviso se refere ao pedido exibido, não a uma reserva de ingressos. Para recuperar
+uma tarefa sem chat, use seu identificador em “Acompanhar pedido”; se não o tiver,
+o operador precisa localizar o registro no DynamoDB e conferir a liquidação,
+sem reenviar a compra. Não há liberação automática de pagamentos incertos.
 
 Login e expiração da sessão não apagam os chats. O último chat aberto fica
 identificado no `sessionStorage`, separado por usuário; o conteúdo fica no
@@ -131,8 +149,8 @@ da API/Lambda podem gerar custo AWS; a consulta não é uma compra x402.
 O saldo mostrado pode mudar com outras tarefas da carteira compartilhada e não
 garante fundos para uma compra futura.
 
-O campo do teto substitui a lista de valores fixos. Valores negativos, acima de
-0,05, com mais de seis casas ou em notação científica impedem o envio. A vírgula
+O campo aceita valores acima de 0,05 USDC: você escolhe o teto por pedido.
+Valores negativos, com mais de seis casas ou em notação científica impedem o envio. A vírgula
 é convertida em ponto antes do JSON; o backend continua validando o limite.
 Apagar o campo não significa autorizar teto zero: é necessário digitar `0`.
 
@@ -140,6 +158,15 @@ Saldo da carteira, teto por tarefa, gasto da conversa e disponível após reserv
 são informações distintas. Aumentar o saldo não altera o teto de um pedido em
 andamento; editar o campo só configura o próximo pedido. O painel do pedido
 anterior continua mostrando o teto confirmado pelo servidor.
+
+A [validação desta atualização](../evidencias/deploy/teto-livre-usipa-2026-12-16.json)
+registra o backend publicado e a interface servida localmente, sem novas compras
+ou inferências.
+
+O único limite superior de representação é 9.007.199.254,740991 USDC
+(2^53 − 1 unidades), para manter inteiros exatos no JSON e no JavaScript.
+Frontend e backend rejeitam valores acima disso, sem arredondar. O valor padrão
+continua 0,05; não é um limite de gasto obrigatório.
 
 Para a nova consulta de saldo funcionar na AWS, é necessário regenerar o pacote
 e fazer deploy manual da stack de execução, que adiciona a rota e sua permissão

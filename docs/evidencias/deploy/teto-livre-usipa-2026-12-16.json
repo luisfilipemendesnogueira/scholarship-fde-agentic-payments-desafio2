@@ -1,0 +1,74 @@
+{
+  "validado_em": "2026-12-16T10:47:57.100750+00:00",
+  "seller_url": "https://iesmv4v8hj.execute-api.us-east-1.amazonaws.com",
+  "funcoes": [
+    {
+      "nome": "luis-filipe-mendes-nogueira-desafio2-seller",
+      "pacote_confere": true,
+      "status_atualizacao": "Successful"
+    },
+    {
+      "nome": "luis-filipe-mendes-nogueira-desafio2-worker",
+      "pacote_confere": true,
+      "status_atualizacao": "Successful"
+    },
+    {
+      "nome": "luis-filipe-mendes-nogueira-desafio2-tarefas-api",
+      "pacote_confere": true,
+      "status_atualizacao": "Successful"
+    }
+  ],
+  "atracoes": [
+    "usipa",
+    "parque-ipanema",
+    "centro-cultural-usiminas",
+    "parque-das-cachoeiras",
+    "serra-dos-cocais",
+    "centro-cultural-aperam",
+    "pico-ana-moura",
+    "cachoeira-bela-vista",
+    "tijota"
+  ],
+  "rotas_sem_pagamento": [
+    {
+      "rota": "/agenda/cotacoes?data=2026-12-20",
+      "http": 402
+    },
+    {
+      "rota": "/agenda/cotacoes?data=2026-12-25",
+      "http": 402
+    },
+    {
+      "rota": "/agenda/cotacoes?data=2026-12-26",
+      "http": 402
+    },
+    {
+      "rota": "/bilheteria/cotacoes?data=2026-12-20",
+      "http": 402
+    },
+    {
+      "rota": "/bilheteria/cotacoes?data=2026-12-25",
+      "http": 402
+    },
+    {
+      "rota": "/bilheteria/cotacoes?data=2026-12-26",
+      "http": 402
+    },
+    {
+      "rota": "/mobilidade/tempo-de-trajeto?origem=usipa&destino=centro-cultural-usiminas&saida=2026-12-26T11:00:00-03:00&meio=carro",
+      "http": 402
+    }
+  ],
+  "pagamentos_executados": 0,
+  "inferencias_executadas": 0,
+  "limite": "Sem novos pagamentos ou inferências. Teto maior validado por testes simulados e hash do pacote publicado. Exclusão limpa o painel; registros financeiros incertos preservados.",
+  "frontend": {
+    "foto_usipa_servida": true,
+    "creditos_servidos": true,
+    "bundle_atual_confere": true
+  },
+  "checks": {
+    "python": "366 testes aprovados; Ruff, format e mypy aprovados",
+    "frontend": "103 testes aprovados; check e build aprovados"
+  }
+}

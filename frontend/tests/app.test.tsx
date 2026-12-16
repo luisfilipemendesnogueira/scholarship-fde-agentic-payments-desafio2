@@ -260,35 +260,50 @@ describe("Planejamento local com backend remoto simulado", () => {
     expect(Object.keys(localStorage)).toEqual(["vale:theme"]);
   });
 
-  it("lixeira exclui o chat e histórico da conta sem reenviar ou cancelar tarefas", async () => {
-    const rendered = render(<App />);
-    const user = await signIn();
-    reply = "Histórico que será removido.";
-    await user.type(
-      screen.getByLabelText("Seu pedido de viagem"),
-      "Passeio removido",
-    );
-    await user.click(screen.getByRole("button", { name: "Enviar mensagem" }));
-    await screen.findByText(reply);
-    await user.click(
-      screen.getByRole("button", {
-        name: "Excluir conversa: Passeio removido",
-      }),
-    );
-    await screen.findByText("Como posso ajudar na sua visita?");
-    expect(
-      screen.queryByText("Histórico que será removido."),
-    ).not.toBeInTheDocument();
-    expect(chatRecords.size).toBe(0);
-    expect(taskRecords.has(id)).toBe(true);
-    rendered.unmount();
-    render(<App />);
-    await signIn();
-    expect(
-      screen.queryByRole("button", { name: "Passeio removido" }),
-    ).not.toBeInTheDocument();
-    expect(posts()).toHaveLength(1);
-  });
+  it.each([0, 20000])(
+    "lixeira limpa histórico e aviso de reserva %s sem repetir pagamento",
+    async (pendingUnits) => {
+      reserved = pendingUnits;
+      spent = 30000;
+      taskStatus = pendingUnits ? "interrompida" : "concluida";
+      const rendered = render(<App />);
+      const user = await signIn();
+      reply = "Histórico que será removido.";
+      taskRecords.set(id, taskData(id));
+      await user.type(
+        screen.getByLabelText("Seu pedido de viagem"),
+        "Passeio removido",
+      );
+      await user.click(screen.getByRole("button", { name: "Enviar mensagem" }));
+      await screen.findByText(reply);
+      if (pendingUnits)
+        expect(
+          screen.getByText(/Este pedido tem uma reserva pendente/),
+        ).toBeVisible();
+      await user.click(
+        screen.getByRole("button", {
+          name: "Excluir conversa: Passeio removido",
+        }),
+      );
+      await screen.findByText("Como posso ajudar na sua visita?");
+      expect(
+        screen.queryByText("Histórico que será removido."),
+      ).not.toBeInTheDocument();
+      expect(chatRecords.size).toBe(0);
+      expect(
+        screen.queryByText(/Este pedido tem uma reserva pendente/),
+      ).not.toBeInTheDocument();
+      expect(sessionStorage.getItem("vale:tarefa:test-user")).toBeNull();
+      expect(taskRecords.has(id)).toBe(true);
+      rendered.unmount();
+      render(<App />);
+      await signIn();
+      expect(
+        screen.queryByRole("button", { name: "Passeio removido" }),
+      ).not.toBeInTheDocument();
+      expect(posts()).toHaveLength(1);
+    },
+  );
 
   it("recupera envio sem resposta pelo histórico sem criar outra compra", async () => {
     failedAfterCreate = true;
@@ -331,16 +346,16 @@ describe("Planejamento local com backend remoto simulado", () => {
     );
     const input = screen.getByLabelText("Teto deste pedido");
     await user.clear(input);
-    await user.type(input, "0,025001");
+    await user.type(input, "1,025001");
     expect(
       within(screen.getByLabelText("Orçamento das consultas")).getByText(
-        "0,025001",
+        "1,025001",
         { selector: "strong" },
       ),
     ).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Enviar mensagem" }));
     await findAnswer();
-    expect(JSON.parse(String(posts()[0][1]?.body)).teto).toBe("0.025001");
+    expect(JSON.parse(String(posts()[0][1]?.body)).teto).toBe("1.025001");
     expect(
       within(screen.getByLabelText("Orçamento das consultas")).getByText(
         "0,05",
@@ -349,7 +364,7 @@ describe("Planejamento local com backend remoto simulado", () => {
     ).toBeVisible();
   });
 
-  it.each(["", "-1", "0,050001", "0.0000001", "1e-2"])(
+  it.each(["", "-1", "9007199254,740992", "0.0000001", "1e-2"])(
     "não cria tarefa com teto inválido %s",
     async (value) => {
       render(<App />);
@@ -562,7 +577,9 @@ describe("Planejamento local com backend remoto simulado", () => {
     render(<App />);
     await signIn();
     await screen.findByText(reply);
-    expect(screen.getByText(/Há uma reserva pendente/)).toBeVisible();
+    expect(
+      screen.getByText(/Este pedido tem uma reserva pendente/),
+    ).toBeVisible();
     expect(posts()).toHaveLength(0);
   });
 

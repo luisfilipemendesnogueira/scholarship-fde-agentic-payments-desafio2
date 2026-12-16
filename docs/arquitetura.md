@@ -19,7 +19,7 @@ Sepolia. Teto zero desativa compras, mas não elimina o uso do modelo na AWS.
 | `agente/execucao.py` | Integração entre modelo, ferramentas e pagamento no worker. |
 | `agente/ferramentas.py` | Catálogos, compras, cache e economia de consultas. |
 | `agente/modelo.py`, `agente/prompt.py` | Modelo Bedrock e instruções. |
-| `agente/horarios.py`, `agente/planejamento.py`, `agente/relato.py` | Cálculos e composição de respostas a partir dos dados confirmados. |
+| `agente/horarios.py`, `agente/planejamento.py`, `agente/comparacao_agenda.py`, `agente/escopo.py`, `agente/relato.py` | Cálculos e composição de respostas a partir dos dados confirmados. |
 | `pagamentos/` | Carteira pública, assinatura KMS, cliente x402, serviços e diagnóstico. |
 | `pagamentos/saldo.py` | Leitura pública do saldo USDC da carteira compartilhada, disponibilizada pela rota autenticada `/buyer/carteira`, sem assinatura. |
 | `orcamento/` | Contrato do orçamento, implementação em memória e implementação DynamoDB. |
@@ -46,6 +46,9 @@ Para começar a leitura, siga `executar.py` ou `worker.py`, depois
 - `app.py`: rotas FastAPI.
 - `lambda_handler.py`: adaptação da aplicação para Lambda.
 - `catalogos/`: atrações e ofertas públicas, incluindo cobertura.
+- `catalogos/programacao.py`: fonte compartilhada de sessões fictícias por data;
+  não usa DynamoDB. Agenda publica preços de referência; bilheteria publica
+  preços finais e vagas. Datas sem cadastro retornam sessões vazias.
 - `servicos/`: agenda, bilheteria e mobilidade simuladas.
 - `pagamentos.py`: middleware x402 e configuração do facilitador.
 - `tests/`: testes da API, do pagamento e dos serviços.

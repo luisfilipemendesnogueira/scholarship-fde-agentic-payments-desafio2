@@ -5,6 +5,8 @@ from decimal import Decimal
 
 from pydantic import BaseModel, Field
 
+from seller.catalogos.programacao import consultar_programacao
+
 
 class SessaoAgenda(BaseModel):
     atracao_id: str
@@ -24,20 +26,15 @@ def consultar_agenda(data_visita: date) -> Agenda:
     """Retorna a programação fictícia para a data solicitada."""
     return Agenda(
         data=data_visita,
-        sessoes=(
+        sessoes=tuple(
             SessaoAgenda(
-                atracao_id="centro-cultural-usiminas",
-                atividade="Espetáculo infantil — demonstração",
-                horario=time(14, 30),
-                duracao_minutos=90,
-                preco_referencia_brl=Decimal("30.00"),
-            ),
-            SessaoAgenda(
-                atracao_id="centro-cultural-usiminas",
-                atividade="Espetáculo infantil — demonstração",
-                horario=time(16, 30),
-                duracao_minutos=90,
-                preco_referencia_brl=Decimal("30.00"),
-            ),
+                atracao_id=p.atracao_id,
+                atividade=p.atividade,
+                horario=horario,
+                duracao_minutos=p.duracao_minutos,
+                preco_referencia_brl=p.preco_referencia_brl,
+            )
+            for p in consultar_programacao(data_visita)
+            for horario in p.horarios
         ),
     )

@@ -29,6 +29,23 @@ o dono da rodada para retomada; não contém senha nem access token.
 
 ## Registros auxiliares
 
+- [Relatórios da demonstração, simulados](relatos/2026-12-16-simulados/README.md):
+  comparação musical, filtro de locais e conclusão de vagas/preços sem exigir
+  deslocamento opcional; sem novas compras ou inferências.
+
+- [Incidente f2768499](incidentes/f2768499/diagnostico.json): falha na liquidação
+  da bilheteria, diagnóstico sanitizado e janela consultada no explorador;
+  nenhuma compra repetida ou reserva liberada. A
+  [publicação da proteção](incidentes/f2768499/publicacao-correcao.json)
+  confere o pacote e a preservação da tarefa original.
+
+- [Teto livre e Usipa na interface](deploy/teto-livre-usipa-2026-12-16.json):
+  atualização das Lambdas, foto e créditos servidos localmente, com testes de
+  teto acima de 0,05 e limpeza do aviso ao excluir o chat; sem novas compras.
+
+- [Programação de 20 a 26/12 e Usipa](programacao/2026-12-16/README.md):
+  testes, publicação do pacote e validação remota sem compras ou inferências.
+
 - [Clone limpo](clone-limpo/2026-12-15/README.md): instalação isolada, versões, checks e tela de login, sem compras ou deploy.
 
 - [Capturas do frontend e terminal](capturas/2026-12-15/README.md): dez categorias, ofertas remotas HTTP 402 e POST sem token com verificação no DynamoDB.

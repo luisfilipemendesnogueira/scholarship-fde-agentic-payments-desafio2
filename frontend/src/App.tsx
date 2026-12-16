@@ -1173,7 +1173,6 @@ export default function App() {
                         onChange={(event) => setCap(event.target.value)}
                         disabled={frozen}
                         placeholder="0,05"
-                        maxLength={14}
                         aria-invalid={!parsedCap}
                         aria-describedby="teto-ajuda"
                       />
@@ -1196,8 +1195,8 @@ export default function App() {
                     id="teto-ajuda"
                     className={`cap-help ${!parsedCap ? "warning" : ""}`}
                   >
-                    Digite de 0 a 0,05, com até seis casas decimais. Zero
-                    desativa compras.
+                    Defina seu teto com até seis casas decimais. Zero desativa
+                    compras.
                   </p>
                 </form>
                 <p className="chat-composer-note">

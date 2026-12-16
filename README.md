@@ -48,7 +48,8 @@ Abra **http://localhost:5173** e entre com a conta convidada. Esse comando sobe
 somente a interface: **buyer, seller e demais serviços do backend usam a AWS**.
 Não é necessário configurar credenciais AWS no computador para usar o chat.
 
-Antes de enviar, digite o **Teto deste pedido**, entre **0 e 0,05 USDC de teste**.
+Antes de enviar, defina o **Teto deste pedido** em USDC de teste, com até seis
+casas decimais. O limite fixo de 0,05 foi removido: você escolhe o valor.
 Zero desativa compras. Mensagens do chat não aumentam o teto. O saldo da carteira,
 o teto de consultas e o orçamento de ingressos em reais são valores separados.
 O uso do modelo gera custo AWS mesmo quando nenhuma consulta é comprada.
@@ -82,6 +83,11 @@ Exemplo: quatro pessoas saem do Parque das Cachoeiras às 14h, com R$150 para
 os ingressos. A bilheteria informa vagas e total de R$128; o trajeto de 45 minutos
 elimina a sessão das 14h30 e torna viável a das **16h30**. Para pedir apenas
 horários e preços de referência, a agenda de 0,01 pode bastar.
+
+A [programação fictícia de 20 a 26/12/2026](docs/guias/programacao-simulada.md)
+inclui Usiminas, Aperam e Usipa (CEBUS e atividades educativas). Agenda e
+bilheteria usam uma base compartilhada; datas sem cadastro retornam sessões
+vazias. O cenário anterior de 14/12 permanece cadastrado.
 
 ## Evidências da entrega
 

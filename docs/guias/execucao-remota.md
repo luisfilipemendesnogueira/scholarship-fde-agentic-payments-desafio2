@@ -10,6 +10,13 @@ A interface de login e chat está implementada, roda localmente por
 na AWS. Não há hospedagem da interface em CloudFront. O seller local do Compose
 não substitui o seller remoto usado pelo worker.
 
+## Programação do seller
+
+A [programação simulada](programacao-simulada.md) fica no pacote Python do seller,
+em `seller/catalogos/programacao.py`, não em uma tabela de eventos no DynamoDB.
+Inclui 20 a 26/12/2026 e preserva o cenário de 14/12. A publicação segue o deploy
+manual abaixo; reiniciar o seller local não atualiza o usado pelo worker AWS.
+
 ## Fluxo
 
 1. O frontend autentica no Cognito e envia o access token ao API Gateway.
@@ -29,9 +36,41 @@ Corpo de criação (teto como texto, até seis casas decimais):
 {"pedido": "Quais atrações de natureza estão cadastradas?", "teto": "0.05"}
 ```
 
-O backend aceita teto entre zero e 50.000 unidades (0,05 USDC de teste).
+O backend aceita o teto escolhido pelo usuário, sem o antigo limite de 0,05 USDC.
+Aceita texto decimal não negativo com até seis casas, convertido com Decimal
+em unidades inteiras. O limite técnico de representação é 2^53 − 1 unidades
+(9.007.199.254,740991 USDC), compatível com inteiros exatos no frontend.
 Zero desabilita compras; não desabilita o modelo nem elimina o custo Bedrock.
 O chat não altera teto, usuário, role, chave, fila ou URL do seller.
+
+## Escopo e autorização das consultas
+
+O pedido direto de consulta, com teto disponível, autoriza a compra necessária:
+o agente não deve pedir uma segunda confirmação apenas por ser uma rota paga.
+Se faltar um parâmetro essencial, deve pedir esclarecimento; teto e reservas
+continuam sendo validados pelo backend. Essa regra no prompt é coberta por revisão
+e simulação, mas não garante que o modelo sempre escolha as ferramentas esperadas.
+
+O relatório filtra os locais mencionados no pedido atual com base nos identificadores
+das sessões recebidas. Preserva as sessões completas na evidência de consultas;
+o filtro só altera o texto apresentado. Para vagas e preços, conclui sobre essas
+restrições sem exigir deslocamento. Só exige chegada quando o pedido depender de
+trajeto/chegada ou houver consulta de mobilidade. Sem trajeto necessário, não
+confirma chegada. Não exige um orçamento de ingressos quando o pedido quer apenas
+saber os preços, nem quando a atividade gratuita já custa zero.
+
+## Relato de comparação de agendas
+
+As consultas de agenda confirmadas podem ser resumidas por uma comparação de
+música, quando o pedido atual disser ouvir/escutar música e trouxer um único
+limite de referência por pessoa ou ingresso. O backend agrupa as sessões,
+compara valores com Decimal e destaca as opções que cabem. Não usa a narrativa
+anterior do modelo para confirmar preços, vagas ou horários; mantém os gastos
+e comprovantes originais. Outros pedidos continuam com o relatório geral.
+
+A alteração exige regenerar o pacote e publicar manualmente a stack de execução.
+Respostas já persistidas não são reescritas. Os testes são locais, com dados
+simulados; não são nova evidência de compras ou inferências reais.
 
 ## Consulta de saldo
 
@@ -119,6 +158,20 @@ navegador mantém a mesma origem, inclusive no acesso pelo celular.
 - Falha no envio SQS retorna 503 com o identificador da tarefa já criada.
   A entrega pode ter ocorrido: consultar esse identificador antes de repetir.
 
+Uma falha HTTP de pagamento inclui no relato HTTP, fase e código sanitizados.
+Falhas de transporte usam mensagem fixa, sem imprimir cabeçalhos ou detalhes do
+provedor. Se houver reserva pendente, o backend bloqueia novas compras na mesma
+tarefa antes de criar outro assinador, mesmo com teto alto. Consultas já
+confirmadas podem ser reutilizadas sem cobrança. Isso não é liberação da reserva
+nem bloqueio global de outras tarefas; não repita a compra incerta em novo pedido.
+
+Exemplo: [incidente f2768499](../evidencias/incidentes/f2768499/diagnostico.json),
+recusado na liquidação da bilheteria com `invalid_exact_evm_transaction_failed`.
+A consulta ao explorador não encontrou transferência na janela examinada; o
+registro não contém nonce/validade para uma reconciliação conclusiva. O relato
+[externo sobre o facilitador público](https://github.com/x402-foundation/x402/issues/3231)
+tem código igual, mas não comprova a causa desta execução. A reserva permanece.
+
 Não há reconciliação automática de pagamentos incertos, retomada do agente ou
 republicação automática de tarefas sem mensagem. É necessária revisão operacional.
 
@@ -198,7 +251,8 @@ evidência pública em `docs/evidencias/execucao-remota/cenarios/`. Verifica sta
 a resposta também precisa de revisão humana. Não reenviar tarefas incertas.
 Para consultar uma tarefa existente, usar `--consultar UUID` em vez de cenário.
 Cada cenário curto foi estimado em até US$0,10 AWS, sem garantia de teto de fatura;
-as consultas pagas usam até 0,05 USDC de teste por tarefa.
+esses cenários usam teto de até 0,05 USDC de teste por tarefa.
+Outros pedidos podem ter teto maior, definido pelo usuário antes do envio.
 
 ## Custos
 

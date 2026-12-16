@@ -12,7 +12,8 @@ from botocore.exceptions import BotoCoreError, ClientError
 from buyer.acesso.handler import handler as consultar_sessao
 from buyer.tarefas.repositorio import RepositorioTarefas
 
-TETO_MAXIMO_UNIDADES = 50_000
+# Os valores em unidades também trafegam como números inteiros no frontend.
+LIMITE_PRECISAO_UNIDADES = 2**53 - 1
 
 Handler = Callable[[dict[str, Any], object], dict[str, Any]]
 
@@ -67,17 +68,17 @@ def interpretar_pedido(evento: dict[str, Any]) -> tuple[str, int]:
     if (
         not isinstance(teto, str)
         or re.fullmatch(
-            r"\d{1,6}(?:\.\d{1,6})?",
+            r"[0-9]+(?:\.[0-9]{1,6})?",
             teto,
         )
         is None
     ):
         raise ValueError("O teto precisa ser texto com até seis casas decimais.")
 
-    unidades = int(Decimal(teto) * 1_000_000)
-
-    if unidades > TETO_MAXIMO_UNIDADES:
-        raise ValueError("O teto máximo por tarefa é 0,05 USDC de teste.")
+    valor = Decimal(teto)
+    if valor > Decimal(LIMITE_PRECISAO_UNIDADES) / 1_000_000:
+        raise ValueError("O teto excede a precisão inteira suportada pela interface.")
+    unidades = int(valor * 1_000_000)
 
     return pedido, unidades
 

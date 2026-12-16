@@ -16,6 +16,7 @@ from buyer.configuracao import url_do_seller
 from buyer.orcamento.memoria import OrcamentoDaTarefa
 from buyer.pagamentos.assinatura import AssinadorKMS
 from buyer.pagamentos.compra import comprar_recurso
+from buyer.pagamentos.diagnostico_pagamento import PagamentoNaoConfirmado
 from buyer.pagamentos.servicos import ServicoPago
 
 
@@ -150,6 +151,15 @@ def criar_ferramentas(
 
                 estado = orcamento.estado()
 
+                if estado["reservado_unidades"]:
+                    return {
+                        **recusar(
+                            "Há pagamento sem confirmação nesta tarefa. Novas compras foram "
+                            "bloqueadas antes de assinar; confira a liquidação antes de repetir."
+                        ),
+                        "orcamento": _orcamento_formatado(estado),
+                    }
+
                 if estado["disponivel_unidades"] < servico.preco_unidades:
                     if bloqueios is not None:
                         bloqueios.append(
@@ -196,6 +206,19 @@ def criar_ferramentas(
                     "orcamento": _orcamento_formatado(orcamento.estado()),
                 }
 
+        except PagamentoNaoConfirmado as erro:
+            return {
+                **recusar(str(erro)),
+                "orcamento": _orcamento_formatado(orcamento.estado()),
+            }
+        except httpx.HTTPError:
+            return {
+                **recusar(
+                    "Falha de comunicação durante a consulta; o resultado do pagamento "
+                    "não foi confirmado. Confira gastos e reservas antes de repetir."
+                ),
+                "orcamento": _orcamento_formatado(orcamento.estado()),
+            }
         except ValueError as erro:
             return {
                 "status": "recusado",

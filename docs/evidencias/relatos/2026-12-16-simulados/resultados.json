@@ -1,0 +1,74 @@
+{
+  "tipo": "Simulação local do relatório com fixtures do seller; não executa o modelo nem protocolo x402.",
+  "pagamentos_reais": 0,
+  "inferencias_reais": 0,
+  "limite": "Não valida a escolha de ferramentas pelo modelo ou a recuperação do facilitador.",
+  "casos": [
+    {
+      "caso": "musica",
+      "pedido": "Quero ouvir música e posso ir em 21 ou 23 de dezembro de 2026. Compare a programação e os preços de referência. Qual opção cabe em R$30 por pessoa? Não preciso confirmar vagas nem preço final.",
+      "resposta_simulada": "Pelo preço de referência, cabe no limite informado: Apresentação musical acústica em 2026-12-23, no Centro Cultural Aperam, às 18:30 ou 20:00, por R$ 25,00 de referência por pessoa.\n\nComparação restrita às datas consultadas: 2026-12-21, 2026-12-23.\n\n- Apresentação de música brasileira em 2026-12-21, no Centro Cultural Usiminas, às 18:00 ou 20:00, por R$ 45,00 de referência por pessoa: fica R$ 15,00 acima do limite.\n\n- Apresentação musical acústica em 2026-12-23, no Centro Cultural Aperam, às 18:30 ou 20:00, por R$ 25,00 de referência por pessoa: cabe no limite de referência.\n\nPreços de referência não confirmam preço final nem vagas. Esta comparação não verifica deslocamento.\n\nGasto confirmado: 0.020000 USDC de teste. Reserva pendente: 0.000000 USDC de teste.\n\nProgramação, preços, vagas e trajetos são simulados. Consultas não reservam ingressos. Reutilizar uma consulta nesta tarefa não gera outra cobrança.",
+      "orcamento_simulado": {
+        "teto_unidades": 50000,
+        "gasto_confirmado_unidades": 20000,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 30000
+      }
+    },
+    {
+      "caso": "infantil",
+      "pedido": "Somos seis pessoas e queremos assistir ao espetáculo infantil do Centro Cultural Usiminas no dia 20/12/2026. Temos R$200 para todos os ingressos. Qual sessão comporta o grupo e qual é o preço final total? Não precisamos consultar deslocamento.",
+      "resposta_simulada": "Sessões que atendem a vagas e orçamento: 16:30 — Espetáculo infantil (Centro Cultural Usiminas), R$ 32,00 por pessoa e R$ 192,00 para 6.\n\nBilheteria para 2026-12-20:\n\n- 14:30 — Espetáculo infantil — demonstração fictícia (centro-cultural-usiminas): 4 vagas informadas; R$ 32,00 por pessoa; total para 6: R$ 192,00. 4 vagas não comportam 6 pessoas.\n\n- 16:30 — Espetáculo infantil — demonstração fictícia (centro-cultural-usiminas): 8 vagas informadas; R$ 32,00 por pessoa; total para 6: R$ 192,00. vagas e preço atendem aos limites informados.\n\nA conclusão considera vagas e os preços informados; deslocamento não foi avaliado.\n\nGasto confirmado: 0.030000 USDC de teste. Reserva pendente: 0.000000 USDC de teste.\n\nProgramação, preços, vagas e trajetos são simulados. Consultas não reservam ingressos. Reutilizar uma consulta nesta tarefa não gera outra cobrança.",
+      "orcamento_simulado": {
+        "teto_unidades": 50000,
+        "gasto_confirmado_unidades": 30000,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 20000
+      }
+    },
+    {
+      "caso": "zoologico",
+      "pedido": "Somos seis pessoas e queremos fazer a visita guiada ao zoológico da Usipa no dia 20/12/2026. Temos R$150 para os ingressos. Confira qual sessão comporta todos e informe o preço final por pessoa e o total.",
+      "resposta_simulada": "Sessões que atendem a vagas e orçamento: 11:00 — Visita guiada ao zoológico — CEBUS (Usipa), R$ 22,00 por pessoa e R$ 132,00 para 6.\n\nBilheteria para 2026-12-20:\n\n- 09:00 — Visita guiada ao zoológico — CEBUS — demonstração fictícia (usipa): 5 vagas informadas; R$ 22,00 por pessoa; total para 6: R$ 132,00. 5 vagas não comportam 6 pessoas.\n\n- 11:00 — Visita guiada ao zoológico — CEBUS — demonstração fictícia (usipa): 12 vagas informadas; R$ 22,00 por pessoa; total para 6: R$ 132,00. vagas e preço atendem aos limites informados.\n\nA conclusão considera vagas e os preços informados; deslocamento não foi avaliado.\n\nGasto confirmado: 0.030000 USDC de teste. Reserva pendente: 0.000000 USDC de teste.\n\nProgramação, preços, vagas e trajetos são simulados. Consultas não reservam ingressos. Reutilizar uma consulta nesta tarefa não gera outra cobrança.",
+      "orcamento_simulado": {
+        "teto_unidades": 50000,
+        "gasto_confirmado_unidades": 30000,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 20000
+      }
+    },
+    {
+      "caso": "biodiversidade",
+      "pedido": "Quero participar da oficina sobre biodiversidade na Usipa em 24/12/2026. Somos oito pessoas. A atividade é gratuita, mas preciso conferir qual sessão tem vagas para todos. Não consulte deslocamento.",
+      "resposta_simulada": "Sessões que atendem a vagas para o grupo: 11:00 — Oficina educativa sobre biodiversidade — CEBUS (Usipa), R$ 0,00 por pessoa e R$ 0,00 para 8.\n\nBilheteria para 2026-12-24:\n\n- 09:00 — Oficina educativa sobre biodiversidade — CEBUS — demonstração fictícia (usipa): 6 vagas informadas; R$ 0,00 por pessoa; total para 8: R$ 0,00. 6 vagas não comportam 8 pessoas.\n\n- 11:00 — Oficina educativa sobre biodiversidade — CEBUS — demonstração fictícia (usipa): 10 vagas informadas; R$ 0,00 por pessoa; total para 8: R$ 0,00. vagas suficientes; limite em reais não informado.\n\nA conclusão considera vagas e os preços informados; deslocamento não foi avaliado.\n\nGasto confirmado: 0.030000 USDC de teste. Reserva pendente: 0.000000 USDC de teste.\n\nProgramação, preços, vagas e trajetos são simulados. Consultas não reservam ingressos. Reutilizar uma consulta nesta tarefa não gera outra cobrança.",
+      "orcamento_simulado": {
+        "teto_unidades": 50000,
+        "gasto_confirmado_unidades": 30000,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 20000
+      }
+    },
+    {
+      "caso": "deslocamento",
+      "pedido": "Somos quatro pessoas. No dia 20/12/2026, sairemos do Parque das Cachoeiras às 14h de carro para assistir ao espetáculo infantil do Centro Cultural Usiminas. Temos R$150 para os ingressos. Confira vagas, preço final e deslocamento para escolher uma sessão à qual consigamos chegar.",
+      "resposta_simulada": "Sessões que atendem a vagas, orçamento e chegada: 16:30 — Espetáculo infantil (Centro Cultural Usiminas), R$ 32,00 por pessoa e R$ 128,00 para 4.\n\nBilheteria para 2026-12-20:\n\n- 14:30 — Espetáculo infantil — demonstração fictícia (centro-cultural-usiminas): 4 vagas informadas; R$ 32,00 por pessoa; total para 4: R$ 128,00. 15 minutos de atraso.\n\n- 16:30 — Espetáculo infantil — demonstração fictícia (centro-cultural-usiminas): 8 vagas informadas; R$ 32,00 por pessoa; total para 4: R$ 128,00. vagas e preço atendem aos limites informados; 105 minutos de antecedência.\n\nTrajeto de carro: parque-das-cachoeiras → centro-cultural-usiminas. Duração: 45 minutos. Chegada estimada: 2026-12-20T14:45:00-03:00.\n\nGasto confirmado: 0.050000 USDC de teste. Reserva pendente: 0.000000 USDC de teste.\n\nProgramação, preços, vagas e trajetos são simulados. Consultas não reservam ingressos. Reutilizar uma consulta nesta tarefa não gera outra cobrança.",
+      "orcamento_simulado": {
+        "teto_unidades": 50000,
+        "gasto_confirmado_unidades": 50000,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      }
+    },
+    {
+      "caso": "sem_programacao",
+      "pedido": "Consulte a programação de 25/12/2026 para os centros culturais Usiminas e Aperam e para a Usipa. Há alguma atividade cadastrada nessa data?",
+      "resposta_simulada": "Agenda para 2026-12-25:\n\nNão há programação cadastrada para essa data. Isso não significa que os locais estejam fechados.\n\nGasto confirmado: 0.010000 USDC de teste. Reserva pendente: 0.000000 USDC de teste.\n\nProgramação, preços, vagas e trajetos são simulados. Consultas não reservam ingressos. Reutilizar uma consulta nesta tarefa não gera outra cobrança.",
+      "orcamento_simulado": {
+        "teto_unidades": 50000,
+        "gasto_confirmado_unidades": 10000,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 40000
+      }
+    }
+  ]
+}

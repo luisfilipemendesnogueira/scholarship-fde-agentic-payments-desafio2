@@ -35,8 +35,10 @@ OFERTAS: tuple[Oferta, ...] = (
         rota="/agenda/cotacoes",
         preco_usdc=Decimal("0.01"),
         cobertura=(
-            "Sessões simuladas do espetáculo de demonstração do Centro Cultural "
-            "Usiminas por data, com preços de referência. Não confirma vagas atuais."
+            "Programação fictícia de 20 a 26/12/2026 do Centro Cultural Usiminas, "
+            "Centro Cultural Aperam e Usipa, com preços de referência. "
+            "Cenário anterior de 14/12/2026 preservado. Datas sem cadastro retornam "
+            "sessões vazias, sem indicar fechamento. Não confirma vagas atuais."
         ),
         atualizacao="Programação simulada com atualização diária.",
     ),
@@ -47,8 +49,10 @@ OFERTAS: tuple[Oferta, ...] = (
         rota="/bilheteria/cotacoes",
         preco_usdc=Decimal("0.03"),
         cobertura=(
-            "Preço final por pessoa, horários e vagas simuladas das sessões "
-            "do espetáculo de demonstração do Centro Cultural Usiminas."
+            "Preço final por pessoa, horários e vagas simuladas dos mesmos locais e "
+            "datas da agenda (20 a 26/12/2026 e cenário de 14/12/2026). "
+            "Inclui sessões gratuitas com capacidade limitada e esgotadas. "
+            "Datas sem cadastro retornam sessões vazias, sem indicar fechamento."
         ),
         atualizacao="Disponibilidade simulada consultada no momento da requisição.",
     ),
@@ -63,7 +67,8 @@ OFERTAS: tuple[Oferta, ...] = (
             "Estimativas simuladas de carro, ônibus, a pé e bicicleta nos dois "
             "sentidos entre Parque Ipanema "
             "e Centro Cultural Usiminas; Parque das Cachoeiras e Centro Cultural "
-            "Usiminas; Centro Cultural Usiminas e Centro Cultural Aperam. "
+            "Usiminas; Centro Cultural Usiminas e Centro Cultural Aperam; Usipa e "
+            "cada um desses dois centros culturais e o Parque Ipanema. "
             "Considera o horário local de saída. Cada consulta cobre um meio "
             "de transporte e custa 0,02 USDC de teste."
         ),

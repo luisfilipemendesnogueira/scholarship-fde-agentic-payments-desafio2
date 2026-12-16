@@ -19,6 +19,7 @@ class Atracao(BaseModel):
     nome: str
     cidade: Cidade
     categoria: Categoria
+    descricao: str = ""
 
 
 class Catalogo(BaseModel):
@@ -27,10 +28,20 @@ class Catalogo(BaseModel):
 
 ATRACOES: tuple[Atracao, ...] = (
     Atracao(
+        id="usipa",
+        nome="Usipa — CEBUS e atividades educativas",
+        cidade="Ipatinga",
+        categoria="lazer",
+        descricao="Programação fictícia de natureza, educação e tecnologia. "
+        "Inclui atividades inspiradas na Expo Usipa, sem representar uma edição real da feira.",
+    ),
+    Atracao(
         id="parque-ipanema",
         nome="Parque Ipanema",
         cidade="Ipatinga",
         categoria="natureza",
+        descricao="Passeio livre e gratuito, sem ingresso ou duração obrigatória. "
+        "O visitante informa quanto tempo deseja ficar.",
     ),
     Atracao(
         id="centro-cultural-usiminas",
