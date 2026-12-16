@@ -8,6 +8,7 @@ Comece pelo [README do projeto](../README.md) para executar a aplicação e pelo
 | Guia | Conteúdo |
 |---|---|
 | [Revisão da entrega](guias/entrega.md) | Requisitos, comparação de tetos, evidências selecionadas e pendências antes da apresentação. |
+| [Programação simulada](guias/programacao-simulada.md) | Sessões de 20 a 26/12, Usipa, preços, vagas, trajetos e atualização do seller. |
 | [Docker Compose](guias/docker.md) | Interface, seller, ferramentas Python/Node, testes e comandos manuais AWS. |
 | [GitHub e dependências](guias/github.md) | Proteção da main, checks obrigatórios e Dependabot do frontend. |
 | [MetaMask local](guias/metamask-local.md) | Compra humana com carteira própria, sem Cognito; sem hospedagem AWS. |

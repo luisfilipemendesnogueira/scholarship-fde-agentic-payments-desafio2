@@ -14,6 +14,24 @@ type MeioTransporte = Literal["carro", "onibus", "a_pe", "bicicleta"]
 
 # Valores fictícios em minutos, sem consulta a mapas ou trânsito real.
 TEMPOS_BASE: dict[tuple[str, str], dict[MeioTransporte, int]] = {
+    ("usipa", "centro-cultural-usiminas"): {
+        "carro": 15,
+        "onibus": 30,
+        "a_pe": 60,
+        "bicicleta": 25,
+    },
+    ("usipa", "centro-cultural-aperam"): {
+        "carro": 35,
+        "onibus": 65,
+        "a_pe": 140,
+        "bicicleta": 55,
+    },
+    ("usipa", "parque-ipanema"): {
+        "carro": 20,
+        "onibus": 40,
+        "a_pe": 80,
+        "bicicleta": 30,
+    },
     ("parque-ipanema", "centro-cultural-usiminas"): {
         "carro": 15,
         "onibus": 35,

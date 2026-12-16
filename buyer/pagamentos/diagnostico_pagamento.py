@@ -9,11 +9,15 @@ from x402.http.x402_http_client import x402HTTPClientSync
 logger = logging.getLogger(__name__)
 
 
+class PagamentoNaoConfirmado(ValueError):
+    """Recusa com mensagem construída somente a partir de campos sanitizados."""
+
+
 def diagnosticar_recusa(
     resposta: httpx.Response,
     cliente: x402HTTPClientSync,
     servico: str,
-) -> ValueError:
+) -> PagamentoNaoConfirmado:
     fase = "resposta_http"
     motivo: str | None = None
 
@@ -44,7 +48,7 @@ def diagnosticar_recusa(
         codigo,
     )
 
-    return ValueError(
+    return PagamentoNaoConfirmado(
         f"Pagamento não confirmado: HTTP {resposta.status_code}; "
         f"fase={fase}; codigo={codigo}. "
         "A reserva permanece pendente; não repita a compra automaticamente."

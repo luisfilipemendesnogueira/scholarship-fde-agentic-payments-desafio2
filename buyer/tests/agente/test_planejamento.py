@@ -153,3 +153,136 @@ def test_relato_de_bloqueio_nao_e_substituido_pelo_planejamento() -> None:
     resultado.update(resposta="Consulta bloqueada pelo teto.", limitacao_orcamento=True)
     finalizar_relato(resultado, "Somos quatro pessoas, R$ 150.", [])
     assert resultado["resposta"] == "Consulta bloqueada pelo teto."
+
+
+@pytest.mark.parametrize("servico", ["agenda", "bilheteria"])
+def test_relato_sem_programacao_nao_inventa_eventos_nem_fechamento(servico: str) -> None:
+    consulta = consultar_agenda if servico == "agenda" else consultar_bilheteria
+    resultado = base(
+        [
+            {
+                "servico": servico,
+                "dados_recebidos": consulta(date(2026, 12, 25)).model_dump(mode="json"),
+            }
+        ]
+    )
+    finalizar_relato(resultado, "Somos oito pessoas, limite R$ 200.", [])
+    assert "Não há programação cadastrada" in resultado["resposta"]
+    assert "Isso não significa que os locais estejam fechados" in resultado["resposta"]
+    assert "Nenhuma sessão atende" not in resultado["resposta"]
+
+
+def test_chegada_a_um_local_nao_confirma_chegada_aos_demais() -> None:
+    from buyer.agente.planejamento import resposta_consultas
+
+    bil = consultar_bilheteria(date(2026, 12, 20)).model_dump(mode="json")
+    mob = consultar_trajeto(
+        "parque-das-cachoeiras",
+        "centro-cultural-usiminas",
+        datetime.fromisoformat("2026-12-20T08:00:00-03:00"),
+    ).model_dump(mode="json")
+    texto = resposta_consultas(
+        [
+            {"servico": "bilheteria", "dados_recebidos": bil},
+            {"servico": "mobilidade", "dados_recebidos": mob},
+        ],
+        "Somos quatro pessoas, limite R$ 200.",
+    )
+    recomendacoes = next(
+        linha for linha in texto.splitlines() if linha.startswith("Sessões que atendem")
+    )
+    assert "Centro Cultural Usiminas" in recomendacoes
+    assert "Usipa" not in recomendacoes
+    assert "Centro Cultural Aperam" not in recomendacoes
+
+
+def test_descarte_por_vagas_filtra_o_destino_com_varios_locais() -> None:
+    from buyer.agente.planejamento import bilheteria_descarta_todas
+
+    bil = consultar_bilheteria(date(2026, 12, 20)).model_dump(mode="json")
+    assert bilheteria_descarta_todas(bil, "centro-cultural-usiminas", 9, Decimal("1000"))
+    assert not bilheteria_descarta_todas(bil, "usipa", 9, Decimal("1000"))
+
+
+@pytest.mark.parametrize(
+    ("pedido", "dia", "local", "hora", "total"),
+    [
+        (
+            "Somos seis pessoas e queremos assistir ao espetáculo infantil do Centro Cultural Usiminas no dia 20/12/2026. Temos R$200 para todos os ingressos. Qual sessão comporta o grupo? Não precisamos consultar deslocamento.",
+            20,
+            "centro-cultural-usiminas",
+            "16:30",
+            "R$ 192,00",
+        ),
+        (
+            "Somos seis pessoas e queremos fazer a visita guiada ao zoológico da Usipa no dia 20/12/2026. Temos R$150 para os ingressos. Confira qual sessão comporta todos e informe o preço final por pessoa e o total.",
+            20,
+            "usipa",
+            "11:00",
+            "R$ 132,00",
+        ),
+        (
+            "Quero participar da oficina sobre biodiversidade na Usipa em 24/12/2026. Somos oito pessoas. A atividade é gratuita, mas preciso conferir qual sessão tem vagas para todos. Não consulte deslocamento.",
+            24,
+            "usipa",
+            "11:00",
+            "R$ 0,00",
+        ),
+    ],
+)
+def test_recomenda_sessao_pedida_sem_exigir_deslocamento_opcional(
+    pedido: str,
+    dia: int,
+    local: str,
+    hora: str,
+    total: str,
+) -> None:
+    from copy import deepcopy
+
+    consulta = {
+        "servico": "bilheteria",
+        "dados_recebidos": consultar_bilheteria(date(2026, 12, dia)).model_dump(mode="json"),
+    }
+    original = deepcopy(consulta)
+    resultado = base([consulta])
+    finalizar_relato(resultado, pedido, [])
+    texto = resultado["resposta"]
+    assert texto.startswith("Sessões que atendem")
+    conclusao = texto.splitlines()[0]
+    assert hora in conclusao and total in conclusao
+    assert "chegada" not in conclusao
+    assert "Não é possível confirmar" not in texto
+    assert "deslocamento não foi avaliado" in texto
+    outros = {"centro-cultural-usiminas", "centro-cultural-aperam", "usipa"} - {local}
+    assert not any(outro in texto for outro in outros)
+    assert consulta == original
+    assert len(resultado["consultas_confirmadas"][0]["dados_recebidos"]["sessoes"]) == 6
+
+
+def test_nao_confirma_chegada_quando_deslocamento_solicitado_nao_foi_consultado() -> None:
+    consulta = {
+        "servico": "bilheteria",
+        "dados_recebidos": consultar_bilheteria(date(2026, 12, 20)).model_dump(mode="json"),
+    }
+    resultado = base([consulta])
+    finalizar_relato(
+        resultado,
+        "Somos quatro pessoas, limite R$150. Sairemos do Parque das Cachoeiras para chegar ao Centro Cultural Usiminas. Confira deslocamento de carro e vagas.",
+        [],
+    )
+    assert "Não é possível confirmar a chegada" in resultado["resposta"]
+    assert "Sessões que atendem" not in resultado["resposta"]
+
+
+def test_escopo_do_pedido_atual_nao_herda_o_local_da_resposta_anterior() -> None:
+    from buyer.agente.escopo import filtrar_consultas
+
+    consulta = {
+        "servico": "bilheteria",
+        "dados_recebidos": consultar_bilheteria(date(2026, 12, 20)).model_dump(mode="json"),
+    }
+    filtradas = filtrar_consultas(
+        [consulta],
+        "Viajante: Quero Centro Cultural Usiminas.\nAgente: Centro Cultural Aperam.\n\nPedido atual do viajante:\nAgora quero visitar o zoológico da Usipa.",
+    )
+    assert {s["atracao_id"] for s in filtradas[0]["dados_recebidos"]["sessoes"]} == {"usipa"}

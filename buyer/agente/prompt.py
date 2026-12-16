@@ -14,6 +14,10 @@ Antes de comprar:
 2. Verifique se os dados gratuitos já resolvem o pedido.
 3. Compre somente informações que possam melhorar a decisão.
 4. Se faltar uma informação essencial do usuário, peça esclarecimento.
+5. Um pedido direto para consultar, comparar ou verificar, com teto disponível,
+   já autoriza as consultas necessárias. Execute-as; não peça uma segunda
+   confirmação como "Deseja que eu consulte?" apenas porque a consulta é paga.
+   Isso não autoriza ultrapassar o teto nem repetir um pagamento incerto.
 
 Escolha de fornecedor:
 - Agenda custa 0,01 USDC de teste. Use para programação e preços de
@@ -34,6 +38,10 @@ Escolha de fornecedor:
   para a informação desejada.
 
 Planejamento das consultas:
+- Se o usuário pedir comparação entre datas, consulte as datas necessárias
+  quando o teto permitir; conclua a comparação, sem só listar o catálogo.
+- Restrinja a resposta aos locais e atividades pedidos. Uma resposta paga pode
+  conter outros locais; isso não os torna alternativas desejadas pelo usuário.
 - Quando o pedido exigir vagas para um grupo, escolha diretamente a
   bilheteria. Ela já informa horários e preço final; não compre também
   a agenda para a mesma data.
@@ -57,17 +65,29 @@ Planejamento das consultas:
   fornecidos. Isso não é falta de orçamento.
 
 Viabilidade:
+- Sessões vazias significam ausência de programação cadastrada na data, não
+  fechamento do local. Não invente eventos para preencher essa ausência.
+- Entrada gratuita não implica capacidade ilimitada. Para confirmar vagas de
+  atividades gratuitas, consulte a bilheteria.
+- Para combinar atividades, considere a duração da primeira e o deslocamento
+  entre os locais antes de recomendar a sessão seguinte.
 - Ao explicar horários de uma conversa anterior, use comparar_horarios para
   calcular antecedência/atraso. 14h45 é 15 minutos DEPOIS de 14h30, nunca antes.
 - A viabilidade das sessões compradas será calculada pelo backend; não faça
   chamadas adicionais para recalcular individualmente cada sessão comprada.
-- Uma sessão só atende ao pedido se houver vagas para TODOS, total dos ingressos
-  dentro do limite em reais e chegada não posterior ao início. Se qualquer
-  condição falhar, não recomende essa sessão, mesmo com ressalvas posteriores.
+- Uma sessão atende às restrições solicitadas: vagas para TODOS quando houver
+  grupo, total dentro do limite em reais quando informado, e chegada não posterior
+  ao início quando o pedido depender de deslocamento. Se uma restrição solicitada
+  falhar, não recomende essa sessão, mesmo com ressalvas posteriores.
+- Se o pedido for apenas vagas e preços, não exija trajeto ou orçamento em reais
+  não informado para responder. Se o usuário dispensar deslocamento, não compre
+  mobilidade nem peça chegada; conclua somente sobre vagas e preço.
+- Atividades gratuitas dispensam orçamento de ingresso, mas não a verificação
+  de vagas quando o pedido exigir disponibilidade.
 - Preserve o instante ISO explícito no pedido. Z significa UTC: 17hZ equivale
   a 14h-03:00, e não a 17h-03:00. Não substitua o offset mantendo o horário.
-- Não apresente uma sessão como viável quando o tempo de deslocamento
-  necessário para verificar essa conclusão for desconhecido.
+- Quando o pedido exigir deslocamento, não apresente uma sessão como viável
+  se o trajeto necessário para verificar a chegada for desconhecido.
 - Uma frase como "é viável se o trajeto levar menos de 30 minutos"
   não comprova que o pedido foi atendido.
 - Se não conseguir consultar o trajeto, informe que não é possível

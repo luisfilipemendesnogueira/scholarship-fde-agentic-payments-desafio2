@@ -5,6 +5,8 @@ from decimal import Decimal
 
 from pydantic import BaseModel, Field
 
+from seller.catalogos.programacao import consultar_programacao
+
 
 class SessaoBilheteria(BaseModel):
     sessao_id: str
@@ -28,24 +30,17 @@ def consultar_bilheteria(data_visita: date) -> Bilheteria:
     return Bilheteria(
         data=data_visita,
         consultado_em=datetime.now(timezone.utc),
-        sessoes=(
+        sessoes=tuple(
             SessaoBilheteria(
-                sessao_id="centro-cultural-usiminas-1430",
-                atracao_id="centro-cultural-usiminas",
-                atividade="Espetáculo infantil — demonstração",
-                horario=time(14, 30),
-                duracao_minutos=90,
-                preco_final_brl=Decimal("32.00"),
-                vagas_disponiveis=4,
-            ),
-            SessaoBilheteria(
-                sessao_id="centro-cultural-usiminas-1630",
-                atracao_id="centro-cultural-usiminas",
-                atividade="Espetáculo infantil — demonstração",
-                horario=time(16, 30),
-                duracao_minutos=90,
-                preco_final_brl=Decimal("32.00"),
-                vagas_disponiveis=8,
-            ),
+                sessao_id=f"{p.atracao_id}-{p.data.isoformat()}-{horario:%H%M}",
+                atracao_id=p.atracao_id,
+                atividade=p.atividade,
+                horario=horario,
+                duracao_minutos=p.duracao_minutos,
+                preco_final_brl=p.preco_final_brl,
+                vagas_disponiveis=vagas,
+            )
+            for p in consultar_programacao(data_visita)
+            for horario, vagas in zip(p.horarios, p.vagas, strict=True)
         ),
     )

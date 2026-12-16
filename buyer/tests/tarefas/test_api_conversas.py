@@ -35,7 +35,7 @@ def test_cria_chat_e_tarefa_com_referencia_atomica_e_orcamento_validado(
         "POST /buyer/tarefas",
         dados={
             "pedido": "Contexto e pedido",
-            "teto": "0.025001",
+            "teto": "1.025001",
             "conversa_id": chat,
             "pergunta": "Qual sessão?",
             "requisicao_id": chave,
@@ -45,12 +45,12 @@ def test_cria_chat_e_tarefa_com_referencia_atomica_e_orcamento_validado(
     assert r["statusCode"] == 202
     tarefa = json.loads(r["body"])["tarefa_id"]
     assert fila == [("usuario-a", tarefa)]
-    assert repo.obter("usuario-a", tarefa)["teto_unidades"] == 25001
+    assert repo.obter("usuario-a", tarefa)["teto_unidades"] == 1025001
     assert repo.conversas.mensagens("usuario-a", chat)[0][0]["key"] == chave
     e["body"] = json.dumps(
         {
             "pedido": "Pedido",
-            "teto": "0.050001",
+            "teto": "0.0000001",
             "conversa_id": chat,
             "pergunta": "Qual sessão?",
             "requisicao_id": str(uuid4()),

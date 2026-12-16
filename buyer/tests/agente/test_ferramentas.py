@@ -570,8 +570,9 @@ def test_orcamento_para_modelo_preserva_precisao_gasto_e_reserva() -> None:
     }.items():
         assert estado[campo] == valor
         assert bloqueio["orcamento"][campo] == valor
-    assert bloqueio["status"] == "bloqueado"
+    assert bloqueio["status"] == "recusado"
+    assert "pagamento sem confirmação" in bloqueio["motivo"]
     assert orcamento.estado() == estado_original
-    assert bloqueios[0]["orcamento"] == estado_original
+    assert bloqueios == []
     for campo, valor_unidades in estado_original.items():
         assert estado[campo] == valor_unidades

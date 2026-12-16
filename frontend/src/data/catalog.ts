@@ -25,6 +25,13 @@ export const suggestions = [
 // Espelho editorial do catálogo inicial; não anuncia preços, vagas ou horários.
 export const places = [
   {
+    name: "Usipa — CEBUS e atividades educativas",
+    city: "Ipatinga",
+    category: "Lazer",
+    image: "usipa",
+    icon: "tree",
+  },
+  {
     name: "Parque Ipanema",
     city: "Ipatinga",
     category: "Natureza",

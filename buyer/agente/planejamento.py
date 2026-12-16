@@ -5,6 +5,8 @@ from datetime import date, datetime, time
 from decimal import Decimal
 from typing import Any
 
+from buyer.agente.comparacao_agenda import comparar_agendas
+from buyer.agente.escopo import filtrar_consultas, precisa_chegada
 from buyer.agente.horarios import FUSO, descrever_margem, diferenca_minutos, mensagem_atual
 
 NUMEROS = {
@@ -163,18 +165,20 @@ def bilheteria_descarta_todas(
     if pessoas is None or pessoas <= 0:
         return False
 
-    sessoes = dados.get("sessoes", [])
-    if not sessoes or any(sessao.get("atracao_id") != destino for sessao in sessoes):
+    sessoes = [s for s in dados.get("sessoes", []) if s.get("atracao_id") == destino]
+    if not sessoes:
         return False
 
-    avaliacoes = avaliar_sessoes(dados, None, pessoas, limite)
+    avaliacoes = avaliar_sessoes({**dados, "sessoes": sessoes}, None, pessoas, limite)
     return bool(avaliacoes) and all(avaliacao["motivos"] for avaliacao in avaliacoes)
 
 
 def resposta_consultas(consultas: list[dict[str, Any]], pedido: str) -> str:
     pessoas, limite = restricoes(pedido)
+    consultas = filtrar_consultas(consultas, pedido)
     linhas = []
     mobilidades = [c["dados_recebidos"] for c in consultas if c["servico"] == "mobilidade"]
+    exigir_chegada = precisa_chegada(pedido) or bool(mobilidades)
     for consulta in consultas:
         dados = consulta["dados_recebidos"]
         servico = consulta["servico"]
@@ -189,21 +193,35 @@ def resposta_consultas(consultas: list[dict[str, Any]], pedido: str) -> str:
         linhas.append(
             f"{'Bilheteria' if servico == 'bilheteria' else 'Agenda'} para {dados['data']}:"
         )
-        if servico == "bilheteria" and pessoas:
-            destinos = {s.get("atracao_id") for s in dados["sessoes"]}
-            trajetos = [
-                m
-                for m in mobilidades
-                if m["destino"] in destinos
-                and datetime.fromisoformat(m["saida"]).astimezone(FUSO).date().isoformat()
-                == dados["data"]
-            ]
-            chegada = (
-                datetime.fromisoformat(trajetos[0]["chegada_estimada"])
-                if len(trajetos) == 1
-                else None
+        if not dados.get("sessoes"):
+            linhas.append(
+                "Não há programação cadastrada para essa data. "
+                "Isso não significa que os locais estejam fechados."
             )
-            avaliacoes = avaliar_sessoes(dados, chegada, pessoas, limite)
+            continue
+        if servico == "bilheteria" and pessoas:
+            avaliacoes = []
+            for sessao in dados["sessoes"]:
+                trajetos = [
+                    m
+                    for m in mobilidades
+                    if m["destino"] == sessao["atracao_id"]
+                    and datetime.fromisoformat(m["saida"]).astimezone(FUSO).date().isoformat()
+                    == dados["data"]
+                ]
+                chegada = (
+                    datetime.fromisoformat(trajetos[0]["chegada_estimada"])
+                    if len(trajetos) == 1
+                    else None
+                )
+                avaliacao = avaliar_sessoes(
+                    {**dados, "sessoes": [sessao]}, chegada, pessoas, limite
+                )[0]
+                if not exigir_chegada:
+                    avaliacao["viavel"] = not avaliacao["motivos"]
+                avaliacao["atividade"] = sessao["atividade"]
+                avaliacao["atracao_id"] = sessao["atracao_id"]
+                avaliacoes.append(avaliacao)
             for a in avaliacoes:
                 detalhe = "; ".join(a["motivos"]) or (
                     "vagas e preço atendem aos limites informados"
@@ -216,25 +234,42 @@ def resposta_consultas(consultas: list[dict[str, Any]], pedido: str) -> str:
                     else f"; {descrever_margem(a['margem'])}"
                 )
                 linhas.append(
-                    f"- {a['horario']}: {a['vagas']} vagas informadas; {brl(a['preco'])} por pessoa; "
+                    f"- {a['horario']} — {a['atividade']} ({a['atracao_id']}): {a['vagas']} vagas informadas; {brl(a['preco'])} por pessoa; "
                     f"total para {pessoas}: {brl(a['total'])}. {detalhe}{margem}."
                 )
-            viaveis = [a["horario"] for a in avaliacoes if a["viavel"]]
+            viaveis = [
+                f"{a['horario']} — {a['atividade'].removesuffix(' — demonstração fictícia')} "
+                f"({a['atracao_id'].replace('-', ' ').title()}), "
+                f"{brl(a['preco'])} por pessoa e {brl(a['total'])} para {pessoas}"
+                for a in avaliacoes
+                if a["viavel"]
+            ]
             if viaveis:
-                linhas.append(
-                    "Sessões que atendem a vagas, orçamento e chegada: " + ", ".join(viaveis) + "."
+                criterio = (
+                    "vagas, orçamento e chegada"
+                    if exigir_chegada
+                    else ("vagas e orçamento" if limite is not None else "vagas para o grupo")
                 )
+                linhas.insert(0, f"Sessões que atendem a {criterio}: " + "; ".join(viaveis) + ".")
+                if not exigir_chegada:
+                    linhas.append(
+                        "A conclusão considera vagas e os preços informados; deslocamento não foi avaliado."
+                    )
             elif all(a["motivos"] for a in avaliacoes):
                 linhas.append(
                     "Nenhuma sessão atende a todas as restrições informadas. Não recomendo uma sessão para o grupo nessas condições."
                 )
             else:
                 linhas.append(
-                    "Não é possível confirmar uma sessão viável sem chegada verificada e limite em reais inequívoco. Informe os dados que faltam."
+                    "Não é possível confirmar a chegada às sessões sem o trajeto necessário. "
+                    "Vagas e preços acima não comprovam a viabilidade do deslocamento."
                 )
             continue
         for sessao in dados.get("sessoes", []):
-            atividade = f"{sessao['atividade']}; {sessao['duracao_minutos']} minutos; "
+            atividade = (
+                f"{sessao['atividade']} ({sessao['atracao_id']}); "
+                f"{sessao['duracao_minutos']} minutos; "
+            )
             if servico == "agenda":
                 linhas.append(
                     f"- {sessao['horario'][:5]}: {atividade}{brl(Decimal(str(sessao['preco_referencia_brl'])))} de referência; não confirma vagas nem preço final."
@@ -256,11 +291,13 @@ def finalizar_relato(
     """
     estado = resultado["orcamento"]
     consultas = resultado.get("consultas_confirmadas", [])
-    if resultado.get("limitacao_orcamento"):
+    if resultado.get("limitacao_orcamento") and not (recusas and estado["reservado_unidades"]):
         return
     linhas = []
     if consultas:
-        linhas.append(resposta_consultas(consultas, pedido))
+        linhas.append(comparar_agendas(consultas, pedido) or resposta_consultas(consultas, pedido))
+        if recusas:
+            linhas.extend(dict.fromkeys(recusas))
     elif explicacao := explicar_contexto(pedido):
         linhas.append(explicacao)
     elif comparacoes:

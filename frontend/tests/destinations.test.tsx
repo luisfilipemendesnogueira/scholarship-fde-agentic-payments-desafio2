@@ -130,7 +130,7 @@ describe("Arrasto e navegação dos destinos", () => {
     const { carousel, scroll } = mount();
     expect(
       screen.getAllByRole("button", { name: /Página .* de destinos/ }),
-    ).toHaveLength(4);
+    ).toHaveLength(5);
     fireEvent.keyDown(carousel, { key: "ArrowRight" });
     expect(scroll).toHaveBeenLastCalledWith({ left: 600, behavior: "smooth" });
     fireEvent.click(
@@ -172,6 +172,6 @@ describe("Arrasto e navegação dos destinos", () => {
     fireEvent.resize(window);
     expect(
       screen.getAllByRole("button", { name: /Página .* de destinos/ }),
-    ).toHaveLength(8);
+    ).toHaveLength(9);
   });
 });

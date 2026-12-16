@@ -76,7 +76,7 @@ export default function BudgetPanel({
         <p className="warning" role="status">
           {working
             ? "Há uma consulta em processamento."
-            : "Há uma reserva pendente. Revise a tarefa antes de tentar novas compras."}
+            : "Este pedido tem uma reserva pendente. Revise o pagamento antes de repetir a compra."}
         </p>
       )}
       <span className="network-label">

@@ -49,7 +49,15 @@ def evento(
 
 @pytest.mark.parametrize(
     ("teto", "unidades"),
-    [("0", 0), ("0.03", 30_000), ("0.05", 50_000)],
+    [
+        ("0", 0),
+        ("0.03", 30_000),
+        ("0.05", 50_000),
+        ("0.050001", 50_001),
+        ("1", 1_000_000),
+        ("1234567.123456", 1_234_567_123_456),
+        ("9007199254.740991", 9_007_199_254_740_991),
+    ],
 )
 def test_cria_tarefa_e_enfileira_identificadores(
     tabela_local: Table,
@@ -105,7 +113,8 @@ def test_sem_autenticacao_nao_cria_nem_enfileira(tabela_local: Table) -> None:
     ("pedido", "teto"),
     [
         ("Consultar atrações", "-0.01"),
-        ("Consultar atrações", "0.050001"),
+        ("Consultar atrações", "9007199254.740992"),
+        ("Consultar atrações", "9" * 100),
         ("Consultar atrações", "NaN"),
         ("Consultar atrações", "0.0000001"),
         ("Consultar atrações", "1e-2"),

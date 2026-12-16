@@ -1,0 +1,33 @@
+{
+  "tarefa_id": "f2768499-2ab1-4d6f-bd78-bc5e3007de2e",
+  "status": "interrompida",
+  "criada_em": "2026-12-16T10:49:19.492871+00:00",
+  "atualizada_em": "2026-12-16T10:49:32.102682+00:00",
+  "teto_unidades": "50000",
+  "gasto_confirmado_unidades": "0",
+  "reservado_unidades": "30000",
+  "disponivel_unidades": "20000",
+  "reservas": {
+    "023fd2ce-9cb5-4384-8cb4-55614915a8af": "30000"
+  },
+  "confirmadas": {},
+  "comprovantes": {},
+  "diagnostico_worker": {
+    "servico": "bilheteria",
+    "http": 402,
+    "fase": "liquidacao",
+    "codigo": "invalid_exact_evm_transaction_failed"
+  },
+  "consulta_explorador": {
+    "transferencias_no_intervalo": [],
+    "janela_coberta": true,
+    "inicio_utc": "2026-12-16T10:47:00+00:00",
+    "fim_utc": "2026-12-16T10:52:00+00:00",
+    "fonte": "https://base-sepolia.blockscout.com/api/v2/addresses/0x56f068ba9Fed604E60d9fE50fa73B83F5dA7aB9f/token-transfers?type=ERC-20"
+  },
+  "limites": [
+    "Ausência de Transfer no intervalo consultado não prova impossibilidade de liquidação posterior.",
+    "Nonce e validade da autorização não foram persistidos nessa tarefa; sem reconciliação conclusiva.",
+    "Reserva e resultado históricos preservados; nenhum reenvio, assinatura ou liberação executado."
+  ]
+}

@@ -13,7 +13,7 @@ def test_health_informa_que_api_esta_respondendo() -> None:
     assert resposta.json() == {"status": "ok"}
 
 
-def test_catalogo_publico_contem_as_oito_atracoes() -> None:
+def test_catalogo_publico_contem_as_nove_atracoes() -> None:
     with TestClient(app) as client:
         resposta = client.get("/catalogo/atracoes")
 
@@ -22,8 +22,9 @@ def test_catalogo_publico_contem_as_oito_atracoes() -> None:
     atracoes = resposta.json()["atracoes"]
     ids = [atracao["id"] for atracao in atracoes]
 
-    assert len(ids) == 8
+    assert len(ids) == 9
     assert set(ids) == {
+        "usipa",
         "parque-ipanema",
         "centro-cultural-usiminas",
         "parque-das-cachoeiras",
