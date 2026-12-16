@@ -68,10 +68,16 @@ As imagens base usam tags de versão; não são fixadas por digest.
 
 ## Pagamento humano local
 
-A página `http://localhost:5173/carteira.html` compra nas mesmas rotas x402
-do seller AWS usando a MetaMask da pessoa. O proxy `/seller` é independente
-do seller local. Veja o [guia MetaMask](metamask-local.md). Não há deploy
-ou pagamento ao iniciar o Compose.
+A página `http://localhost:5173/carteira.html` exige login Cognito e compra nas
+mesmas rotas x402 do seller AWS usando a MetaMask da pessoa. O proxy `/seller`
+é independente do seller local. A interface mostra consultas por serviço,
+histórico recolhido e conferência de pendências sem hash. Veja o
+[guia MetaMask](metamask-local.md). Não há deploy ou pagamento ao iniciar o Compose.
+
+Depois de alterar somente a interface, use `docker compose up -d --build frontend`
+e recarregue a página. Isso não publica alterações no backend AWS nem apaga o
+histórico financeiro do navegador. Mantenha a mesma origem e porta para acessar
+as pendências locais existentes.
 
 ## Desenvolvimento da interface
 

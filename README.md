@@ -65,7 +65,15 @@ seller local, CLI e acesso pelo celular estão no [guia Docker](docs/guias/docke
 A instalação direta com Node está no [guia da interface](docs/guias/interface-local.md).
 
 A [página de pagamento humano com MetaMask](docs/guias/metamask-local.md) é um
-fluxo opcional em localhost, com carteira própria e o mesmo seller AWS.
+fluxo opcional em localhost, protegido pelo mesmo login Cognito, com carteira
+própria e o mesmo seller AWS. Agenda e bilheteria aparecem organizadas por local;
+trajetos destacam duração e chegada. Histórico, comprovantes e JSON ficam
+recolhidos. A tela permite conferir uma pendência na rede mesmo sem informar
+o hash, preservando o registro antes de remover um bloqueio comprovadamente
+resolvido. Essa conferência não envia outro pagamento.
+
+Alterações apenas nessa interface são publicadas localmente com
+`docker compose up -d --build frontend`, sem deploy AWS.
 
 ## O que o seller vende
 
@@ -89,6 +97,8 @@ A [programação fictícia de 20 a 26/12/2026](docs/guias/programacao-simulada.m
 inclui Usiminas, Aperam e Usipa (CEBUS e atividades educativas). Agenda e
 bilheteria usam uma base compartilhada; datas sem cadastro retornam sessões
 vazias. O cenário anterior de 14/12 permanece cadastrado.
+Não há sessões cadastradas em 25/12. Os atalhos de datas da MetaMask são uma
+referência mantida no frontend, não uma consulta de vagas.
 
 ## Evidências da entrega
 

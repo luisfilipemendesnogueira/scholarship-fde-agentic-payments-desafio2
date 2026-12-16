@@ -193,9 +193,10 @@ navegador mantém a mesma origem, inclusive no acesso pelo celular.
 - Falha no envio SQS retorna 503 com o identificador da tarefa já criada.
   A entrega pode ter ocorrido: consultar esse identificador antes de repetir.
 
-Uma falha HTTP de pagamento inclui no relato HTTP, fase e código sanitizados.
-Falhas de transporte usam mensagem fixa, sem imprimir cabeçalhos ou detalhes do
-provedor. Se houver reserva pendente, o backend bloqueia novas compras na mesma
+Uma falha HTTP de pagamento registra HTTP, fase e código sanitizados nos logs
+do worker. A narrativa atual informa apenas que a consulta está em revisão e
+orienta conferir o painel antes de tentar novamente. Falhas de transporte não
+imprimem cabeçalhos nem detalhes do provedor. Se houver reserva pendente, o backend bloqueia novas compras na mesma
 tarefa antes de criar outro assinador, mesmo com teto alto. Consultas já
 confirmadas podem ser reutilizadas sem cobrança. Isso não é liberação da reserva
 nem bloqueio global de outras tarefas; não repita a compra incerta em novo pedido.
