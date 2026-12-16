@@ -1,5 +1,7 @@
 # Interface local — Viagens no Vale do Aço
 
+Para usar sem instalação local, abra o [site no Amplify Hosting](amplify.md).
+
 Para executar sem instalar Node no host, use o [guia Docker Compose](docker.md).
 
 React e TypeScript com Vite. A aplicação abre em uma tela de login própria e,

@@ -13,6 +13,7 @@ Comece pelo [README do projeto](../README.md) para executar a aplicação e pelo
 | [GitHub e dependências](guias/github.md) | Proteção da main, checks obrigatórios e Dependabot do frontend. |
 | [MetaMask local](guias/metamask-local.md) | Login Cognito, carteira própria, consultas organizadas por serviço e conferência de pendências sem hash; interface em localhost. |
 | [Interface local](guias/interface-local.md) | Login, chat, configuração, desktop e celular. |
+| [Amplify Hosting](guias/amplify.md) | Site HTTPS e publicação manual do frontend, sem Docker para o visitante. |
 | [Execução remota](guias/execucao-remota.md) | Fluxo AWS, configuração, empacotamento e deploy. |
 | [Bateria de testes](guias/bateria-remota.md) | Testes com Haiku, estimativa de custo, evidências e retomada. |
 | [Scripts](../scripts/README.md) | Comandos auxiliares e testes locais dos executores. |
