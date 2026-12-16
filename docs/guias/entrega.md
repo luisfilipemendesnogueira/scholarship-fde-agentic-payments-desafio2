@@ -86,6 +86,11 @@ HTTP 402 com `payment-required`. As [capturas](../evidencias/capturas/2026-12-15
 reúnem login, teto, resposta, comprovantes e bloqueio. As respostas exibidas são
 de tarefas históricas recuperadas da AWS; não constituem uma nova rodada de compras.
 
+A [sequência do mesmo pedido sem token e com conta autenticada](../evidencias/acesso/sequencia-35816ec8-ead6-4433-99ae-3a0f879fb644/README.md)
+completa o teste de acesso: 401 sem criar item, repetição do mesmo corpo com
+access token, tarefa observada em `em_execucao` e conclusão com gasto zero.
+Foi criada uma única tarefa autenticada, com teto zero definido antes do envio.
+
 ## Validação a partir de clone limpo
 
 O [registro do clone limpo](../evidencias/clone-limpo/2026-12-15/README.md) identifica

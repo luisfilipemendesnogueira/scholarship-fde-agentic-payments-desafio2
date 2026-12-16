@@ -1,0 +1,20 @@
+{
+  "imagens": [
+    {
+      "arquivo": "01-login-obrigatorio.png",
+      "sha256": "2cf02fa2e820762e4ab5b3a060d63e5f36b3e74ecca1596a2ff5838a9bbe4681"
+    },
+    {
+      "arquivo": "02-metamask-apos-login.png",
+      "sha256": "b0fef0280430af8b3f398fce78dc37670dbc34527f3d960b708787406db9aa01"
+    },
+    {
+      "arquivo": "03-oferta-agenda-sem-pagamento.png",
+      "sha256": "04f90353296908ffcec57d926ed2387783fac467c67706a6b2d3d79ecf865bbe"
+    },
+    {
+      "arquivo": "04-agenda-metamask-confirmada.png",
+      "sha256": "34b925be64872ab18b18f21b0d985f00378f9160570c8ad1f219f978c7b142a0"
+    }
+  ]
+}

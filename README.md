@@ -62,6 +62,9 @@ Para parar: `docker compose down`. Desenvolvimento com atualização automática
 seller local, CLI e acesso pelo celular estão no [guia Docker](docs/guias/docker.md).
 A instalação direta com Node está no [guia da interface](docs/guias/interface-local.md).
 
+A [página de pagamento humano com MetaMask](docs/guias/metamask-local.md) é um
+fluxo opcional em localhost, com carteira própria e o mesmo seller AWS.
+
 ## O que o seller vende
 
 | Endpoint público | USDC de teste | Informação |
@@ -87,7 +90,7 @@ horários e preços de referência, a agenda de 0,01 pode bastar.
 | Instalação a partir de clone limpo | [Comandos, versões e resultados](docs/evidencias/clone-limpo/2026-12-15/README.md). |
 | Login, teto, respostas e comprovantes | [12 capturas da interface e do terminal](docs/evidencias/capturas/2026-12-15/README.md). |
 | HTTP 402 das três ofertas na AWS | [Agenda](docs/evidencias/capturas/2026-12-15/09-agenda.txt), [bilheteria](docs/evidencias/capturas/2026-12-15/09-bilheteria.txt) e [mobilidade](docs/evidencias/capturas/2026-12-15/09-mobilidade.txt). |
-| POST sem token recusado | [HTTP 401, JWT, DynamoDB e observação dos logs](docs/evidencias/capturas/2026-12-15/10-post-sem-token.json). |
+| Acesso sem token e autenticado | [Mesmo pedido: HTTP 401, ausência de tarefa, autenticação e execução](docs/evidencias/acesso/sequencia-35816ec8-ead6-4433-99ae-3a0f879fb644/README.md). |
 | Compra útil, teto 0,05 | [Bilheteria + mobilidade, gasto 0,05 e dado entregue](docs/evidencias/baterias/entrega-final/02-compra.json). |
 | Mesmo pedido, teto 0,03 | [Bilheteria confirmada e mobilidade bloqueada antes da assinatura, mesmo com autorização no chat](docs/evidencias/execucao-remota/cenarios/bloqueio-1e72eaa5-36dd-44db-bf40-aa16bf9ba31b.json). |
 | Dados gratuitos suficientes | [Teto 0,05 disponível e gasto zero](docs/evidencias/baterias/entrega-final/01-gratuito.json). |

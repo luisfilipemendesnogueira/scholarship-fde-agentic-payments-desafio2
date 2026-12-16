@@ -1,0 +1,13 @@
+{
+  "evento": "andamento",
+  "em": "2026-12-16T02:04:09.583196+00:00",
+  "http": 200,
+  "tarefa_id": "ea5df194-36ca-4f06-9915-3c4325e6dee3",
+  "status": "em_execucao",
+  "orcamento": {
+    "teto_unidades": 0,
+    "gasto_confirmado_unidades": 0,
+    "reservado_unidades": 0,
+    "disponivel_unidades": 0
+  }
+}

@@ -1,4 +1,6 @@
 import {
+  Suspense,
+  lazy,
   useEffect,
   useRef,
   useState,
@@ -59,6 +61,8 @@ import { parseCap } from "./utils/budget";
 import Destinations from "./components/Destinations";
 import { suggestions } from "./data/catalog";
 
+const CarteiraPage = lazy(() => import("./pages/CarteiraPage"));
+
 const storageKey = (user: string) => `vale:tarefa:${user}`;
 const themeKey = "vale:theme";
 const chatKey = (user: string) => `vale:chat:${user}`;
@@ -79,10 +83,11 @@ const labels: Record<string, string> = {
   falhou: "Não foi possível concluir",
   revisao_necessaria: "Precisa de revisão",
 };
-const initialView = () =>
-  ["destinos", "sobre"].includes(location.hash.slice(1))
-    ? location.hash.slice(1)
-    : "chat";
+const initialView = () => {
+  const hash = location.hash.slice(1);
+  if (["chat", "destinos", "sobre", "carteira"].includes(hash)) return hash;
+  return location.pathname === "/carteira.html" ? "carteira" : "chat";
+};
 
 function Brand() {
   return (
@@ -229,6 +234,8 @@ function Message({
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);
+  const activeSession = useRef<Session | null>(null);
+  activeSession.current = session;
   const [theme, setTheme] = useState<Theme>(initialTheme);
   const [view, setView] = useState(initialView);
   const [menu, setMenu] = useState(false);
@@ -302,7 +309,7 @@ export default function App() {
           ) || list.find((chat) => !chat.excluindo);
         if (selected) {
           opened = true;
-          await openChat(selected.conversa_id);
+          await openChat(selected.conversa_id, initialView() === "carteira");
         } else {
           let legacy = "";
           try {
@@ -387,7 +394,7 @@ export default function App() {
     ]);
     return chat;
   }
-  async function openChat(id: string) {
+  async function openChat(id: string, keepView = false) {
     historyAbort.current?.abort();
     const controller = new AbortController();
     historyAbort.current = controller;
@@ -400,7 +407,7 @@ export default function App() {
     setPolling(false);
     setUncertain(false);
     setPrompt("");
-    navigate("chat");
+    if (!keepView) navigate("chat");
     try {
       let next = "";
       const loaded: Turn[] = [];
@@ -573,7 +580,7 @@ export default function App() {
     previousUser.current = value.user;
     setSession(value);
     setError("");
-    navigate("chat");
+    navigate(view === "carteira" ? "carteira" : "chat");
   }
   useEffect(() => {
     if (!session) return;
@@ -961,6 +968,13 @@ export default function App() {
             <Plus size={17} />
             Nova conversa
           </button>
+          <button
+            className="human-entry"
+            onClick={() => navigate("carteira")}
+            aria-current={view === "carteira" ? "page" : undefined}
+          >
+            Consultar com minha MetaMask
+          </button>
           <nav aria-label="Navegação principal">
             <button
               aria-current={view === "chat" ? "page" : undefined}
@@ -1234,6 +1248,20 @@ export default function App() {
               </p>
             </aside>
           </>
+        )}
+        {view === "carteira" && (
+          <main className="chat-content-page wallet-content">
+            <Suspense fallback={<p role="status">Carregando carteira…</p>}>
+              <CarteiraPage
+                embedded
+                onBack={() => navigate("chat")}
+                sessionValid={() =>
+                  activeSession.current === session &&
+                  Date.now() < session.expires
+                }
+              />
+            </Suspense>
+          </main>
         )}
         {view === "destinos" && (
           <main className="chat-content-page">

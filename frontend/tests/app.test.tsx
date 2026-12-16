@@ -10,6 +10,15 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../src/App";
 import { config, type Chat, type Task } from "../src/services/api";
 
+vi.mock("../src/pages/CarteiraPage", () => ({
+  default: ({ onBack }: { onBack: () => void }) => (
+    <section>
+      <h1>Carteira MetaMask autenticada</h1>
+      <button onClick={onBack}>Voltar ao chat protegido</button>
+    </section>
+  ),
+}));
+
 const id = "595ce85d-4195-4664-a01b-e93c37da8d5a";
 const tx = `0x${"a".repeat(64)}`;
 let postStatus = 202;
@@ -736,5 +745,42 @@ describe("Planejamento local com backend remoto simulado", () => {
     expect(JSON.stringify(localStorage)).not.toContain(
       "test-access-token-only",
     );
+  });
+});
+
+describe("Acesso protegido à MetaMask", () => {
+  it("acesso direto ao HTML exige login antes de mostrar a carteira", async () => {
+    window.history.replaceState({}, "", "/carteira.html");
+    render(<App />);
+    expect(screen.getByLabelText("Senha", { exact: true })).toBeVisible();
+    expect(
+      screen.queryByText("Carteira MetaMask autenticada"),
+    ).not.toBeInTheDocument();
+    expect(
+      fetchMock.mock.calls.some(([url]) => String(url).includes("/seller")),
+    ).toBe(false);
+    await signIn();
+    await screen.findByText("Carteira MetaMask autenticada");
+    expect(posts()).toHaveLength(0);
+  });
+  it("usa a mesma sessão do chat e volta ao login ao sair", async () => {
+    render(<App />);
+    const user = await signIn();
+    await user.click(
+      await screen.findByRole("button", {
+        name: "Consultar com minha MetaMask",
+      }),
+    );
+    await screen.findByText("Carteira MetaMask autenticada");
+    expect(
+      screen.queryByLabelText("Senha", { exact: true }),
+    ).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Sair da conta" }));
+    expect(
+      await screen.findByLabelText("Senha", { exact: true }),
+    ).toBeVisible();
+    expect(
+      screen.queryByText("Carteira MetaMask autenticada"),
+    ).not.toBeInTheDocument();
   });
 });

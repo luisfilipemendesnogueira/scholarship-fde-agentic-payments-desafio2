@@ -1,0 +1,120 @@
+"""Verificacao manual unica: mesmo pedido sem token e com conta convidada."""
+import json
+import time
+from datetime import UTC, datetime
+from getpass import getpass
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+from uuid import uuid4
+
+import boto3
+from boto3.dynamodb.conditions import Attr
+from botocore import UNSIGNED
+from botocore.config import Config
+
+API = 'https://c92i8asi3a.execute-api.us-east-1.amazonaws.com'
+EMAIL = 'luisfilipe3000.lf@gmail.com'
+run_id = str(uuid4())
+out = Path('docs/evidencias/acesso/sequencia-' + run_id)
+out.mkdir(parents=True, exist_ok=False)
+record = {'inicio': datetime.now(UTC).isoformat(), 'api': API, 'teto': '0', 'eventos': [], 'limites': 'Uma tarefa real, teto zero; ha custo de inferencia AWS. Nenhuma repeticao automatica de POST.'}
+
+def save():
+    (out / 'registro.json').write_text(json.dumps(record, ensure_ascii=False, indent=2) + '\n')
+
+def event(name, **data):
+    row = {'evento': name, 'em': datetime.now(UTC).isoformat(), **data}
+    record['eventos'].append(row)
+    save()
+    print(json.dumps(row, ensure_ascii=False), flush=True)
+
+def call(path, body=None, token=None):
+    headers = {'Content-Type': 'application/json'}
+    if token:
+        headers['Authorization'] = 'Bearer ' + token
+    req = Request(API + path, data=None if body is None else body, headers=headers, method='GET' if body is None else 'POST')
+    try:
+        with urlopen(req, timeout=35) as response:
+            return response.status, json.load(response)
+    except HTTPError as e:
+        return e.code, json.loads(e.read())
+
+print('Uma unica tarefa real, sem compras. Senha e token ficam apenas em memoria.', flush=True)
+print('Estimativa de planejamento: ate US$0,10 de AWS; nao e limite de faturamento.', flush=True)
+s = boto3.Session(profile_name='luisfilipe', region_name='us-east-1')
+assert s.client('sts').get_caller_identity()['Account'] == '631570928305'
+identity = s.client('cognito-idp').admin_get_user(UserPoolId='us-east-1_z8Hw3w64B', Username=EMAIL)
+attrs = {a['Name']: a['Value'] for a in identity['UserAttributes']}
+record['usuario_id'] = attrs['sub']
+record['conta_status_cognito'] = identity['UserStatus']
+assert identity['Enabled']
+del identity
+
+table = s.resource('dynamodb').Table('luis-filipe-desafio2-tarefas')
+pedido = 'Quais atracoes de natureza estao cadastradas em Ipatinga? Responda apenas com o nome usando o catalogo gratuito. Nao consulte sessoes, vagas ou deslocamentos. Identificador desta verificacao: ' + run_id
+body = json.dumps({'pedido': pedido, 'teto': '0'}, ensure_ascii=False).encode()
+record['pedido'] = pedido
+save()
+
+def count():
+    args = {'FilterExpression': Attr('pedido').eq(pedido), 'Select': 'COUNT', 'ConsistentRead': True}
+    total = 0
+    while True:
+        result = table.scan(**args)
+        total += result['Count']
+        if 'LastEvaluatedKey' not in result:
+            return total
+        args['ExclusiveStartKey'] = result['LastEvaluatedKey']
+
+before = count()
+assert before == 0
+status, response = call('/buyer/tarefas', body)
+event('post_sem_token', http=status, resposta=response, itens_antes=before)
+assert status == 401, 'Resultado inesperado; nao repetir automaticamente.'
+time.sleep(3)
+after = count()
+event('apos_tentativa_sem_token', itens_depois=after)
+assert after == 0
+
+cognito = boto3.client('cognito-idp', region_name='us-east-1', config=Config(signature_version=UNSIGNED, retries={'total_max_attempts': 1}))
+login = cognito.initiate_auth(ClientId='geb355b9p04bpn3je207muk8r', AuthFlow='USER_PASSWORD_AUTH', AuthParameters={'USERNAME': EMAIL, 'PASSWORD': getpass('Senha atual do Cognito (nao sera salva): ')})
+assert 'AuthenticationResult' in login, 'Login exige etapa adicional; nenhum POST autenticado enviado.'
+token = login['AuthenticationResult']['AccessToken']
+del login
+status, session = call('/buyer/sessao', token=token)
+assert status == 200
+assert record['usuario_id'] in json.dumps(session), 'Usuario autenticado diverge da conta verificada.'
+event('sessao_autenticada', http=status, autenticado=True)
+# Corpo identico ao POST recusado. Uma unica chamada, sem retry.
+status, created = call('/buyer/tarefas', body, token)
+event('post_com_token_mesmo_corpo', http=status, resposta=created)
+assert status in (200, 201, 202), 'Nao repetir o POST; confira os registros.'
+task_id = created['tarefa_id']
+record['tarefa_id'] = task_id
+save()
+for _ in range(150):
+    status, task = call('/buyer/tarefas/' + task_id, token=token)
+    if status != 200:
+        event('consulta_erro', http=status)
+        raise SystemExit('Consultar a mesma tarefa posteriormente; nao recriar.')
+    event('andamento', http=status, tarefa_id=task_id, status=task['status'], orcamento=task.get('orcamento'))
+    if task['status'] in ('concluida', 'interrompida', 'falhou', 'revisao_necessaria'):
+        record['tarefa_final'] = task
+        record['observou_em_execucao'] = any(e.get('status') == 'em_execucao' for e in record['eventos'])
+        record['fim'] = datetime.now(UTC).isoformat()
+        record['itens_apos_autenticacao'] = count()
+        save()
+        assert task['pedido'] == pedido
+        assert task['orcamento']['gasto_confirmado_unidades'] == 0
+        assert task['orcamento']['reservado_unidades'] == 0
+        print('Evidencia:', out, flush=True)
+        print('Resposta:', task.get('resultado', {}).get('resposta'), flush=True)
+        print('Em execucao observado:', record['observou_em_execucao'], flush=True)
+        break
+    time.sleep(0.6)
+else:
+    raise SystemExit('Ainda em andamento; nao recriar a tarefa.')
+del token
+print('Fim. Pressione Enter para fechar.', flush=True)
+input()

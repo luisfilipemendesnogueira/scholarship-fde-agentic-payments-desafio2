@@ -1,0 +1,143 @@
+.human-page {
+  min-height: 100vh;
+  color: var(--cor-texto-claro);
+}
+.human-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 5vw;
+  border-bottom: 1px solid var(--cor-borda);
+}
+.human-header img {
+  width: 120px;
+}
+.human-main {
+  max-width: 880px;
+  margin: auto;
+  padding: 32px 24px 60px;
+  display: grid;
+  gap: 24px;
+}
+.human-heading {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.human-heading > svg {
+  width: 40px;
+  height: 40px;
+  color: var(--cor-primaria-clara);
+}
+.human-heading p {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+.human-heading h1 {
+  font-size: clamp(26px, 5vw, 38px);
+  line-height: 1.25;
+}
+.human-card {
+  padding: 26px;
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-fundo-cards);
+  border-radius: 18px;
+  display: grid;
+  gap: 14px;
+}
+.human-card h2 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 20px;
+}
+.human-card fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.human-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.human-card label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+.human-card input,
+.human-card select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  color: inherit;
+  background: var(--cor-fundo);
+}
+.human-card .botao {
+  justify-self: start;
+  padding: 12px 20px;
+}
+.human-back {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--cor-primaria-clara);
+  font-weight: 600;
+}
+.human-address {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.human-warning {
+  border-color: #b87214;
+}
+.human-checkout {
+  border-color: var(--cor-primaria-clara);
+}
+.human-card pre {
+  overflow: auto;
+  max-height: 400px;
+  padding: 16px;
+  font-size: 13px;
+  border-radius: 8px;
+  background: var(--cor-fundo);
+}
+.human-main footer,
+.human-card small {
+  font-size: 12px;
+  opacity: 0.8;
+}
+@media (max-width: 600px) {
+  .human-main {
+    padding: 24px 16px;
+  }
+  .human-card {
+    padding: 18px;
+  }
+  .human-fields {
+    grid-template-columns: 1fr;
+  }
+  .human-card .botao {
+    width: 100%;
+  }
+}
+
+.wallet-content {
+  padding: 0;
+}
+.wallet-content .human-main {
+  width: 100%;
+}
+button.human-back {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  justify-self: start;
+}
