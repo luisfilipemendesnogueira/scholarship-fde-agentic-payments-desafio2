@@ -23,26 +23,30 @@ import {
   pending,
   quote,
   reconcile,
+  reviewPending,
+  paymentHistory,
   PaymentError,
   type Quote,
   type Result,
   type Service,
+  type PaymentReview,
 } from "../services/humanPayment";
 
 type Catalog = {
-  ofertas: { id: string; cobertura: string; atualizacao: string }[];
+  ofertas: {
+    id: string;
+    cobertura: string;
+    atualizacao: string;
+    trajetos?: [string, string][];
+  }[];
 };
-const locations = {
+const initialLocations: Record<string, string> = {
   "parque-das-cachoeiras": "Parque das Cachoeiras",
   "centro-cultural-usiminas": "Centro Cultural Usiminas",
   "parque-ipanema": "Parque Ipanema",
   "centro-cultural-aperam": "Centro Cultural Aperam",
+  usipa: "Usipa — CEBUS e atividades educativas",
 };
-const pairs = [
-  ["parque-das-cachoeiras", "centro-cultural-usiminas"],
-  ["parque-ipanema", "centro-cultural-usiminas"],
-  ["centro-cultural-usiminas", "centro-cultural-aperam"],
-];
 export default function CarteiraPage({
   embedded = false,
   onBack,
@@ -64,6 +68,8 @@ export default function CarteiraPage({
   const [offer, setOffer] = useState<Quote>();
   const [result, setResult] = useState<Result>();
   const [catalog, setCatalog] = useState<Catalog>();
+  const [locations, setLocations] = useState(initialLocations);
+  const [history, setHistory] = useState<PaymentReview[]>([]);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [uncertain, setUncertain] = useState(false);
@@ -95,6 +101,27 @@ export default function CarteiraPage({
             "Não foi possível carregar o catálogo público. Confira a conexão.",
           );
       });
+    fetch("/seller/catalogo/atracoes", {
+      credentials: "omit",
+      signal: controller.signal,
+    })
+      .then((r) => {
+        if (!r.ok) throw Error();
+        return r.json();
+      })
+      .then((data: { atracoes: { id: string; nome: string }[] }) => {
+        const names = Object.fromEntries(
+          data.atracoes
+            .filter(
+              (a) => typeof a.id === "string" && typeof a.nome === "string",
+            )
+            .map((a) => [a.id, a.nome]),
+        );
+        setLocations({ ...initialLocations, ...names });
+      })
+      .catch(() => {
+        /* Mantém os nomes locais; a cobertura vem das ofertas. */
+      });
     return () => controller.abort();
   }, []);
   useEffect(() => {
@@ -103,6 +130,8 @@ export default function CarteiraPage({
       setAccount(undefined);
       setOffer(undefined);
       setAmount(undefined);
+      setUncertain(false);
+      setHistory([]);
       setMessage("A rede ou conta mudou. Conecte novamente.");
     };
     for (const event of ["accountsChanged", "chainChanged", "disconnect"])
@@ -153,6 +182,7 @@ export default function CarteiraPage({
       if (account) {
         try {
           setUncertain(Boolean(pending(account)));
+          setHistory(paymentHistory(account));
         } catch {
           setUncertain(true);
         }
@@ -162,6 +192,8 @@ export default function CarteiraPage({
     }
   }
   const description = catalog?.ofertas.find((o) => o.id === service);
+  const pairs =
+    catalog?.ofertas.find((o) => o.id === "mobilidade")?.trajetos ?? [];
   return (
     <div className="human-page">
       {!embedded && (
@@ -252,6 +284,7 @@ export default function CarteiraPage({
                 setAccount(selected);
                 setAmount(money(value));
                 setUncertain(Boolean(p));
+                setHistory(paymentHistory(selected));
                 setOffer(undefined);
               })
             }
@@ -409,6 +442,13 @@ export default function CarteiraPage({
               </div>
               <p>{description?.cobertura}</p>
               <small>{description?.atualizacao}</small>
+              {service !== "mobilidade" && (
+                <small>
+                  Para consultar a programação da Usipa e dos centros culturais,
+                  escolha uma data de 20 a 26/12/2026. O cenário de 14/12 também
+                  está disponível; outras datas podem retornar uma lista vazia.
+                </small>
+              )}
               <button className="botao" type="submit">
                 Conferir preço · sem pagamento
               </button>
@@ -464,13 +504,34 @@ export default function CarteiraPage({
             <h2>Pagamento pendente de conferência</h2>
             <p>
               Não repita a compra. O registro foi preservado neste navegador.
-              Confira o histórico da sua carteira e informe o hash da
-              transferência para reconciliar a mesma autorização.
+              Você pode conferir a autorização na rede mesmo sem saber o hash.
             </p>
             <p>
-              Se não houve transferência, solicite revisão operacional. Não
-              apague os dados do site para tentar novamente.
+              A conferência não pede assinatura nem faz um novo pagamento. Se a
+              rede comprovar que a autorização expirou sem uso, novas compras
+              serão liberadas e o registro ficará no histórico. Não apague os
+              dados do site para tentar novamente.
             </p>
+            <button
+              className="botao"
+              disabled={busy || !account}
+              onClick={() =>
+                void action(async () => {
+                  const review = await reviewPending(provider!, account!);
+                  setUncertain(false);
+                  setOffer(undefined);
+                  setHash(review.transaction ?? "");
+                  setHistory(paymentHistory(account!));
+                  setMessage(
+                    review.outcome === "expired_unused"
+                      ? "A rede confirmou: a autorização expirou sem pagamento. O registro foi preservado no histórico. Confira um novo preço antes de aprovar outra compra."
+                      : "Transferência localizada e confirmada. O comprovante foi preservado no histórico. Não pague a mesma consulta novamente; solicite ao operador a recuperação do recurso.",
+                  );
+                })
+              }
+            >
+              Verificar pendência na rede · sem pagamento
+            </button>
             <label>
               Hash da transação
               <input
@@ -486,6 +547,8 @@ export default function CarteiraPage({
                 void action(async () => {
                   await reconcile(provider!, account!, hash as Hex);
                   setUncertain(false);
+                  setOffer(undefined);
+                  setHistory(paymentHistory(account!));
                   setMessage(
                     "Transferência confirmada. A reconciliação não recupera automaticamente o recurso; não é necessário pagar novamente para reconciliar.",
                   );
@@ -500,6 +563,32 @@ export default function CarteiraPage({
           <p role="alert" className="human-card human-warning">
             {message}
           </p>
+        )}
+        {history.length > 0 && (
+          <section className="human-card">
+            <h2>Histórico de pagamentos conferidos</h2>
+            {history.map((review, index) => (
+              <div key={`${review.pending.nonce}:${index}`}>
+                <p>
+                  {SERVICES[review.pending.service]?.name} ·{" "}
+                  {money(review.pending.amount)} USDC de teste —{" "}
+                  {review.outcome === "confirmed"
+                    ? "Transferência confirmada"
+                    : "Autorização expirada sem pagamento"}
+                </p>
+                {review.transaction && (
+                  <a
+                    className="human-back"
+                    href={`https://base-sepolia.blockscout.com/tx/${review.transaction}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Ver comprovante <ExternalLink size={14} />
+                  </a>
+                )}
+              </div>
+            ))}
+          </section>
         )}
         {result && (
           <section className="human-card">

@@ -47,6 +47,17 @@ export type Pending = {
   amount: string;
   nonce: Hex;
   created: number;
+  validBefore?: string;
+  transaction?: Hex;
+};
+export type PaymentReview = {
+  pending: Pending;
+  outcome: "confirmed" | "expired_unused";
+  reviewedAt: number;
+  transaction?: Hex;
+  blockNumber?: string;
+  blockHash?: Hex;
+  expirySource?: "authorization" | "legacy_policy_300_seconds";
 };
 export type Result = { transaction: Hex; amount: string; data: unknown };
 const KEY = "vale:human-payment:";
@@ -63,6 +74,16 @@ const types = {
   ],
 } as const;
 const authAbi = [
+  {
+    type: "function",
+    name: "authorizationState",
+    stateMutability: "view",
+    inputs: [
+      { name: "authorizer", type: "address" },
+      { name: "nonce", type: "bytes32" },
+    ],
+    outputs: [{ name: "used", type: "bool" }],
+  },
   {
     type: "event",
     name: "AuthorizationUsed",
@@ -139,13 +160,202 @@ export function pending(account: Address): Pending | null {
       !same(p.account, account) ||
       !Object.hasOwn(SERVICES, p.service) ||
       p.amount !== SERVICES[p.service].amount ||
-      !/^0x[0-9a-f]{64}$/i.test(p.nonce)
+      !/^0x[0-9a-f]{64}$/i.test(p.nonce) ||
+      !Number.isSafeInteger(p.created) ||
+      p.created <= 0 ||
+      p.created > Date.now() ||
+      (p.validBefore !== undefined &&
+        (!/^\d+$/.test(p.validBefore) ||
+          BigInt(p.validBefore) <= 0n ||
+          BigInt(p.validBefore) >
+            BigInt(Math.ceil(p.created / 1000)) + 300n)) ||
+      (p.transaction !== undefined && !/^0x[0-9a-f]{64}$/i.test(p.transaction))
     )
       return fail("Registro pendente inválido; requer revisão manual.");
-    return p;
+    return {
+      account: p.account,
+      service: p.service,
+      amount: p.amount,
+      nonce: p.nonce,
+      created: p.created,
+      ...(p.validBefore !== undefined ? { validBefore: p.validBefore } : {}),
+      ...(p.transaction !== undefined ? { transaction: p.transaction } : {}),
+    };
   } catch {
     return fail("Registro pendente inválido; requer revisão manual.");
   }
+}
+
+export function paymentHistory(account: Address): PaymentReview[] {
+  try {
+    const history: unknown = JSON.parse(
+      localStorage.getItem(KEY + "history:" + account.toLowerCase()) ?? "[]",
+    );
+    if (
+      !Array.isArray(history) ||
+      history.some(
+        (entry: PaymentReview) =>
+          !entry ||
+          !entry.pending ||
+          !same(entry.pending.account, account) ||
+          !Object.hasOwn(SERVICES, entry.pending.service) ||
+          entry.pending.amount !== SERVICES[entry.pending.service].amount ||
+          !/^0x[0-9a-f]{64}$/i.test(entry.pending.nonce) ||
+          !["confirmed", "expired_unused"].includes(entry.outcome) ||
+          (entry.transaction !== undefined &&
+            !/^0x[0-9a-f]{64}$/i.test(entry.transaction)),
+      )
+    )
+      throw Error();
+    return history as PaymentReview[];
+  } catch {
+    return fail(
+      "Histórico local inválido; a pendência foi preservada para revisão.",
+    );
+  }
+}
+
+function archivePayment(review: PaymentReview) {
+  const account = review.pending.account;
+  const current = pending(account);
+  if (!current || current.nonce !== review.pending.nonce)
+    fail("O registro mudou durante a conferência. Verifique novamente.");
+  // Preserva os metadados financeiros antes de remover apenas o bloqueio ativo.
+  localStorage.setItem(
+    KEY + "history:" + account.toLowerCase(),
+    JSON.stringify([...paymentHistory(account), review]),
+  );
+  localStorage.removeItem(KEY + account.toLowerCase());
+}
+
+async function withPaymentLock<T>(
+  account: Address,
+  work: () => Promise<T>,
+): Promise<T> {
+  if (!navigator.locks)
+    fail("Use um navegador atualizado em localhost, com suporte a Web Locks.");
+  return navigator.locks.request(
+    KEY + account.toLowerCase(),
+    { ifAvailable: true },
+    async (lock) => {
+      if (!lock)
+        return fail("Há outra compra ou conferência em andamento nesta conta.");
+      return work();
+    },
+  );
+}
+
+/** Busca somente o intervalo da autorização; nenhum payload é reenviado. */
+async function findPaymentHash(
+  client: ReturnType<typeof rpc>,
+  p: Pending,
+  expiry: bigint,
+  tip: bigint,
+) {
+  async function firstBlock(timestamp: bigint) {
+    let lo = 0n,
+      hi = tip;
+    while (lo < hi) {
+      const mid = (lo + hi) / 2n;
+      const block = await client.getBlock({ blockNumber: mid });
+      if (block.timestamp < timestamp) lo = mid + 1n;
+      else hi = mid;
+    }
+    return lo;
+  }
+  const start = BigInt(Math.floor(p.created / 1000)) - 600n;
+  const from = await firstBlock(start > 0n ? start : 0n);
+  const to = await firstBlock(expiry + 600n);
+  if (to - from > 20000n)
+    fail(
+      "A janela de busca não pôde ser delimitada. A pendência permanece para revisão.",
+    );
+  const hashes = new Set<Hex>();
+  for (let n = from; n <= to; n += 1000n) {
+    const logs = await client.getLogs({
+      address: USDC,
+      event: authAbi[1],
+      args: { authorizer: p.account, nonce: p.nonce },
+      fromBlock: n,
+      toBlock: n + 999n < to ? n + 999n : to,
+    });
+    for (const log of logs)
+      if (log.transactionHash) hashes.add(log.transactionHash);
+  }
+  if (hashes.size !== 1)
+    fail(
+      "A autorização foi utilizada ou cancelada, mas não localizei uma transferência única. A pendência foi preservada; use o hash ou solicite revisão.",
+    );
+  return [...hashes][0]!;
+}
+
+export async function reviewPending(
+  provider: WalletProvider,
+  account: Address,
+): Promise<PaymentReview> {
+  return withPaymentLock(account, async () => {
+    const p = pending(account);
+    if (!p) return fail("Nenhum pagamento pendente nesta conta.");
+    await checkWallet(provider, account);
+    const client = rpc(provider);
+    const block = await client.getBlock({ blockTag: "finalized" });
+    if (block.number === null || !block.hash)
+      return fail(
+        "A rede não confirmou um bloco finalizado. A pendência foi preservada.",
+      );
+    // Clientes antigos limitavam a autorização a 300 s antes de gravar created.
+    // Usa-se o limite superior conservador, nunca apenas o relógio do navegador.
+    const expiry =
+      p.validBefore !== undefined
+        ? BigInt(p.validBefore)
+        : BigInt(Math.ceil(p.created / 1000)) + 300n;
+    const used = await client.readContract({
+      address: USDC,
+      abi: authAbi,
+      functionName: "authorizationState",
+      args: [p.account, p.nonce],
+      blockNumber: block.number,
+    });
+    let review: PaymentReview;
+    if (used) {
+      const hash =
+        p.transaction ??
+        (await findPaymentHash(client, p, expiry, block.number));
+      const receipt = await client.getTransactionReceipt({ hash });
+      if (receipt.blockNumber > block.number)
+        return fail(
+          "A transferência ainda não foi finalizada pela rede. Confira novamente depois; não repita a compra.",
+        );
+      await verifyReceipt(provider, p, hash);
+      review = {
+        pending: p,
+        outcome: "confirmed",
+        reviewedAt: Date.now(),
+        transaction: hash,
+        blockNumber: block.number.toString(),
+        blockHash: block.hash,
+      };
+    } else if (used === false && block.timestamp > expiry) {
+      review = {
+        pending: p,
+        outcome: "expired_unused",
+        reviewedAt: Date.now(),
+        blockNumber: block.number.toString(),
+        blockHash: block.hash,
+        expirySource:
+          p.validBefore !== undefined
+            ? "authorization"
+            : "legacy_policy_300_seconds",
+      };
+    } else {
+      return fail(
+        "A rede ainda não confirmou a expiração desta autorização. Aguarde a finalização e confira novamente; não repita a compra.",
+      );
+    }
+    await checkWallet(provider, account);
+    archivePayment(review);
+    return review;
+  });
 }
 export function validateOffer(offer: PaymentRequirements, service: Service) {
   if (
@@ -263,10 +473,18 @@ export async function reconcile(
   account: Address,
   hash: Hex,
 ) {
-  const p = pending(account);
-  if (!p) fail("Nenhum pagamento pendente nesta conta.");
-  await verifyReceipt(provider, p!, hash);
-  localStorage.removeItem(KEY + account.toLowerCase());
+  return withPaymentLock(account, async () => {
+    const p = pending(account);
+    if (!p) return fail("Nenhum pagamento pendente nesta conta.");
+    await verifyReceipt(provider, p, hash);
+    await checkWallet(provider, account);
+    archivePayment({
+      pending: p,
+      outcome: "confirmed",
+      reviewedAt: Date.now(),
+      transaction: hash,
+    });
+  });
 }
 
 export async function pay(
@@ -355,6 +573,7 @@ export async function pay(
             amount: SERVICES[q.service].amount,
             nonce: message.nonce,
             created: Date.now(),
+            validBefore: message.validBefore.toString(),
           };
           // Gravar somente metadados antes da aprovação, nunca assinatura/payload.
           localStorage.setItem(key, JSON.stringify(intent));
@@ -398,13 +617,23 @@ export async function pay(
         if (!settlement.success || settlement.network !== NETWORK)
           fail("Seller não confirmou a liquidação. Não repita o pagamento.");
         const hash = settlement.transaction as Hex;
+        if (/^0x[0-9a-f]{64}$/i.test(hash))
+          localStorage.setItem(
+            key,
+            JSON.stringify({ ...pending(account), transaction: hash }),
+          );
         await verifyReceipt(provider, intent!, hash);
         if (!response.ok)
           fail(
             "Pagamento confirmado, mas o recurso falhou. Consulte o explorador e o operador; não repita a compra.",
           );
         const data: unknown = await response.json();
-        localStorage.removeItem(key);
+        archivePayment({
+          pending: pending(account)!,
+          outcome: "confirmed",
+          reviewedAt: Date.now(),
+          transaction: hash,
+        });
         return {
           transaction: hash,
           amount: SERVICES[q.service].amount,
