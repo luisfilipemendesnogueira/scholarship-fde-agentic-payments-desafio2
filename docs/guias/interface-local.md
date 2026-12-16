@@ -15,16 +15,22 @@ O chat persiste suas conversas na AWS. A tela MetaMask também mantém pendênci
 e histórico financeiro em `localStorage`, sem credenciais, assinaturas ou payloads
 de pagamento. Todas as áreas da aplicação, inclusive destinos e MetaMask, exigem login.
 
-As fotografias são das atrações reais, obtidas do Wikimedia Commons; os créditos,
-licenças e enquadramentos estão disponíveis em `/creditos.html`. Atrações sem
-fotografia identificada mostram um espaço neutro com o nome, sem imagem inventada.
+As fotografias são das atrações reais. Parque Ipanema e Centro Cultural Usiminas
+usam imagens do Wikimedia Commons; Usipa, Fundação Aperam, Tijota, Cachoeira Bela
+Vista, Pico do Ana Moura, Parque das Cachoeiras e Serra dos Cocais usam os arquivos
+fornecidos pelo responsável pelo projeto. Os créditos e a origem estão em
+`/creditos.html` e `frontend/src/data/photos.json`. Para os arquivos fornecidos,
+autoria e licença não foram informadas; eles não herdam os créditos das fotos
+anteriores. Atrações sem fotografia identificada mostram um espaço neutro com
+o nome, sem imagem inventada.
 A fonte Inter é servida localmente, com sua licença em `public/`.
 
 A Usipa está no catálogo do seller e na lista editorial de cartões em
-`frontend/src/data/catalog.ts`, na categoria Lazer. A foto do lago, de HVL,
-foi obtida do [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lago_da_Usipa,_Ipatinga_MG.JPG)
-e está em domínio público. É servida localmente como `/images/usipa.jpg`,
-com referência em `photos.json` e nos créditos. A programação continua fictícia.
+`frontend/src/data/catalog.ts`, na categoria Lazer. A nova foto aérea é servida
+localmente como `/images/usipa.jpg`. As sete fotos fornecidas foram preparadas
+como JPEG para web, com dimensões máximas de 1600 × 1200 e menos de 480 KiB por
+arquivo, sem alterar os originais em Downloads. A foto da Serra dos Cocais
+também é usada no fundo da página. A programação continua fictícia.
 Ao incluir destinos, atualize também essa lista do frontend; publicar apenas o
 seller não cria um cartão. No frontend de produção em Docker, reconstrua com
 `docker compose up -d --build frontend` para disponibilizar a alteração na tela.
