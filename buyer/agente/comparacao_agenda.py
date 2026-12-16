@@ -4,6 +4,7 @@ import re
 from decimal import Decimal
 from typing import Any
 
+from buyer.agente.apresentacao import data_legivel, hora_legivel, nome_atividade, nome_local
 from buyer.agente.horarios import mensagem_atual
 
 PEDIDO_MUSICA = re.compile(r"\b(?:ouvir|escutar)\s+m[uú]sica\b", re.I)
@@ -59,22 +60,32 @@ def comparar_agendas(consultas: list[dict[str, Any]], pedido: str) -> str | None
 
     def descrever(chave: tuple[str, str, str, Decimal]) -> str:
         data, atividade, local, preco = chave
-        nome = atividade.removesuffix(" — demonstração fictícia")
         return (
-            f"{nome} em {data}, no {local.replace('-', ' ').title()}, "
-            f"às {' ou '.join(sorted(grupos[chave]))}, por {brl(preco)} de referência por pessoa"
+            f"**{nome_atividade(atividade)}**, em **{data_legivel(data)}**, "
+            f"no **{nome_local(local)}**, "
+            f"às **{' ou '.join(hora_legivel(h) for h in sorted(grupos[chave]))}**, "
+            f"por **{brl(preco)} por pessoa**"
         )
 
     cabem = [chave for chave in sorted(grupos) if chave[3] <= limite]
     linhas = [
-        "Pelo preço de referência, cabe no limite informado: "
+        (
+            "Pelo preço de referência, a opção que atende ao seu pedido é "
+            if len(cabem) == 1
+            else "Pelo preço de referência, estas opções atendem ao seu pedido: "
+        )
         + "; ".join(descrever(chave) for chave in cabem)
         + "."
         if cabem
         else f"Nenhuma opção musical nas agendas consultadas cabe em {brl(limite)} por pessoa."
     ]
-    linhas.append("Comparação restrita às datas consultadas: " + ", ".join(datas) + ".")
+    if cabem:
+        linhas.append(
+            f"O preço de referência cabe no limite informado de **{brl(limite)} por pessoa**."
+        )
     for chave in sorted(grupos):
+        if chave in cabem:
+            continue
         margem = chave[3] - limite
         situacao = (
             f"fica {brl(margem)} acima do limite" if margem > 0 else "cabe no limite de referência"
@@ -83,9 +94,11 @@ def comparar_agendas(consultas: list[dict[str, Any]], pedido: str) -> str | None
     datas_com_musica = {chave[0] for chave in grupos}
     for data in datas:
         if data not in datas_com_musica:
-            linhas.append(f"- {data}: não há sessão musical identificada na agenda consultada.")
+            linhas.append(
+                f"- {data_legivel(data)}: não há sessão musical identificada na agenda consultada."
+            )
     linhas.append(
-        "Preços de referência não confirmam preço final nem vagas. "
-        "Esta comparação não verifica deslocamento."
+        "*Preços simulados de referência; não confirmam preço final nem vagas. "
+        "A consulta não reserva ingressos.*"
     )
     return "\n\n".join(linhas)

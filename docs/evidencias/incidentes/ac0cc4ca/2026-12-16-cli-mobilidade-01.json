@@ -1,0 +1,45 @@
+{
+  "inicio_utc": "2026-12-16T17:58:32.971293+00:00",
+  "modo": "cli_seller_remoto",
+  "pedido_original_preservado": "ac0cc4ca-3d75-4b7e-b3e9-9a9cc4769667",
+  "parametros": {
+    "origem": "usipa",
+    "destino": "parque-ipanema",
+    "saida": "2026-12-21T14:00:00-03:00",
+    "meio": "bicicleta"
+  },
+  "saldo_antes_unidades": 17440000,
+  "relayer": "0xd407e409E34E0b9afb99EcCeb609bDbcD5e7f1bf",
+  "relayer_nonce_latest": 4823109,
+  "relayer_nonce_pending": 4823109,
+  "relayer_saldo_wei": 244284318608,
+  "autorizacao_sem_assinatura": {
+    "from": "0x56f068ba9Fed604E60d9fE50fa73B83F5dA7aB9f",
+    "to": "0x26509a79B8470B05848DaAf506f695b04F39B0dd",
+    "value": 20000,
+    "validAfter": 0,
+    "validBefore": 1797444218,
+    "nonce": "0xed1de0f0ccfacc386545a4c3342bdc37e6ad6c96d5d6d30bc2d3520ee7443e21"
+  },
+  "reserva_id": "aab025ce-1ef1-45d8-8866-ec12b4fcd6de",
+  "orcamento": {
+    "teto_unidades": 20000,
+    "gasto_confirmado_unidades": 0,
+    "reservado_unidades": 20000,
+    "disponivel_unidades": 0
+  },
+  "simulacao_eth_call": "aceita_sem_transmitir_transacao",
+  "liquidacao": {
+    "http": 402,
+    "sucesso": false,
+    "codigo": "invalid_exact_evm_transaction_failed",
+    "transacao": null,
+    "mensagem_presente": true,
+    "nonce_transacao_baixo": false,
+    "saldo_gas_insuficiente": false,
+    "revert": true
+  },
+  "status": "interrompida",
+  "tipo_erro": "PagamentoNaoConfirmado",
+  "fim_utc": "2026-12-16T17:58:39.723911+00:00"
+}

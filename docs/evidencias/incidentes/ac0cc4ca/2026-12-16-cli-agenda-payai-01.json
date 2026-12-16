@@ -1,0 +1,102 @@
+{
+  "inicio_utc": "2026-12-16T18:01:18.548215+00:00",
+  "modo": "cli_seller_local_facilitador_payai",
+  "facilitador": "https://facilitator.payai.network",
+  "pedido_original_preservado": "ac0cc4ca-3d75-4b7e-b3e9-9a9cc4769667",
+  "parametros": {
+    "data": "2026-12-22"
+  },
+  "saldo_antes_unidades": 17440000,
+  "relayer": "0xc6699d2aadA6c36Dfea5C248DD70f9CB0235cB63",
+  "relayer_nonce_latest": 196127,
+  "relayer_nonce_pending": 196127,
+  "relayer_saldo_wei": 326264136891774,
+  "autorizacao_sem_assinatura": {
+    "from": "0x56f068ba9Fed604E60d9fE50fa73B83F5dA7aB9f",
+    "to": "0x26509a79B8470B05848DaAf506f695b04F39B0dd",
+    "value": 10000,
+    "validAfter": 0,
+    "validBefore": 1797444383,
+    "nonce": "0xb41cfcd749c7e25ed38e389be635e09c62021abc86363f8e631fc4ac115f3ea4"
+  },
+  "reserva_id": "9443e87e-352f-495c-8c70-09a732078f16",
+  "orcamento": {
+    "teto_unidades": 10000,
+    "gasto_confirmado_unidades": 10000,
+    "reservado_unidades": 0,
+    "disponivel_unidades": 0
+  },
+  "simulacao_eth_call": "aceita_sem_transmitir_transacao",
+  "liquidacao": {
+    "http": 200,
+    "sucesso": true,
+    "codigo": null,
+    "transacao": "0x389a3769aa3d55458ba6b8fcb84ca9d78f17c2ccf95b2a2d093cd198b1ad7c14",
+    "mensagem_presente": false,
+    "nonce_transacao_baixo": false,
+    "saldo_gas_insuficiente": false,
+    "revert": false
+  },
+  "resultado": {
+    "status": "compra_confirmada",
+    "servico": "agenda",
+    "pedido": {
+      "data": "2026-12-22"
+    },
+    "http_inicial": 402,
+    "http_final": 200,
+    "transacao": "0x389a3769aa3d55458ba6b8fcb84ca9d78f17c2ccf95b2a2d093cd198b1ad7c14",
+    "explorador": "https://base-sepolia.blockscout.com/tx/0x389a3769aa3d55458ba6b8fcb84ca9d78f17c2ccf95b2a2d093cd198b1ad7c14",
+    "gasto_usdc_teste": "0.01",
+    "dados_recebidos": {
+      "data": "2026-12-22",
+      "dados_simulados": true,
+      "sessoes": [
+        {
+          "atracao_id": "centro-cultural-usiminas",
+          "atividade": "Peça de teatro — demonstração fictícia",
+          "horario": "15:00:00",
+          "duracao_minutos": 75,
+          "preco_referencia_brl": "35.00"
+        },
+        {
+          "atracao_id": "centro-cultural-usiminas",
+          "atividade": "Peça de teatro — demonstração fictícia",
+          "horario": "19:00:00",
+          "duracao_minutos": 75,
+          "preco_referencia_brl": "35.00"
+        },
+        {
+          "atracao_id": "centro-cultural-aperam",
+          "atividade": "Oficina de artes para famílias — demonstração fictícia",
+          "horario": "10:00:00",
+          "duracao_minutos": 90,
+          "preco_referencia_brl": "15.00"
+        },
+        {
+          "atracao_id": "centro-cultural-aperam",
+          "atividade": "Oficina de artes para famílias — demonstração fictícia",
+          "horario": "14:00:00",
+          "duracao_minutos": 90,
+          "preco_referencia_brl": "15.00"
+        },
+        {
+          "atracao_id": "usipa",
+          "atividade": "Visita educativa sobre conservação da fauna — CEBUS — demonstração fictícia",
+          "horario": "09:30:00",
+          "duracao_minutos": 120,
+          "preco_referencia_brl": "25.00"
+        },
+        {
+          "atracao_id": "usipa",
+          "atividade": "Visita educativa sobre conservação da fauna — CEBUS — demonstração fictícia",
+          "horario": "14:00:00",
+          "duracao_minutos": 120,
+          "preco_referencia_brl": "25.00"
+        }
+      ]
+    }
+  },
+  "status": "compra_confirmada",
+  "fim_utc": "2026-12-16T18:01:26.188081+00:00"
+}

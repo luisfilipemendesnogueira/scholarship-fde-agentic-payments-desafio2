@@ -102,8 +102,9 @@ def test_descartar_sessoes_economiza_mobilidade_antes_do_assinador(pedido: str) 
             "consultas_confirmadas": consultas,
         }
         finalizar_relato(resultado, pedido, [])
-        assert "Nenhuma sessão atende" in resultado["resposta"]
-        assert "Gasto confirmado: 0.030000" in resultado["resposta"]
+        assert "Nenhuma das sessões consultadas atende" in resultado["resposta"]
+        assert "Gasto confirmado" not in resultado["resposta"]
+        assert resultado["orcamento"] == orcamento.estado()
 
 
 def test_uma_sessao_candidata_ainda_permite_comprar_trajeto() -> None:
@@ -213,6 +214,6 @@ def test_agente_reordena_consultas_e_nao_compra_mobilidade_inutil() -> None:
         assert resultado["status"] == "concluida"
         assert assinadores == [ServicoPago.BILHETERIA]
         assert len(requisicoes) == 2
-        assert "Nenhuma sessão atende" in resultado["resposta"]
+        assert "Nenhuma das sessões consultadas atende" in resultado["resposta"]
         assert resultado["gasto_usdc_teste"] == "0.030000"
         assert resultado["reservado_usdc_teste"] == "0.000000"

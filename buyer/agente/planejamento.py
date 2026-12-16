@@ -5,9 +5,17 @@ from datetime import date, datetime, time
 from decimal import Decimal
 from typing import Any
 
+from buyer.agente.apresentacao import (
+    data_legivel,
+    duracao_legivel,
+    hora_legivel,
+    nome_atividade,
+    nome_local,
+    texto_trajeto,
+)
 from buyer.agente.comparacao_agenda import comparar_agendas
 from buyer.agente.escopo import filtrar_consultas, precisa_chegada
-from buyer.agente.horarios import FUSO, descrever_margem, diferenca_minutos, mensagem_atual
+from buyer.agente.horarios import FUSO, descrever_margem, diferenca_minutos
 
 NUMEROS = {
     "um": 1,
@@ -82,6 +90,15 @@ def explicar_contexto(pedido: str) -> str | None:
     pergunta, resposta = turnos[-1]
     resposta = resposta.replace("*", "")
     iso = re.findall(r"Chegada estimada:\s*(\d{4}-\d{2}-\d{2}T[^\s]+)", resposta, re.I)
+    legiveis = re.findall(
+        r"Chegada estimada:\s*(\d{2}:\d{2}) em (\d{2}/\d{2}/\d{4})", resposta, re.I
+    )
+    novas_chegadas = re.findall(
+        r"(?:chegada estimada é às|vocês chegam por volta das)\s+"
+        r"(\d{1,2})h(\d{2})? de (\d{2}/\d{2}/\d{4})",
+        resposta,
+        re.I,
+    )
     datas = set(re.findall(r"\b\d{4}-\d{2}-\d{2}\b", pergunta))
     horas = set(
         re.findall(r"chegada(?: estimada)?\s*(?:às?\s*)?:?\s*(\d{1,2})[h:](\d{2})", resposta, re.I)
@@ -89,6 +106,14 @@ def explicar_contexto(pedido: str) -> str | None:
     try:
         if len(iso) == 1:
             chegada = datetime.fromisoformat(iso[0].rstrip(".,")).astimezone(FUSO)
+        elif len(legiveis) == 1:
+            hora, dia = legiveis[0]
+            chegada = datetime.strptime(f"{dia} {hora}", "%d/%m/%Y %H:%M").replace(tzinfo=FUSO)
+        elif len(novas_chegadas) == 1:
+            hora, minuto, dia = novas_chegadas[0]
+            chegada = datetime.strptime(f"{dia} {hora}:{minuto or '00'}", "%d/%m/%Y %H:%M").replace(
+                tzinfo=FUSO
+            )
         elif len(datas) == len(horas) == 1:
             hora, minuto = next(iter(horas))
             chegada = datetime.combine(
@@ -102,14 +127,14 @@ def explicar_contexto(pedido: str) -> str | None:
         return None
     margem = diferenca_minutos(chegada, inicio)
     return (
-        f"Com base nos horários registrados na conversa, chegada em {chegada:%Y-%m-%d às %H:%M} "
-        f"e sessão em {inicio:%Y-%m-%d às %H:%M}: {descrever_margem(margem)}. "
+        f"Com base nos horários registrados na conversa, chegada em {chegada:%d/%m/%Y às %H:%M} "
+        f"e sessão em {inicio:%d/%m/%Y às %H:%M}: {descrever_margem(margem)}. "
         + (
             "A chegada seria após o início, por isso essa sessão não atende ao deslocamento."
             if margem < 0
             else "A chegada não seria após o início; esse motivo não justifica descartar a sessão."
         )
-        + " Esta explicação não confirma vagas atuais nem compra outra consulta."
+        + " As vagas não foram consultadas novamente."
     )
 
 
@@ -176,23 +201,15 @@ def bilheteria_descarta_todas(
 def resposta_consultas(consultas: list[dict[str, Any]], pedido: str) -> str:
     pessoas, limite = restricoes(pedido)
     consultas = filtrar_consultas(consultas, pedido)
-    linhas = []
+    linhas: list[str] = []
+    trajetos_utilizados: list[dict[str, Any]] = []
     mobilidades = [c["dados_recebidos"] for c in consultas if c["servico"] == "mobilidade"]
     exigir_chegada = precisa_chegada(pedido) or bool(mobilidades)
     for consulta in consultas:
         dados = consulta["dados_recebidos"]
         servico = consulta["servico"]
         if servico == "mobilidade":
-            meio = {"onibus": "ônibus", "a_pe": "a pé"}.get(dados["meio"], dados["meio"])
-            linhas.append(
-                f"Trajeto de {meio}: {dados['origem']} → {dados['destino']}. "
-                f"Duração: {dados['duracao_minutos']} minutos. "
-                f"Chegada estimada: {dados['chegada_estimada']}."
-            )
             continue
-        linhas.append(
-            f"{'Bilheteria' if servico == 'bilheteria' else 'Agenda'} para {dados['data']}:"
-        )
         if not dados.get("sessoes"):
             linhas.append(
                 "Não há programação cadastrada para essa data. "
@@ -221,63 +238,104 @@ def resposta_consultas(consultas: list[dict[str, Any]], pedido: str) -> str:
                     avaliacao["viavel"] = not avaliacao["motivos"]
                 avaliacao["atividade"] = sessao["atividade"]
                 avaliacao["atracao_id"] = sessao["atracao_id"]
+                avaliacao["trajeto"] = trajetos[0] if len(trajetos) == 1 else None
                 avaliacoes.append(avaliacao)
             for a in avaliacoes:
-                detalhe = "; ".join(a["motivos"]) or (
-                    "vagas e preço atendem aos limites informados"
-                    if limite is not None
-                    else "vagas suficientes; limite em reais não informado"
+                a["descricao"] = (
+                    f"{hora_legivel(a['horario'])} — {nome_atividade(a['atividade'])} "
+                    f"({nome_local(a['atracao_id'])}), {brl(a['preco'])} por pessoa "
+                    f"e {brl(a['total'])} para {pessoas} pessoas"
                 )
-                margem = (
-                    ""
-                    if a["margem"] is None or a["margem"] < 0
-                    else f"; {descrever_margem(a['margem'])}"
-                )
-                linhas.append(
-                    f"- {a['horario']} — {a['atividade']} ({a['atracao_id']}): {a['vagas']} vagas informadas; {brl(a['preco'])} por pessoa; "
-                    f"total para {pessoas}: {brl(a['total'])}. {detalhe}{margem}."
-                )
-            viaveis = [
-                f"{a['horario']} — {a['atividade'].removesuffix(' — demonstração fictícia')} "
-                f"({a['atracao_id'].replace('-', ' ').title()}), "
-                f"{brl(a['preco'])} por pessoa e {brl(a['total'])} para {pessoas}"
-                for a in avaliacoes
-                if a["viavel"]
-            ]
+            viaveis = sorted((a for a in avaliacoes if a["viavel"]), key=lambda a: a["horario"])
             if viaveis:
-                criterio = (
-                    "vagas, orçamento e chegada"
-                    if exigir_chegada
-                    else ("vagas e orçamento" if limite is not None else "vagas para o grupo")
+                escolhida = viaveis[0]
+                justificativa = (
+                    f"Há vagas para as **{pessoas} pessoas**, e os ingressos custam "
+                    f"**{brl(escolhida['preco'])} por pessoa — "
+                    f"{brl(escolhida['total'])} no total**"
                 )
-                linhas.insert(0, f"Sessões que atendem a {criterio}: " + "; ".join(viaveis) + ".")
-                if not exigir_chegada:
+                if limite is not None:
+                    justificativa += f", dentro do orçamento de **{brl(limite)}**"
+                justificativa += "."
+                linhas.append(
+                    f"Recomendo a sessão das **{hora_legivel(escolhida['horario'])} "
+                    f"de {nome_atividade(escolhida['atividade'])}**, no "
+                    f"**{nome_local(escolhida['atracao_id'])}**, "
+                    f"em **{data_legivel(dados['data'])}**.\n\n{justificativa}"
+                )
+                if trajeto := escolhida["trajeto"]:
+                    trajetos_utilizados.append(trajeto)
+                    saida = datetime.fromisoformat(trajeto["saida"]).astimezone(FUSO)
+                    chegada = datetime.fromisoformat(trajeto["chegada_estimada"]).astimezone(FUSO)
+                    meio = {"onibus": "de ônibus", "a_pe": "a pé"}.get(
+                        trajeto["meio"], f"de {trajeto['meio']}"
+                    )
                     linhas.append(
-                        "A conclusão considera vagas e os preços informados; deslocamento não foi avaliado."
+                        f"Saindo às **{hora_legivel(saida.strftime('%H:%M'))} {meio}**, "
+                        f"vocês chegam por volta das **{hora_legivel(chegada.strftime('%H:%M'))} "
+                        f"de {chegada:%d/%m/%Y}**, "
+                        f"com **{duracao_legivel(escolhida['margem'])} de antecedência**."
+                    )
+                if len(viaveis) > 1:
+                    linhas.append(
+                        "Também atendem ao pedido: "
+                        + "; ".join(a["descricao"] for a in viaveis[1:])
+                        + "."
                     )
             elif all(a["motivos"] for a in avaliacoes):
-                linhas.append(
-                    "Nenhuma sessão atende a todas as restrições informadas. Não recomendo uma sessão para o grupo nessas condições."
-                )
+                linhas.append("**Nenhuma das sessões consultadas atende ao pedido.**")
             else:
                 linhas.append(
-                    "Não é possível confirmar a chegada às sessões sem o trajeto necessário. "
-                    "Vagas e preços acima não comprovam a viabilidade do deslocamento."
+                    "**Ainda não consigo recomendar uma sessão**, porque não foi possível "
+                    "confirmar a chegada. Falta verificar o trajeto para concluir."
+                )
+            for a in avaliacoes:
+                if a["motivos"]:
+                    motivos = []
+                    if a["vagas"] < pessoas:
+                        motivos.append("não há vagas para todo o grupo")
+                    if limite is not None and a["total"] > limite:
+                        motivos.append(
+                            f"o total ultrapassa o orçamento em **{brl(a['total'] - limite)}**"
+                        )
+                    if a["margem"] is not None and a["margem"] < 0:
+                        motivos.append(
+                            f"vocês chegariam **{duracao_legivel(-a['margem'])} após o início**"
+                        )
+                    linhas.append(
+                        f"A sessão das **{hora_legivel(a['horario'])}** "
+                        f"({nome_local(a['atracao_id'])}) foi descartada porque "
+                        + "; ".join(motivos)
+                        + "."
+                    )
+                elif not viaveis:
+                    linhas.append(f"- {a['descricao']}; {a['vagas']} vagas informadas.")
+            if all(a["motivos"] for a in avaliacoes):
+                linhas.append(
+                    "Por isso, não recomendo nenhuma dessas opções nas condições informadas."
                 )
             continue
+        linhas.append(f"Para **{data_legivel(dados['data'])}**, encontrei estas opções:")
         for sessao in dados.get("sessoes", []):
             atividade = (
-                f"{sessao['atividade']} ({sessao['atracao_id']}); "
-                f"{sessao['duracao_minutos']} minutos; "
+                f"{nome_atividade(sessao['atividade'])} ({nome_local(sessao['atracao_id'])}); "
             )
             if servico == "agenda":
                 linhas.append(
-                    f"- {sessao['horario'][:5]}: {atividade}{brl(Decimal(str(sessao['preco_referencia_brl'])))} de referência; não confirma vagas nem preço final."
+                    f"- **{hora_legivel(sessao['horario'])} — {atividade.rstrip('; ')}:** "
+                    f"{brl(Decimal(str(sessao['preco_referencia_brl'])))} por pessoa."
                 )
             else:
                 linhas.append(
-                    f"- {sessao['horario'][:5]}: {atividade}{sessao['vagas_disponiveis']} vagas informadas; {brl(Decimal(str(sessao['preco_final_brl'])))} por pessoa."
+                    f"- **{hora_legivel(sessao['horario'])}:** {atividade}"
+                    f"{sessao['vagas_disponiveis']} vagas informadas; "
+                    f"{brl(Decimal(str(sessao['preco_final_brl'])))} por pessoa."
                 )
+        if servico == "agenda":
+            linhas.append(
+                "Esses preços são de referência; as vagas e o preço final ainda precisam ser confirmados."
+            )
+    linhas.extend(texto_trajeto(m) for m in mobilidades if m not in trajetos_utilizados)
     return "\n\n".join(linhas)
 
 
@@ -294,32 +352,31 @@ def finalizar_relato(
     if resultado.get("limitacao_orcamento") and not (recusas and estado["reservado_unidades"]):
         return
     linhas = []
+    comparacao = None
     if consultas:
-        linhas.append(comparar_agendas(consultas, pedido) or resposta_consultas(consultas, pedido))
-        if recusas:
+        comparacao = comparar_agendas(consultas, pedido)
+        linhas.append(comparacao or resposta_consultas(consultas, pedido))
+        if recusas and not estado["reservado_unidades"]:
             linhas.extend(dict.fromkeys(recusas))
     elif explicacao := explicar_contexto(pedido):
         linhas.append(explicacao)
     elif comparacoes:
         linhas.extend(comparacoes)
-    elif recusas:
+    elif recusas and not estado["reservado_unidades"]:
         linhas.extend(dict.fromkeys(recusas))
-    elif any(p in mensagem_atual(pedido).casefold() for p in ("orçamento", "orcamento", "teto")):
-        linhas.append("Orçamento deste pedido (USDC de teste):")
-        for campo, nome in (("teto_unidades", "Teto"), ("disponivel_unidades", "Disponível")):
-            linhas.append(f"{nome}: {Decimal(estado[campo]) / 1_000_000:.6f}.")
-        linhas.append("O teto é fixo durante a execução; autorizações pelo chat não o aumentam.")
     if estado["reservado_unidades"]:
         linhas.append(
-            "Há pagamento sem confirmação e reserva pendente. Não repita a compra automaticamente; é necessário verificar a liquidação."
+            "A consulta está em revisão. Confira o painel antes de tentar novamente. "
+            "Não repita a compra antes dessa revisão."
         )
     if not linhas:
         return
-    linhas.append(
-        f"Gasto confirmado: {Decimal(estado['gasto_confirmado_unidades']) / 1_000_000:.6f} USDC de teste. "
-        f"Reserva pendente: {Decimal(estado['reservado_unidades']) / 1_000_000:.6f} USDC de teste."
-    )
-    linhas.append(
-        "Programação, preços, vagas e trajetos são simulados. Consultas não reservam ingressos. Reutilizar uma consulta nesta tarefa não gera outra cobrança."
-    )
+    servicos = {c["servico"] for c in consultas}
+    if not comparacao:
+        if servicos == {"mobilidade"}:
+            linhas.append("*Estimativa simulada.*")
+        elif servicos == {"agenda"}:
+            linhas.append("*Programação simulada.*")
+        elif consultas:
+            linhas.append("*Informações simuladas. A consulta não reserva ingressos.*")
     resultado["resposta"] = "\n\n".join(linhas)

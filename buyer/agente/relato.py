@@ -1,7 +1,9 @@
-"""Relato financeiro baseado no estado do backend quando há bloqueios."""
+"""Explica ao viajante os limites das consultas concluídas."""
 
 from decimal import Decimal, InvalidOperation
 from typing import Any
+
+from buyer.agente.apresentacao import data_legivel, hora_legivel
 
 
 def aplicar_restricoes(
@@ -13,30 +15,21 @@ def aplicar_restricoes(
     if not bloqueios:
         return
     estado = resultado["orcamento"]
-    teto = Decimal(estado["teto_unidades"]) / 1_000_000
-    gasto = Decimal(estado["gasto_confirmado_unidades"]) / 1_000_000
-    reserva = Decimal(estado["reservado_unidades"]) / 1_000_000
     if estado["teto_unidades"] == 0:
         linhas = [
-            "As compras estão desativadas pelo teto zero configurado para esta tarefa.",
-            "Adicionar tokens à carteira não altera o teto desta tarefa.",
+            "**Ainda não consigo concluir seu pedido**, porque as compras estão desativadas "
+            "e não foi possível consultar os dados necessários.",
         ]
     else:
         linhas = [
-            f"O teto de consultas desta tarefa é {teto:.6f} USDC de teste.",
-            "A consulta adicional foi bloqueada pelo teto configurado.",
+            "**Ainda não consigo concluir seu pedido**, porque o limite de consultas foi atingido.",
         ]
-    linhas.extend(
-        [
-            "O teto permanece fixo durante a execução. Autorizações pelo chat não o aumentam.",
-            f"Gasto confirmado: {gasto:.6f} USDC de teste. Reserva pendente: {reserva:.6f} USDC de teste.",
-        ]
-    )
     for consulta in consultas:
         if consulta["servico"] != "bilheteria":
             continue
         dados = consulta["dados_recebidos"]
-        linhas.append(f"Bilheteria consultada para {dados.get('data', 'a data solicitada')}:")
+        dia = data_legivel(dados["data"]) if dados.get("data") else "a data solicitada"
+        linhas.append(f"O que consegui confirmar para {dia}:")
         for sessao in dados.get("sessoes", []):
             try:
                 preco = Decimal(str(sessao["preco_final_brl"]))
@@ -47,17 +40,17 @@ def aplicar_restricoes(
             except (KeyError, ValueError, InvalidOperation):
                 continue
             valor = format(preco, ".2f").replace(".", ",")
-            linhas.append(f"- Sessão {horario}: {vagas} vagas informadas; R$ {valor} por pessoa.")
+            linhas.append(
+                f"- **{hora_legivel(horario)}:** {vagas} vagas informadas; R$ {valor} por pessoa."
+            )
     servicos = {b["servico"] for b in bloqueios}
     if "bilheteria" in servicos:
-        linhas.append("A consulta bloqueada de bilheteria não confirmou vagas nem preços finais.")
+        linhas.append("Não foi possível confirmar as vagas nem os preços finais dos ingressos.")
     if "mobilidade" in servicos:
         linhas.append(
-            "A consulta de mobilidade foi bloqueada. Sem esse trajeto, não é possível "
-            "confirmar a duração nem a chegada estimada do deslocamento solicitado."
+            "Falta verificar o trajeto. Sem ele, não é possível confirmar a chegada "
+            "e recomendar uma sessão."
         )
-    linhas.append(
-        "Programação, preços, vagas e trajetos são simulados. Consultas não reservam ingressos."
-    )
+    linhas.append("*Informações simuladas. A consulta não reserva ingressos.*")
     resultado["resposta"] = "\n\n".join(linhas)
     resultado["limitacao_orcamento"] = True

@@ -32,6 +32,7 @@ O backend reserva o valor **antes de assinar** e confirma o gasto somente após
 verificar a transferência. Rede, ativo, destinatário, preço e orçamento são
 validados; a chave privada permanece no KMS. Pagamentos incertos mantêm a reserva
 e não são repetidos automaticamente. [Detalhes da arquitetura](docs/arquitetura.md).
+O seller usa o facilitador PayAI para verificar e liquidar os pagamentos x402.
 
 ## Abrir a aplicação
 
