@@ -99,9 +99,7 @@ def test_falha_aparece_no_relato_e_impede_novas_assinaturas(falha_transporte: bo
     finalizar_relato(resultado, "Qual sessão cabe no orçamento de R$150?", [], recusas)
     assert "mensagem privada" not in resultado["resposta"]
     assert "Orçamento deste pedido" not in resultado["resposta"]
-    assert "reserva pendente" in resultado["resposta"]
-    assert (
-        "Falha de comunicação" in resultado["resposta"]
-        if falha_transporte
-        else ("invalid_exact_evm_transaction_failed" in resultado["resposta"])
-    )
+    assert "A consulta está em revisão" in resultado["resposta"]
+    assert "Não repita a compra" in resultado["resposta"]
+    assert "invalid_exact_evm_transaction_failed" not in resultado["resposta"]
+    assert resultado["orcamento"] == orcamento.estado()

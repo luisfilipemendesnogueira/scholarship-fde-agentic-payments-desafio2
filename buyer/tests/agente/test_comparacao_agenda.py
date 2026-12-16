@@ -34,9 +34,10 @@ def test_conclusao_compara_as_datas_filtra_interesse_e_preserva_gasto() -> None:
     finalizar_relato(resultado, PEDIDO, [])
     texto = resultado["resposta"]
     assert texto.startswith(
-        "Pelo preço de referência, cabe no limite informado: Apresentação musical acústica em 2026-12-23"
+        "Pelo preço de referência, a opção que atende ao seu pedido é **Apresentação musical acústica**"
     )
-    assert "18:30 ou 20:00" in texto
+    assert "18h30 ou 20h" in texto
+    assert "23/12/2026" in texto
     assert "R$ 25,00" in texto
     assert "R$ 45,00" in texto
     assert "R$ 15,00 acima" in texto
@@ -45,14 +46,15 @@ def test_conclusao_compara_as_datas_filtra_interesse_e_preserva_gasto() -> None:
     assert "Oficina" not in texto
     assert "vagas garantidas" not in texto
     assert "não confirmam preço final nem vagas" in texto
-    assert "Gasto confirmado: 0.020000" in texto
+    assert "Gasto confirmado" not in texto
+    assert resultado["orcamento"]["gasto_confirmado_unidades"] == 20000
 
 
 def test_nao_inventa_opcao_ou_sessao_de_data_nao_consultada() -> None:
     texto = comparar_agendas(agendas(21), PEDIDO)
     assert texto is not None
     assert texto.startswith("Nenhuma opção musical nas agendas consultadas cabe")
-    assert "2026-12-23" not in texto
+    assert "23/12/2026" not in texto
     assert "acústica" not in texto
 
 

@@ -84,7 +84,7 @@ def test_executor_real_com_modelo_e_transportes_simulados(
     )
     assert resultado["status"] == "concluida"
     if inviavel:
-        assert "Nenhuma sessão atende" in resultado["resposta"]
+        assert "Nenhuma das sessões consultadas atende" in resultado["resposta"]
         assert "Recomendo 16h30" not in resultado["resposta"]
     assert orcamento.estado()["gasto_confirmado_unidades"] == gasto
     assert orcamento.estado()["reservado_unidades"] == 0

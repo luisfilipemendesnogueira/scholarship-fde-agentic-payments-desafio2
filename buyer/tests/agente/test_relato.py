@@ -20,12 +20,13 @@ def test_bloqueio_nao_pode_virar_autorizacao_ou_falta_de_saldo(teto: int, gasto:
     texto = resultado["resposta"]
     assert "Você autoriza" not in texto
     assert "Vou usar o crédito" not in texto
-    assert "Autorizações pelo chat não o aumentam" in texto
+    assert "Gasto confirmado" not in texto
+    assert "USDC" not in texto
     assert "não é possível confirmar" in texto
     assert resultado["limitacao_orcamento"] is True
     if teto == 0:
         assert "compras estão desativadas" in texto
-        assert "Adicionar tokens à carteira não altera" in texto
+        assert resultado["orcamento"]["teto_unidades"] == 0
 
 
 def test_catalogo_gratuito_preserva_resposta_mesmo_com_teto_zero() -> None:
@@ -56,6 +57,6 @@ def test_relato_de_bilheteria_usa_somente_consulta_confirmada() -> None:
         }
     ]
     aplicar_restricoes(resultado, [{"servico": "mobilidade"}], consultas)
-    assert "16:30: 8 vagas informadas; R$ 32,00 por pessoa" in resultado["resposta"]
-    assert "não reservam ingressos" in resultado["resposta"]
+    assert "**16h30:** 8 vagas informadas; R$ 32,00 por pessoa" in resultado["resposta"]
+    assert "não reserva ingressos" in resultado["resposta"]
     assert resultado["consultas_confirmadas"] == consultas

@@ -26,7 +26,7 @@ def configurar_pagamentos(
 
     cliente = facilitador
     if cliente is None:
-        cliente = HTTPFacilitatorClient(FacilitatorConfig(url="https://x402.org/facilitator"))
+        cliente = HTTPFacilitatorClient(FacilitatorConfig(url="https://facilitator.payai.network"))
 
     servidor = x402ResourceServer(cliente)
     register_exact_evm_server(servidor, networks=REDE)

@@ -45,10 +45,10 @@ def test_final_nao_preserva_recomendacao_inviavel_do_modelo(grupo: int, limite: 
     )
     finalizar_relato(resultado, f"Somos {grupo} pessoas, limite R$ {limite}.", [])
     texto = resultado["resposta"]
-    assert "Nenhuma sessão atende" in texto
+    assert "Nenhuma das sessões consultadas atende" in texto
     assert "Sessão recomendada" not in texto
-    assert "15 minutos de atraso" in texto
-    assert "105 minutos de antecedência" in texto
+    assert "15 minutos após o início" in texto
+    assert "não recomendo" in texto
 
 
 def base(consultas: list[dict[str, Any]]) -> dict[str, Any]:
@@ -74,9 +74,9 @@ def test_reutilizacao_nao_duplica_gasto_no_texto() -> None:
         ]
     )
     finalizar_relato(resultado, "Repita a mesma agenda duas vezes", [])
-    assert "Gasto confirmado: 0.010000" in resultado["resposta"]
+    assert "Gasto confirmado" not in resultado["resposta"]
     assert "0,02" not in resultado["resposta"]
-    assert "não gera outra cobrança" in resultado["resposta"]
+    assert resultado["orcamento"]["gasto_confirmado_unidades"] == 10000
 
 
 def test_utc_e_preservado_e_offset_trocado_e_recusado() -> None:
@@ -111,7 +111,7 @@ def test_reserva_pendente_nao_e_apagada_ou_chamada_de_gasto() -> None:
     resultado = base([])
     resultado["orcamento"]["reservado_unidades"] = 20000
     finalizar_relato(resultado, "trajeto", [])
-    assert "reserva pendente" in resultado["resposta"]
+    assert "A consulta está em revisão" in resultado["resposta"]
     assert "Não repita" in resultado["resposta"]
     assert resultado["orcamento"]["reservado_unidades"] == 20000
 
@@ -169,7 +169,7 @@ def test_relato_sem_programacao_nao_inventa_eventos_nem_fechamento(servico: str)
     finalizar_relato(resultado, "Somos oito pessoas, limite R$ 200.", [])
     assert "Não há programação cadastrada" in resultado["resposta"]
     assert "Isso não significa que os locais estejam fechados" in resultado["resposta"]
-    assert "Nenhuma sessão atende" not in resultado["resposta"]
+    assert "Nenhuma das sessões consultadas atende" not in resultado["resposta"]
 
 
 def test_chegada_a_um_local_nao_confirma_chegada_aos_demais() -> None:
@@ -189,7 +189,7 @@ def test_chegada_a_um_local_nao_confirma_chegada_aos_demais() -> None:
         "Somos quatro pessoas, limite R$ 200.",
     )
     recomendacoes = next(
-        linha for linha in texto.splitlines() if linha.startswith("Sessões que atendem")
+        linha for linha in texto.splitlines() if linha.startswith("Recomendo a sessão")
     )
     assert "Centro Cultural Usiminas" in recomendacoes
     assert "Usipa" not in recomendacoes
@@ -247,12 +247,14 @@ def test_recomenda_sessao_pedida_sem_exigir_deslocamento_opcional(
     resultado = base([consulta])
     finalizar_relato(resultado, pedido, [])
     texto = resultado["resposta"]
-    assert texto.startswith("Sessões que atendem")
+    assert texto.startswith("Recomendo a sessão")
     conclusao = texto.splitlines()[0]
-    assert hora in conclusao and total in conclusao
+    from buyer.agente.apresentacao import hora_legivel
+
+    assert hora_legivel(hora) in conclusao and total in texto
     assert "chegada" not in conclusao
-    assert "Não é possível confirmar" not in texto
-    assert "deslocamento não foi avaliado" in texto
+    assert "Ainda não consigo" not in texto
+    assert "Chegada estimada" not in texto
     outros = {"centro-cultural-usiminas", "centro-cultural-aperam", "usipa"} - {local}
     assert not any(outro in texto for outro in outros)
     assert consulta == original
@@ -270,8 +272,8 @@ def test_nao_confirma_chegada_quando_deslocamento_solicitado_nao_foi_consultado(
         "Somos quatro pessoas, limite R$150. Sairemos do Parque das Cachoeiras para chegar ao Centro Cultural Usiminas. Confira deslocamento de carro e vagas.",
         [],
     )
-    assert "Não é possível confirmar a chegada" in resultado["resposta"]
-    assert "Sessões que atendem" not in resultado["resposta"]
+    assert "não foi possível confirmar a chegada" in resultado["resposta"]
+    assert "Recomendo a sessão" not in resultado["resposta"]
 
 
 def test_escopo_do_pedido_atual_nao_herda_o_local_da_resposta_anterior() -> None:
@@ -286,3 +288,103 @@ def test_escopo_do_pedido_atual_nao_herda_o_local_da_resposta_anterior() -> None
         "Viajante: Quero Centro Cultural Usiminas.\nAgente: Centro Cultural Aperam.\n\nPedido atual do viajante:\nAgora quero visitar o zoológico da Usipa.",
     )
     assert {s["atracao_id"] for s in filtradas[0]["dados_recebidos"]["sessoes"]} == {"usipa"}
+
+
+def test_resposta_para_cliente_recomenda_e_justifica_sem_alterar_registros() -> None:
+    from copy import deepcopy
+
+    consultas = [
+        {
+            "servico": "bilheteria",
+            "dados_recebidos": consultar_bilheteria(date(2026, 12, 20)).model_dump(mode="json"),
+        },
+        {
+            "servico": "mobilidade",
+            "dados_recebidos": consultar_trajeto(
+                "parque-das-cachoeiras",
+                "centro-cultural-usiminas",
+                datetime.fromisoformat("2026-12-20T14:00:00-03:00"),
+            ).model_dump(mode="json"),
+        },
+    ]
+    resultado = base(consultas)
+    resultado["comprovantes"] = {"transacao": "comprovante-preservado"}
+    original = deepcopy(resultado)
+    finalizar_relato(
+        resultado,
+        "Somos quatro pessoas, limite R$150. Sairemos do Parque das Cachoeiras às 14h "
+        "de carro para o espetáculo do Centro Cultural Usiminas no dia 2026-12-20.",
+        [],
+    )
+    texto = resultado["resposta"]
+    recomendacao = texto.splitlines()[0]
+    assert recomendacao.startswith("Recomendo")
+    assert "16h30" in recomendacao and "14h30" not in recomendacao
+    assert "R$ 128,00 no total" in texto
+    assert "4 pessoas" in texto and "R$ 150,00" in texto
+    assert "15 minutos após o início" in texto and "1h45 de antecedência" in texto
+    assert "14h45 de 20/12/2026" in texto
+    for tecnico in (
+        "USDC",
+        "Gasto confirmado",
+        "Reserva pendente",
+        "2026-12-20T",
+        "centro-cultural",
+    ):
+        assert tecnico not in texto
+    assert len(texto.split()) < 150
+    assert {k: v for k, v in resultado.items() if k != "resposta"} == {
+        k: v for k, v in original.items() if k != "resposta"
+    }
+
+
+def test_trajeto_apresenta_mudanca_de_dia_e_contexto_preserva_a_chegada() -> None:
+    mobilidade = consultar_trajeto(
+        "parque-das-cachoeiras",
+        "centro-cultural-usiminas",
+        datetime.fromisoformat("2026-12-14T23:30:00-03:00"),
+        "bicicleta",
+    ).model_dump(mode="json")
+    resultado = base([{"servico": "mobilidade", "dados_recebidos": mobilidade}])
+    finalizar_relato(resultado, "Quanto tempo leva de bicicleta?", [])
+    texto = resultado["resposta"]
+    assert "1h05" in texto
+    assert "0h35 de 15/12/2026" in texto
+    assert "parque-das-cachoeiras" not in texto
+    contexto = (
+        "Viajante: No dia 2026-12-14, iremos ao espetáculo.\nAgente: "
+        + texto
+        + "\n\nPedido atual do viajante:\nPor que descartou a sessão das 16h30?"
+    )
+    explicacao = base([])
+    finalizar_relato(explicacao, contexto, [])
+    assert "485 minutos de atraso" in explicacao["resposta"]
+
+
+def test_esclarecimento_nao_vira_relatorio_de_orcamento() -> None:
+    resultado = base([])
+    resultado["resposta"] = (
+        "Para verificar a chegada, preciso saber: vocês vão de carro, ônibus, bicicleta ou a pé?"
+    )
+    original = resultado["resposta"]
+    finalizar_relato(resultado, "Somos quatro pessoas e temos orçamento de R$150. Qual sessão?", [])
+    assert resultado["resposta"] == original
+
+
+def test_agenda_padronizada_distingue_referencia_de_preco_final() -> None:
+    resultado = base(
+        [
+            {
+                "servico": "agenda",
+                "dados_recebidos": consultar_agenda(date(2026, 12, 14)).model_dump(mode="json"),
+            }
+        ]
+    )
+    finalizar_relato(resultado, "Programação do Centro Cultural Usiminas em 14/12/2026", [])
+    texto = resultado["resposta"]
+    assert texto.startswith("Para **14/12/2026**")
+    assert "14h30" in texto and "16h30" in texto
+    assert "R$ 30,00 por pessoa" in texto
+    assert "referência" in texto and "ainda precisam ser confirmados" in texto
+    assert texto.endswith("*Programação simulada.*")
+    assert "Gasto confirmado" not in texto and "USDC" not in texto

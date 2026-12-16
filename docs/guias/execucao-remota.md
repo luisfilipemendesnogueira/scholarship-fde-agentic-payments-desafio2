@@ -72,6 +72,41 @@ A alteração exige regenerar o pacote e publicar manualmente a stack de execuç
 Respostas já persistidas não são reescritas. Os testes são locais, com dados
 simulados; não são nova evidência de compras ou inferências reais.
 
+## Respostas ao viajante
+
+As respostas são organizadas por tipo de consulta, usando somente os resultados
+confirmados e os cálculos do backend:
+
+- Sessão: "Recomendo a sessão das [hora] de [atividade], no [local], em [data]."
+  Depois informa vagas para o grupo, preço por pessoa e total em reais, orçamento,
+  chegada e o motivo de descartar uma alternativa relevante. Havendo mais de uma
+  opção viável, a primeira por horário aparece como recomendação e as demais
+  como alternativas. Não repete um relatório completo do trajeto já usado na decisão.
+- Trajeto: duração em minutos ou horas, locais, saída e chegada com data explícita
+  no fuso local. Termina com "Estimativa simulada."
+- Programação: "Para [data], encontrei estas opções", com lista de horários,
+  atividades e preços e a distinção de preços de referência.
+- Comparação: destaca a opção que atende ao pedido, seu preço e o limite, seguida
+  da diferença principal em relação à alternativa. Não confirma vagas nem preço final.
+- Nenhuma opção: "Nenhuma das sessões consultadas atende ao pedido", seguida
+  dos impedimentos e da conclusão de não recomendar essas opções.
+- Consulta incompleta: "Ainda não consigo [conclusão], porque não foi possível
+  confirmar [informação]", seguida do que foi confirmado e do que falta verificar.
+  Pagamento incerto usa "A consulta está em revisão. Confira o painel antes de
+  tentar novamente", sem códigos nem valores financeiros na narrativa.
+- Esclarecimento: "Para verificar [objetivo], preciso saber: [pergunta direta]."
+  A presença de orçamento de ingressos no pedido não substitui essa pergunta
+  por um relatório financeiro.
+
+Datas são exibidas como `20/12/2026` e horários como `16h30`, com destaques em
+Markdown para decisão, locais e valores. Não há timestamps ISO ou identificadores
+internos. Gastos em USDC, reservas financeiras, comprovantes e orçamento continuam
+nos campos estruturados usados pelo painel; não são repetidos na narrativa.
+Pagamentos pendentes mantêm uma orientação breve para revisão antes de repetir
+a compra. A formatação não muda consultas, assinatura, liquidação ou orçamento.
+Respostas históricas permanecem como foram registradas. Para aplicar o novo
+formato a pedidos novos, empacotar, sintetizar e publicar a stack de execução.
+
 ## Consulta de saldo
 
 `GET /buyer/carteira` usa o mesmo autorizador JWT e a Lambda da API de tarefas.
@@ -174,6 +209,25 @@ tem código igual, mas não comprova a causa desta execução. A reserva permane
 
 Não há reconciliação automática de pagamentos incertos, retomada do agente ou
 republicação automática de tarefas sem mensagem. É necessária revisão operacional.
+
+### Facilitador de pagamentos
+
+O seller usa `https://facilitator.payai.network`, mantendo x402 v2, esquema
+`exact`, Base Sepolia e o mesmo contrato USDC e destinatário. A configuração fica
+em `seller/pagamentos.py`; não vem do chat nem do frontend. Não há troca automática
+de facilitador nem reenvio após uma falha de liquidação.
+
+Em 16/12/2026, uma compra de mobilidade pelo CLI reproduziu a falha do facilitador
+anterior (`https://x402.org/facilitator`), embora a simulação `eth_call` do USDC
+aceitasse a autorização. Uma consulta distinta de agenda, com seller local e
+PayAI, retornou HTTP 200 e teve a transferência confirmada pelo recibo. Veja os
+[registros e limites do diagnóstico](../evidencias/incidentes/ac0cc4ca/README.md).
+Isso não determina a causa interna da falha do facilitador anterior nem reconcilia
+as reservas antigas.
+
+Para aplicar a troca ao seller AWS, regenerar o pacote, executar o synth e fazer
+o deploy manual da stack de execução. Reiniciar o Compose não atualiza o seller
+remoto. Resultados já persistidos continuam sendo evidências históricas.
 
 ## Empacotamento e CI
 
