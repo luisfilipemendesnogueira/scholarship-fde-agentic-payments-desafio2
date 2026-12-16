@@ -1,0 +1,15 @@
+EVIDENCIA 09 - OFERTA REMOTA AGENDA
+UTC: 2026-12-16T00:03:50.145281+00:00
+
+$ curl -sS -i --max-time 40 'https://iesmv4v8hj.execute-api.us-east-1.amazonaws.com/agenda/cotacoes?data=2026-12-14'
+HTTP/2 402
+date: Wed, 16 Dec 2026 00:03:52 GMT
+content-type: application/json
+content-length: 28
+payment-required: eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9pZXNtdjR2OGhqLmV4ZWN1dGUtYXBpLnVzLWVhc3QtMS5hbWF6b25hd3MuY29tL2FnZW5kYS9jb3RhY29lcz9kYXRhPTIwMjYtMTItMTQiLCJkZXNjcmlwdGlvbiI6IlNlc3PDtWVzIHNpbXVsYWRhcyBkbyBlc3BldMOhY3VsbyBkZSBkZW1vbnN0cmHDp8OjbyBkbyBDZW50cm8gQ3VsdHVyYWwgVXNpbWluYXMgcG9yIGRhdGEsIGNvbSBwcmXDp29zIGRlIHJlZmVyw6puY2lhLiBOw6NvIGNvbmZpcm1hIHZhZ2FzIGF0dWFpcy4iLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMyIiwiYXNzZXQiOiIweDAzNkNiRDUzODQyYzU0MjY2MzRlNzkyOTU0MWVDMjMxOGYzZENGN2UiLCJhbW91bnQiOiIxMDAwMCIsInBheVRvIjoiMHgyNjUwOWE3OUI4NDcwQjA1ODQ4RGFBZjUwNmY2OTViMDRGMzlCMGRkIiwibWF4VGltZW91dFNlY29uZHMiOjMwMCwiZXh0cmEiOnsibmFtZSI6IlVTREMiLCJ2ZXJzaW9uIjoiMiJ9fV19
+cache-control: no-store
+apigw-requestid: Ic5IVikvoAMEJoQ=
+
+{"error":"Payment required"}
+
+Consulta sem assinatura. Nenhum pagamento enviado.

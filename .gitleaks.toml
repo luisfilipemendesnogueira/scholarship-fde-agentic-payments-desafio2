@@ -1,0 +1,18 @@
+[extend]
+useDefault = true
+
+# IDs publicos de correlacao HTTP, preservados nas evidencias; nao autenticam chamadas.
+# Excecao somente para a regra generica, os arquivos e os valores exatos abaixo.
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "IDs publicos do API Gateway nas capturas de 15/12/2026"
+condition = "AND"
+regexTarget = "secret"
+paths = [
+  '''^docs/evidencias/capturas/2026-12-15/(01-terminal-local|09-agenda|09-bilheteria|10-post-sem-token)\.(txt|json)$''',
+]
+regexes = [
+  '''^(Ic5TzhooIAMEcCw=|Ic5AShWAoAMEbHQ=|Ic5IVikvoAMEJoQ=|Ic5IthsWoAMEcCw=)$''',
+]

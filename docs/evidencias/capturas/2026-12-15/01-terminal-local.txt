@@ -1,0 +1,23 @@
+EVIDENCIA 01 - FRONTEND LOCAL, BACKEND AWS
+
+$ date -u +%Y-%m-%d\ %H:%M:%S\ UTC
+2026-12-16 00:05:02 UTC
+
+$ docker compose ps --all --format table\ \{\{.Service\}\}\\t\{\{.State\}\}\\t\{\{.Status\}\}\\t\{\{.Ports\}\}
+SERVICE    STATE     STATUS                      PORTS
+frontend   running   Up 35 minutes (healthy)     127.0.0.1:5173->8080/tcp
+seller     exited    Exited (0) 22 minutes ago
+
+$ curl -sS --max-time 15 -o /dev/null -w Frontend\ local:\ HTTP\ %\{http_code\}\\n http://localhost:5173/
+Frontend local: HTTP 200
+
+$ curl -sS --max-time 30 -i https://iesmv4v8hj.execute-api.us-east-1.amazonaws.com/health
+HTTP/2 200
+date: Wed, 16 Dec 2026 00:05:05 GMT
+content-type: application/json
+content-length: 15
+apigw-requestid: Ic5TzhooIAMEcCw=
+
+{"status":"ok"}
+
+Verificacao concluida.

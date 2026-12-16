@@ -1,0 +1,23 @@
+{
+  "capturado_em": "2026-12-16T00:03:19.580915+00:00",
+  "pedido": "EVIDENCIA-SEM-TOKEN-fb07f632-e9a4-4cab-87f7-783f74deb001",
+  "http_status": 401,
+  "api_gateway_request_id": "Ic5AShWAoAMEbHQ=",
+  "rota": "POST /buyer/tarefas",
+  "autenticacao": "JWT",
+  "itens_antes": 0,
+  "itens_depois": 0,
+  "logs": [
+    {
+      "grupo": "/aws/lambda/luis-filipe-mendes-nogueira-desafio2-tarefas-api",
+      "inicios_encontrados": 0
+    },
+    {
+      "grupo": "/aws/lambda/luis-filipe-mendes-nogueira-desafio2-worker",
+      "inicios_encontrados": 0
+    }
+  ],
+  "janela_inicio": "2026-12-16T00:02:58.795466+00:00",
+  "janela_fim": "2026-12-16T00:03:19.580915+00:00",
+  "limite": "Logs sao complementares e sujeitos a atraso de propagacao; ausencia de eventos isoladamente nao prova ausencia de execucao."
+}

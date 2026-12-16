@@ -1,0 +1,30 @@
+Você
+
+Para 2026-12-20, quero somente os horários anunciados e preço de referência do espetáculo do Centro Cultural Usiminas. Não preciso de vagas, preço final ou trajeto.
+
+Agente de viagens
+
+Ótimo! Aqui estão os horários anunciados e preço de referência do espetáculo do Centro Cultural Usiminas para 2026-12-20:
+
+Horário	Atividade	Duração	Preço de Referência
+14:30	Espetáculo infantil — demonstração	90 min	R$ 30,00
+16:30	Espetáculo infantil — demonstração	90 min	R$ 30,00
+
+Observação: Estes são dados simulados desta demonstração. Os preços são de referência e não representam o preço final por pessoa (que pode variar conforme vagas e políticas de bilheteria).
+
+Pedido concluído
+Gasto: 0,01 USDC de teste
+PEDIDO
+2ecfd2c9
+0,01
+de 0,05 USDC de teste
+Consultar agenda
+0,01 USDC
+data: 2026-12-20
+Consulta confirmada
+Resumo dos registros do backend. Não representa reserva de ingressos.
+Comprovantes das consultas
+0,01 USDC de teste
+0xb3fc0778…42c542
+Identificador do pedido
+2ecfd2c9-17f4-4813-ac9e-eb73df336b41

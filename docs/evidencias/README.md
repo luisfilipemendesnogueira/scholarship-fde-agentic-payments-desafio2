@@ -29,6 +29,8 @@ o dono da rodada para retomada; não contém senha nem access token.
 
 ## Registros auxiliares
 
+- [Capturas do frontend e terminal](capturas/2026-12-15/README.md): dez categorias, ofertas remotas HTTP 402 e POST sem token com verificação no DynamoDB.
+
 - [Deploy de conversas e rastreio](deploy/conversas-rastreio.json):
   hashes das Lambdas, cinco rotas de conversas com JWT e frontend atualizado;
   sem inferências ou pagamentos.
