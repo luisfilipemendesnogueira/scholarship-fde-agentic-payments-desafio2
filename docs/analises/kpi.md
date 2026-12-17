@@ -1,5 +1,52 @@
 # Comparação do KPI
 
+<!-- inicio-kpi-20-casos -->
+
+## KPI atualizado — bateria de 20 pedidos
+
+| Indicador | Resultado |
+|---|---:|
+| Baseline: escolher pela agenda | 7/20 — 35% |
+| Agente: decisão considerando as restrições | 13/20 — 65% |
+| Melhora | +30 pontos percentuais |
+| Execuções interrompidas, mantidas no denominador | 7 |
+| Gasto confirmado | 0,62 USDC de teste |
+| Reserva pendente, preservada | 0,20 USDC de teste |
+
+O indicador mede decisões corretas: recomendar uma sessão com vagas,
+preço final e chegada viáveis, ou recusar corretamente quando nenhuma atende.
+Recusa correta não significa passeio realizado.
+
+A baseline escolhe a primeira sessão anunciada após a saída que cabe pelo
+preço de referência, sem usar vagas, preço final ou duração do trajeto.
+Os mesmos 20 pedidos foram executados pelo agente na AWS.
+
+A amostra usa dados turísticos simulados e casos escolhidos para testar
+restrições; não estima o desempenho geral em produção. Falhas não foram
+excluídas nem repetidas para melhorar o resultado. Reservas pendentes
+não foram liberadas e não representam gasto confirmado.
+
+Fontes da nova rodada:
+[plano pré-execução](casos-kpi-2026-12-16.json),
+[consolidado](../evidencias/kpi/2026-12-16-nova-bateria/consolidado.json) e
+[avaliação manual vinculada aos registros](../evidencias/kpi/2026-12-16-nova-bateria/avaliacao-manual.json).
+
+Reprodução local, sem novas compras:
+
+```bash
+uv run --locked python -m scripts.rodada_kpi --consolidar
+```
+
+## Histórico preservado — rodada anterior de quatro casos
+
+As seções seguintes descrevem a rodada anterior, com resultado de 75%.
+Ela não foi reclassificada nem somada à nova bateria. As regras da baseline
+histórica são as descritas nessa rodada, não as da nova amostra de 20 pedidos.
+
+---
+
+<!-- fim-kpi-20-casos -->
+
 ## Indicador
 
 Percentual de decisões corretas sobre a sessão, considerando:
