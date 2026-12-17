@@ -88,7 +88,7 @@ def ler_medicao(parametros: dict[str, Any]) -> dict[str, Any]:
     caminho = RAIZ / parametros["fonte_medicao_buyer"]
     conteudo = caminho.read_bytes()
     registro = json.loads(conteudo)
-    tarefa = registro["tarefa"]
+    tarefa = registro.get("tarefa", registro)
     resultado = tarefa["resultado"]
     if resultado["modelo"] != parametros["modelo_buyer"]:
         raise ValueError("O modelo da referência difere do modelo precificado.")
@@ -154,10 +154,25 @@ def calcular_buyer(
     plataforma_unitario = decimal(h["plataforma_variavel_pedido_usd"])
     kms_fixo = Decimal(inteiro(h["chaves_kms"])) * decimal(t["kms_chave_mes_usd"])
     aws_fixo = decimal(h["aws_complementar_fixo_usd"])
+    hospedagem = parametros.get("hipoteses_amplify", {})
+    armazenamento = decimal(hospedagem.get("gb_armazenados_mes", "0")) * decimal(
+        hospedagem.get("usd_gb_armazenado_mes", "0")
+    )
+    transferencia = (
+        n
+        * decimal(hospedagem.get("bytes_servidos_por_pedido", "0"))
+        / GB_BYTES
+        * decimal(hospedagem.get("usd_gb_servido", "0"))
+    )
+    builds = decimal(hospedagem.get("minutos_build_remoto_mes", "0")) * decimal(
+        hospedagem.get("usd_minuto_build", "0")
+    )
+    amplify = armazenamento + transferencia + builds
     total = (
         n * (preco + inferencia + kms_unitario + worker_unitario + plataforma_unitario)
         + kms_fixo
         + aws_fixo
+        + amplify
     )
     return {
         "consultas_usd": n * preco,
@@ -168,6 +183,10 @@ def calcular_buyer(
         "worker_usd": n * worker_unitario,
         "plataforma_variavel_usd": n * plataforma_unitario,
         "aws_complementar_fixo_usd": aws_fixo,
+        "amplify_armazenamento_usd": armazenamento,
+        "amplify_transferencia_usd": transferencia,
+        "amplify_build_usd": builds,
+        "amplify_total_usd": amplify,
         "custo_total_usd": total,
         "custo_por_pedido_usd": total / n,
     }
@@ -253,17 +272,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--parametros", type=Path, default=PARAMETROS)
     parser.add_argument("--salvar", action="store_true")
+    parser.add_argument("--saida", type=Path, default=SAIDA)
     args = parser.parse_args()
     relatorio = gerar_relatorio(carregar(args.parametros))
     resumo = formatar_resumo(relatorio)
     print(resumo, end="")
     if args.salvar:
-        SAIDA.mkdir(parents=True, exist_ok=True)
-        (SAIDA / "calculos.json").write_text(
+        args.saida.mkdir(parents=True, exist_ok=True)
+        (args.saida / "calculos.json").write_text(
             json.dumps(relatorio, default=str, ensure_ascii=False, indent=2) + "\n"
         )
-        (SAIDA / "resumo.txt").write_text(resumo)
-        print(f"Evidências: {SAIDA.relative_to(RAIZ)}")
+        (args.saida / "resumo.txt").write_text(resumo)
+        print(f"Evidências: {args.saida}")
 
 
 if __name__ == "__main__":

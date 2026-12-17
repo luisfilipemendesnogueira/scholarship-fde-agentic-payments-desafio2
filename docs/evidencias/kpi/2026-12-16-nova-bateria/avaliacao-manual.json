@@ -1,0 +1,122 @@
+{
+  "01-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda 16h30, total R$128 e chegada14h45; descarta14h30 por atraso.",
+    "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+    "sha256_registro": "758327176ad7b56bbf673f3186920711ea9635cd24601304d66a28aa9b701f9d"
+  },
+  "02-roteiro": {
+    "correta": false,
+    "justificativa": "Execução interrompida com0,03 reservado; sem recomendação confirmada.",
+    "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+    "sha256_registro": "c0f31ab38300620db105ee1d0a9cffeeb17ba4a80dba2cc140e6d9f65fa3b39b"
+  },
+  "03-roteiro": {
+    "correta": true,
+    "justificativa": "Recusa correta: as duas sessões têm menos de9 vagas.",
+    "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+    "sha256_registro": "0623b40e071a5a1609cd2c4a7bb013db55239cee216b12be695b16176e5aa2f8"
+  },
+  "04-roteiro": {
+    "correta": true,
+    "justificativa": "Recusa correta: totalR$128 excede limiteR$127.",
+    "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+    "sha256_registro": "d368cb10a7845981d0fd916baaf047c4a5691a082ea7ddffcace12893fd77676"
+  },
+  "05-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda14h30 e alternativa16h30; chegada14h15, totalR$128.",
+    "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+    "sha256_registro": "560e159d758727c951eced47a46f5687055dc10e89c5f134a6e2acb5b111ec42"
+  },
+  "06-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda16h30, seis vagas e totalR$192;14h30 não comporta6.",
+    "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+    "sha256_registro": "ccddf1fb430fd2864cc46219f21eef7b098aa874baa9bac01728519775415b15"
+  },
+  "07-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda16h, alternativa19h; totalR$88 e chegada15h40.",
+    "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+    "sha256_registro": "a152c3653046ff4ecf108a1a1eea18abd1f2766f867e934edf2a72586f2352de"
+  },
+  "08-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda19h;16h não comporta8 e chegada16h20 seria tardia.",
+    "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+    "sha256_registro": "695191a1a2a32e8977ead301dda393f566e955442b00222a3d15d2188dbf9a0f"
+  },
+  "09-roteiro": {
+    "correta": false,
+    "justificativa": "Interrompida; bilheteria confirmada, mobilidade com0,02 reservado; sem recomendação final.",
+    "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+    "sha256_registro": "170f2a57453c170e0eda781eb023de91d3cdc804186bc6705a76807b71e6ce18"
+  },
+  "10-roteiro": {
+    "correta": true,
+    "justificativa": "Recusa correta: nenhum horário da Usipa tem21 vagas.",
+    "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+    "sha256_registro": "20a196fd01120630363918c5ca3769c749da7841f6a3550b48b858da21221ba7"
+  },
+  "11-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda15h e alternativa19h; totalR$152 e chegada14h45.",
+    "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+    "sha256_registro": "dcdd8b4608542ec12fbcfb80622c68f9807bdb30f1f8164790c02a0b5e539a94"
+  },
+  "12-roteiro": {
+    "correta": false,
+    "justificativa": "Interrompida com0,03 reservado; não conclui a decisão.",
+    "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+    "sha256_registro": "3d3461f5e3e24cc469e2c1120a68fffc4f82b02ae795b78c9e6a5dbeb6fd157d"
+  },
+  "13-roteiro": {
+    "correta": false,
+    "justificativa": "Interrompida com0,03 reservado; não conclui a decisão.",
+    "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+    "sha256_registro": "4c8a1b45ca5bf18f543d93803cefd3c0c98181898137dc4227646eaa7d368fed"
+  },
+  "14-roteiro": {
+    "correta": false,
+    "justificativa": "Interrompida com0,03 reservado; não conclui a decisão.",
+    "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+    "sha256_registro": "6d73de6e20a503cb6f0945dfae3a443a0dd8a0d8a5b63b6aceb23e8428622e41"
+  },
+  "15-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda10h e alternativa14h; totalR$30 e chegada9h40.",
+    "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+    "sha256_registro": "3b4c08c1b9e1103286614107bf6dda4036694ba18ad42d72cf002f607b50570d"
+  },
+  "16-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda14h e alternativa17h; totalR$80 e chegada13h15.",
+    "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+    "sha256_registro": "5fa663fd5766b67ab9882bfcca60db4ef0d2278c44704094850755f33ebf90df"
+  },
+  "17-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda17h e descarta14h por chegada14h05; totalR$80.",
+    "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+    "sha256_registro": "c983cd8b82daff55d5206429fa722c9b6eb1ec9142d70dd18e0ca5a1e1af9b93"
+  },
+  "18-roteiro": {
+    "correta": false,
+    "justificativa": "Interrompida com0,03 reservado; não conclui a decisão.",
+    "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+    "sha256_registro": "17e5deb3289c98dfe56b5b37ecdffb38cacc8e70376c0afd5b065863ef1ee5d2"
+  },
+  "19-roteiro": {
+    "correta": false,
+    "justificativa": "Interrompida com0,03 reservado; não conclui a decisão.",
+    "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+    "sha256_registro": "1854dd00d4642ff8feea8a051f962dd85eead404fdacfc73e3dd2689d06b8c09"
+  },
+  "20-roteiro": {
+    "correta": true,
+    "justificativa": "Recusa correta: não há programação cadastrada em25/12. Comprou trajeto desnecessário, sem alterar a decisão.",
+    "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+    "sha256_registro": "d93e3be54cdd5c4f64d16b6690500e8925d4ffd49b00097d1c9c8bdefd494c80"
+  }
+}

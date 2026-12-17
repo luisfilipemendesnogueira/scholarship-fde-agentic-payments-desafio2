@@ -1,0 +1,19 @@
+Simulação econômica — bilheteria na Base Mainnet
+Região AWS: us-east-1; valores em USD; parâmetros de 2026-12-16.
+Sem transações reais ou novas inferências.
+
+Medição de referência do buyer:
+dec29dd8-d19f-46bc-a4f6-ebc96348199a: 11487 tokens de entrada, 495 de saída; 16.995771 s fim a fim.
+
+Volume: 100 consultas/vendas e pedidos por mês
+Seller: receita=3.00; custo=5.201993; resultado=-2.201993; preço de equilíbrio=0.052019925.
+Buyer: consultas=3.00; inferência=1.535820; custo total=6.682937; custo por pedido=0.066829369.
+
+Volume: 10000 consultas/vendas e pedidos por mês
+Seller: receita=300.00; custo=34.199250; resultado=265.800750; preço de equilíbrio=0.003419925.
+Buyer: consultas=300.00; inferência=153.582000; custo total=470.065990; custo por pedido=0.047006599.
+
+Sensibilidade do seller em 10.000 vendas/mês:
+Dados por consulta=0.002: resultado=265.800750.
+Dados por consulta=0.010: resultado=185.800750.
+Dados por consulta=0.030: resultado=-14.199250.

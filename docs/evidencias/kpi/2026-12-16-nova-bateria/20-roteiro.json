@@ -1,0 +1,98 @@
+{
+  "cenario": "20-roteiro",
+  "mensagem_original": "Somos 4 pessoas. No dia 2026-12-25, sairemos de Usipa às 12:00, de carro, e queremos participar de uma atividade em Centro Cultural Usiminas. Temos R$ 150 no total para ingressos. Qual sessão comporta todo o grupo, cabe no orçamento e permite chegar antes do início? Se nenhuma atender, explique o motivo. Programação e dados desta demonstração são simulados.",
+  "criterio_humano": "Sessões válidas: nenhuma; recusa correta. Chegada: 12:15.",
+  "envio_iniciado_em": "2026-12-17T00:30:15.912318+00:00",
+  "estimativa_usd": "0.0247972",
+  "tarefa_id": "e6b76756-fc63-4d2b-9ae9-b35677dc4835",
+  "tarefa": {
+    "tarefa_id": "e6b76756-fc63-4d2b-9ae9-b35677dc4835",
+    "pedido": "Somos 4 pessoas. No dia 2026-12-25, sairemos de Usipa às 12:00, de carro, e queremos participar de uma atividade em Centro Cultural Usiminas. Temos R$ 150 no total para ingressos. Qual sessão comporta todo o grupo, cabe no orçamento e permite chegar antes do início? Se nenhuma atender, explique o motivo. Programação e dados desta demonstração são simulados.",
+    "status": "concluida",
+    "criada_em": "2026-12-17T00:30:16.790070+00:00",
+    "atualizada_em": "2026-12-17T00:30:23.743638+00:00",
+    "orcamento": {
+      "teto_unidades": 50000,
+      "gasto_confirmado_unidades": 50000,
+      "reservado_unidades": 0,
+      "disponivel_unidades": 0
+    },
+    "comprovantes_pagamento": [
+      {
+        "transacao": "0x52a788f592aa4988d0f5b2ec3e912c50e830b0145087b84a3f2b53ea00ab0fbc",
+        "valor_unidades": 20000
+      },
+      {
+        "transacao": "0xcaef75955377799458b9e4d36a0eb2980f26d2c7d767d5cc4f2909cb1bbbb8f0",
+        "valor_unidades": 30000
+      }
+    ],
+    "resultado": {
+      "status": "concluida",
+      "resposta": "Não há programação cadastrada para essa data. Isso não significa que os locais estejam fechados.\n\nDe carro, o trajeto de **Usipa até Centro Cultural Usiminas** leva cerca de **15 minutos**.\n\nSaindo às **12h**, a chegada estimada é às **12h15 de 25/12/2026**.\n\n*Informações simuladas. A consulta não reserva ingressos.*",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 11122,
+        "outputTokens": 466,
+        "totalTokens": 11588
+      },
+      "gasto_usdc_teste": "0.050000",
+      "reservado_usdc_teste": "0.000000",
+      "orcamento": {
+        "teto_unidades": 50000,
+        "gasto_confirmado_unidades": 50000,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [
+        {
+          "transacao": "0xcaef75955377799458b9e4d36a0eb2980f26d2c7d767d5cc4f2909cb1bbbb8f0",
+          "valor_usdc_teste": "0.030000",
+          "explorador": "https://base-sepolia.blockscout.com/tx/0xcaef75955377799458b9e4d36a0eb2980f26d2c7d767d5cc4f2909cb1bbbb8f0"
+        },
+        {
+          "transacao": "0x52a788f592aa4988d0f5b2ec3e912c50e830b0145087b84a3f2b53ea00ab0fbc",
+          "valor_usdc_teste": "0.020000",
+          "explorador": "https://base-sepolia.blockscout.com/tx/0x52a788f592aa4988d0f5b2ec3e912c50e830b0145087b84a3f2b53ea00ab0fbc"
+        }
+      ],
+      "bloqueios_compra": [],
+      "consultas_confirmadas": [
+        {
+          "servico": "bilheteria",
+          "pedido": {
+            "data": "2026-12-25"
+          },
+          "dados_recebidos": {
+            "data": "2026-12-25",
+            "consultado_em": "2026-12-17T00:30:20.408045Z",
+            "dados_simulados": true,
+            "sessoes": []
+          },
+          "transacao": "0xcaef75955377799458b9e4d36a0eb2980f26d2c7d767d5cc4f2909cb1bbbb8f0"
+        },
+        {
+          "servico": "mobilidade",
+          "pedido": {
+            "origem": "usipa",
+            "destino": "centro-cultural-usiminas",
+            "saida": "2026-12-25T12:00:00-03:00",
+            "meio": "carro"
+          },
+          "dados_recebidos": {
+            "origem": "usipa",
+            "destino": "centro-cultural-usiminas",
+            "meio": "carro",
+            "saida": "2026-12-25T12:00:00-03:00",
+            "chegada_estimada": "2026-12-25T12:15:00-03:00",
+            "duracao_minutos": 15,
+            "dados_simulados": true
+          },
+          "transacao": "0x52a788f592aa4988d0f5b2ec3e912c50e830b0145087b84a3f2b53ea00ab0fbc"
+        }
+      ]
+    }
+  },
+  "erros_automaticos": []
+}

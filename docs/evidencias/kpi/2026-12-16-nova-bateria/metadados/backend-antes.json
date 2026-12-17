@@ -1,0 +1,23 @@
+[
+  {
+    "FunctionName": "luis-filipe-mendes-nogueira-desafio2-worker",
+    "CodeSha256": "ZDD0Z/vLms2IeooIx9N+m/5IN8LJ2XZxpx/k6mrTQQA=",
+    "LastModified": "2026-12-16T21:31:15.000+0000",
+    "MemorySize": 512,
+    "Timeout": 600
+  },
+  {
+    "FunctionName": "luis-filipe-mendes-nogueira-desafio2-seller",
+    "CodeSha256": "ZDD0Z/vLms2IeooIx9N+m/5IN8LJ2XZxpx/k6mrTQQA=",
+    "LastModified": "2026-12-16T21:31:16.000+0000",
+    "MemorySize": 512,
+    "Timeout": 28
+  },
+  {
+    "FunctionName": "luis-filipe-mendes-nogueira-desafio2-tarefas-api",
+    "CodeSha256": "ZDD0Z/vLms2IeooIx9N+m/5IN8LJ2XZxpx/k6mrTQQA=",
+    "LastModified": "2026-12-16T21:31:15.000+0000",
+    "MemorySize": 256,
+    "Timeout": 28
+  }
+]

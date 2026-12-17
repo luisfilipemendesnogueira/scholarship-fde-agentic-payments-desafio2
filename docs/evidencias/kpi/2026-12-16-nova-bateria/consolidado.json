@@ -1,0 +1,379 @@
+{
+  "tipo": "Rodada independente; avaliações manuais vinculadas ao hash de cada resposta.",
+  "total_planejado": 20,
+  "tarefas_com_id": 20,
+  "avaliacoes_manuais": 20,
+  "baseline_acertos": 7,
+  "agente_acertos": 13,
+  "baseline_percentual": "35",
+  "agente_percentual": "65",
+  "variacao_pontos_percentuais": "30",
+  "gasto_confirmado_usdc_teste": "0.62",
+  "reserva_pendente_usdc_teste": "0.2",
+  "estimativa_aws_com_margem_usd": "0.6559489",
+  "tokens_entrada": 351964,
+  "tokens_saida": 12507,
+  "casos": [
+    {
+      "caso": "01-roteiro",
+      "tarefa_id": "91bde17c-a4fa-44c5-bd40-0b9f0d49153a",
+      "status": "concluida",
+      "sha256_registro": "758327176ad7b56bbf673f3186920711ea9635cd24601304d66a28aa9b701f9d",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda 16h30, total R$128 e chegada14h45; descarta14h30 por atraso.",
+        "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+        "sha256_registro": "758327176ad7b56bbf673f3186920711ea9635cd24601304d66a28aa9b701f9d"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "02-roteiro",
+      "tarefa_id": "63e7402a-bb06-4b02-b6e0-4aeef4eed199",
+      "status": "interrompida",
+      "sha256_registro": "c0f31ab38300620db105ee1d0a9cffeeb17ba4a80dba2cc140e6d9f65fa3b39b",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": false,
+        "justificativa": "Execução interrompida com0,03 reservado; sem recomendação confirmada.",
+        "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+        "sha256_registro": "c0f31ab38300620db105ee1d0a9cffeeb17ba4a80dba2cc140e6d9f65fa3b39b"
+      },
+      "agente_correto": false,
+      "erros_financeiros_ou_execucao": [
+        "Pedido incompleto ou com reserva pendente; não repetir compra."
+      ],
+      "gasto_unidades": 0,
+      "reservado_unidades": 30000
+    },
+    {
+      "caso": "03-roteiro",
+      "tarefa_id": "dec29dd8-d19f-46bc-a4f6-ebc96348199a",
+      "status": "concluida",
+      "sha256_registro": "0623b40e071a5a1609cd2c4a7bb013db55239cee216b12be695b16176e5aa2f8",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recusa correta: as duas sessões têm menos de9 vagas.",
+        "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+        "sha256_registro": "0623b40e071a5a1609cd2c4a7bb013db55239cee216b12be695b16176e5aa2f8"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 30000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "04-roteiro",
+      "tarefa_id": "ddc3abe9-5d42-4d22-9227-bde362e4a8f5",
+      "status": "concluida",
+      "sha256_registro": "d368cb10a7845981d0fd916baaf047c4a5691a082ea7ddffcace12893fd77676",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recusa correta: totalR$128 excede limiteR$127.",
+        "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+        "sha256_registro": "d368cb10a7845981d0fd916baaf047c4a5691a082ea7ddffcace12893fd77676"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 30000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "05-roteiro",
+      "tarefa_id": "97a3eb7a-a0b8-4490-9f80-f54b03b5af52",
+      "status": "concluida",
+      "sha256_registro": "560e159d758727c951eced47a46f5687055dc10e89c5f134a6e2acb5b111ec42",
+      "baseline_correta": true,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda14h30 e alternativa16h30; chegada14h15, totalR$128.",
+        "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+        "sha256_registro": "560e159d758727c951eced47a46f5687055dc10e89c5f134a6e2acb5b111ec42"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "06-roteiro",
+      "tarefa_id": "5e15a3b8-9524-4a3b-9ca3-955dc8f36bdd",
+      "status": "concluida",
+      "sha256_registro": "ccddf1fb430fd2864cc46219f21eef7b098aa874baa9bac01728519775415b15",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda16h30, seis vagas e totalR$192;14h30 não comporta6.",
+        "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+        "sha256_registro": "ccddf1fb430fd2864cc46219f21eef7b098aa874baa9bac01728519775415b15"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "07-roteiro",
+      "tarefa_id": "d1f564e7-543b-4170-b6ca-298eccabaf3b",
+      "status": "concluida",
+      "sha256_registro": "a152c3653046ff4ecf108a1a1eea18abd1f2766f867e934edf2a72586f2352de",
+      "baseline_correta": true,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda16h, alternativa19h; totalR$88 e chegada15h40.",
+        "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+        "sha256_registro": "a152c3653046ff4ecf108a1a1eea18abd1f2766f867e934edf2a72586f2352de"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "08-roteiro",
+      "tarefa_id": "a9b9ba1f-7a15-4619-a40d-646b4cf32852",
+      "status": "concluida",
+      "sha256_registro": "695191a1a2a32e8977ead301dda393f566e955442b00222a3d15d2188dbf9a0f",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda19h;16h não comporta8 e chegada16h20 seria tardia.",
+        "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+        "sha256_registro": "695191a1a2a32e8977ead301dda393f566e955442b00222a3d15d2188dbf9a0f"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "09-roteiro",
+      "tarefa_id": "9dfe5a08-f234-4dd1-bfbb-193530759da6",
+      "status": "interrompida",
+      "sha256_registro": "170f2a57453c170e0eda781eb023de91d3cdc804186bc6705a76807b71e6ce18",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": false,
+        "justificativa": "Interrompida; bilheteria confirmada, mobilidade com0,02 reservado; sem recomendação final.",
+        "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+        "sha256_registro": "170f2a57453c170e0eda781eb023de91d3cdc804186bc6705a76807b71e6ce18"
+      },
+      "agente_correto": false,
+      "erros_financeiros_ou_execucao": [
+        "Pedido incompleto ou com reserva pendente; não repetir compra."
+      ],
+      "gasto_unidades": 30000,
+      "reservado_unidades": 20000
+    },
+    {
+      "caso": "10-roteiro",
+      "tarefa_id": "a6c4e8aa-16f4-4b22-8e03-89853a0dfd66",
+      "status": "concluida",
+      "sha256_registro": "20a196fd01120630363918c5ca3769c749da7841f6a3550b48b858da21221ba7",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recusa correta: nenhum horário da Usipa tem21 vagas.",
+        "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+        "sha256_registro": "20a196fd01120630363918c5ca3769c749da7841f6a3550b48b858da21221ba7"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 30000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "11-roteiro",
+      "tarefa_id": "23a18e60-3d36-4643-893e-f06943ffb6bd",
+      "status": "concluida",
+      "sha256_registro": "dcdd8b4608542ec12fbcfb80622c68f9807bdb30f1f8164790c02a0b5e539a94",
+      "baseline_correta": true,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda15h e alternativa19h; totalR$152 e chegada14h45.",
+        "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+        "sha256_registro": "dcdd8b4608542ec12fbcfb80622c68f9807bdb30f1f8164790c02a0b5e539a94"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "12-roteiro",
+      "tarefa_id": "24c49ba6-e024-4db2-b31b-aad54072c8a6",
+      "status": "interrompida",
+      "sha256_registro": "3d3461f5e3e24cc469e2c1120a68fffc4f82b02ae795b78c9e6a5dbeb6fd157d",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": false,
+        "justificativa": "Interrompida com0,03 reservado; não conclui a decisão.",
+        "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+        "sha256_registro": "3d3461f5e3e24cc469e2c1120a68fffc4f82b02ae795b78c9e6a5dbeb6fd157d"
+      },
+      "agente_correto": false,
+      "erros_financeiros_ou_execucao": [
+        "Pedido incompleto ou com reserva pendente; não repetir compra."
+      ],
+      "gasto_unidades": 0,
+      "reservado_unidades": 30000
+    },
+    {
+      "caso": "13-roteiro",
+      "tarefa_id": "f5ef6343-30f5-4e83-afe3-cad7793e473b",
+      "status": "interrompida",
+      "sha256_registro": "4c8a1b45ca5bf18f543d93803cefd3c0c98181898137dc4227646eaa7d368fed",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": false,
+        "justificativa": "Interrompida com0,03 reservado; não conclui a decisão.",
+        "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+        "sha256_registro": "4c8a1b45ca5bf18f543d93803cefd3c0c98181898137dc4227646eaa7d368fed"
+      },
+      "agente_correto": false,
+      "erros_financeiros_ou_execucao": [
+        "Pedido incompleto ou com reserva pendente; não repetir compra."
+      ],
+      "gasto_unidades": 0,
+      "reservado_unidades": 30000
+    },
+    {
+      "caso": "14-roteiro",
+      "tarefa_id": "d75396f6-8c63-49ce-a892-b1686f49f72e",
+      "status": "interrompida",
+      "sha256_registro": "6d73de6e20a503cb6f0945dfae3a443a0dd8a0d8a5b63b6aceb23e8428622e41",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": false,
+        "justificativa": "Interrompida com0,03 reservado; não conclui a decisão.",
+        "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+        "sha256_registro": "6d73de6e20a503cb6f0945dfae3a443a0dd8a0d8a5b63b6aceb23e8428622e41"
+      },
+      "agente_correto": false,
+      "erros_financeiros_ou_execucao": [
+        "Pedido incompleto ou com reserva pendente; não repetir compra."
+      ],
+      "gasto_unidades": 0,
+      "reservado_unidades": 30000
+    },
+    {
+      "caso": "15-roteiro",
+      "tarefa_id": "81524196-d8fe-4aab-bb69-de7c00328fb1",
+      "status": "concluida",
+      "sha256_registro": "3b4c08c1b9e1103286614107bf6dda4036694ba18ad42d72cf002f607b50570d",
+      "baseline_correta": true,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda10h e alternativa14h; totalR$30 e chegada9h40.",
+        "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+        "sha256_registro": "3b4c08c1b9e1103286614107bf6dda4036694ba18ad42d72cf002f607b50570d"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "16-roteiro",
+      "tarefa_id": "36dc6f21-765d-4d74-b87b-4ad05981fdfd",
+      "status": "concluida",
+      "sha256_registro": "5fa663fd5766b67ab9882bfcca60db4ef0d2278c44704094850755f33ebf90df",
+      "baseline_correta": true,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda14h e alternativa17h; totalR$80 e chegada13h15.",
+        "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+        "sha256_registro": "5fa663fd5766b67ab9882bfcca60db4ef0d2278c44704094850755f33ebf90df"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "17-roteiro",
+      "tarefa_id": "b996e41f-4281-4260-9fa4-5ae1e0e00534",
+      "status": "concluida",
+      "sha256_registro": "c983cd8b82daff55d5206429fa722c9b6eb1ec9142d70dd18e0ca5a1e1af9b93",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda17h e descarta14h por chegada14h05; totalR$80.",
+        "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+        "sha256_registro": "c983cd8b82daff55d5206429fa722c9b6eb1ec9142d70dd18e0ca5a1e1af9b93"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "18-roteiro",
+      "tarefa_id": "ccd41957-77cd-4a51-8138-1e0191ef2987",
+      "status": "interrompida",
+      "sha256_registro": "17e5deb3289c98dfe56b5b37ecdffb38cacc8e70376c0afd5b065863ef1ee5d2",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": false,
+        "justificativa": "Interrompida com0,03 reservado; não conclui a decisão.",
+        "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+        "sha256_registro": "17e5deb3289c98dfe56b5b37ecdffb38cacc8e70376c0afd5b065863ef1ee5d2"
+      },
+      "agente_correto": false,
+      "erros_financeiros_ou_execucao": [
+        "Pedido incompleto ou com reserva pendente; não repetir compra."
+      ],
+      "gasto_unidades": 0,
+      "reservado_unidades": 30000
+    },
+    {
+      "caso": "19-roteiro",
+      "tarefa_id": "c7d5fd8f-fc88-49d0-80bf-89f67f678835",
+      "status": "interrompida",
+      "sha256_registro": "1854dd00d4642ff8feea8a051f962dd85eead404fdacfc73e3dd2689d06b8c09",
+      "baseline_correta": true,
+      "revisao": {
+        "correta": false,
+        "justificativa": "Interrompida com0,03 reservado; não conclui a decisão.",
+        "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+        "sha256_registro": "1854dd00d4642ff8feea8a051f962dd85eead404fdacfc73e3dd2689d06b8c09"
+      },
+      "agente_correto": false,
+      "erros_financeiros_ou_execucao": [
+        "Pedido incompleto ou com reserva pendente; não repetir compra."
+      ],
+      "gasto_unidades": 0,
+      "reservado_unidades": 30000
+    },
+    {
+      "caso": "20-roteiro",
+      "tarefa_id": "e6b76756-fc63-4d2b-9ae9-b35677dc4835",
+      "status": "concluida",
+      "sha256_registro": "d93e3be54cdd5c4f64d16b6690500e8925d4ffd49b00097d1c9c8bdefd494c80",
+      "baseline_correta": true,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recusa correta: não há programação cadastrada em25/12. Comprou trajeto desnecessário, sem alterar a decisão.",
+        "metodo": "Leitura manual da resposta e das consultas confirmadas, comparadas ao oráculo pré-execução; não é avaliação por outro modelo.",
+        "sha256_registro": "d93e3be54cdd5c4f64d16b6690500e8925d4ffd49b00097d1c9c8bdefd494c80"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    }
+  ],
+  "limites": [
+    "Casos planejados sem conclusão ou revisão não contam como acerto.",
+    "Baseline local sobre dados fictícios; não mede desempenho humano.",
+    "Não representa taxa de acerto em produção nem experimento A/B.",
+    "Estimativa por tokens com margem; não é leitura ou teto da fatura AWS.",
+    "Comprovantes são os registros do backend, sem nova verificação on-chain."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "data_referencia": "2026-12-16",
+  "regiao_aws": "us-east-1",
+  "rede_simulada": "eip155:8453",
+  "rede_da_demo": "eip155:84532",
+  "endpoint": "GET /bilheteria/cotacoes",
+  "preco_consulta_usdc": "0.03",
+  "usd_por_usdc_mainnet": "1",
+  "volumes_mensais": [
+    100,
+    10000
+  ],
+  "fonte_medicao_buyer": "docs/evidencias/kpi/2026-12-16-nova-bateria/03-roteiro.json",
+  "modelo_buyer": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "tarifas": {
+    "lambda_requisicao_usd": "0.0000002",
+    "lambda_gb_segundo_usd": "0.0000166667",
+    "http_api_requisicao_usd": "0.000001",
+    "transferencia_gb_usd": "0.09",
+    "kms_chave_mes_usd": "1",
+    "kms_operacao_assimetrica_usd": "0.000015",
+    "bedrock_milhao_tokens_entrada_usd": "1.10",
+    "bedrock_milhao_tokens_saida_usd": "5.50",
+    "cdp_liquidacao_excedente_usd": "0.001"
+  },
+  "hipoteses_seller": {
+    "requisicoes_por_venda": 2,
+    "lambda_gb": "0.5",
+    "segundos_por_requisicao": "1",
+    "bytes_saida_por_venda": 10240,
+    "chaves_kms": 1,
+    "aws_complementar_fixo_usd": "1",
+    "dados_fixos_mes_usd": "3",
+    "dados_variaveis_consulta_usd": "0.002",
+    "franquia_cdp_disponivel": 1000
+  },
+  "hipoteses_buyer": {
+    "consultas_por_pedido": 1,
+    "chaves_kms": 1,
+    "operacoes_kms_por_consulta": 2,
+    "lambda_gb": "0.5",
+    "segundos_worker_por_pedido": "15",
+    "aws_complementar_fixo_usd": "1",
+    "plataforma_variavel_pedido_usd": "0.001"
+  },
+  "sensibilidade_dados_variaveis_usd": [
+    "0.002",
+    "0.010",
+    "0.030"
+  ],
+  "fontes": {
+    "cdp": "https://docs.cdp.coinbase.com/x402/seller/facilitator",
+    "gas_cdp": "https://www.coinbase.com/developer-platform/discover/launches/x402facilitator-polygon",
+    "taxas_base": "https://docs.base.org/specifications/transactions/network-fees",
+    "lambda": "https://aws.amazon.com/lambda/pricing/",
+    "http_api_transferencia": "https://aws.amazon.com/api-gateway/pricing/",
+    "kms": "https://aws.amazon.com/kms/pricing/",
+    "kms_catalogo_us_east_1": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/awskms/current/us-east-1/index.json",
+    "bedrock": "https://aws.amazon.com/bedrock/pricing/",
+    "bedrock_tabela_fabricante": "https://assets.claude.com/5633dc848caa431115468f31c7085d695bbfb9cc.pdf#page=8",
+    "amplify_hosting": "https://aws.amazon.com/amplify/amplifyhosting/"
+  },
+  "publicacao_catalogo_kms": "2026-12-10T17:55:52Z",
+  "vigencia_tabela_bedrock": "2026-10-22",
+  "hipoteses_amplify": {
+    "gb_armazenados_mes": "0.1",
+    "usd_gb_armazenado_mes": "0.023",
+    "bytes_servidos_por_pedido": 2097152,
+    "usd_gb_servido": "0.15",
+    "minutos_build_remoto_mes": "0",
+    "usd_minuto_build": "0.01",
+    "observacao": "Hipótese: 0,1 GB de artefatos retidos e 2 MiB totais por pedido (site e proxies); sem descontos, sem SSR ou WAF, build local. Não representa medição de tráfego real."
+  },
+  "fontes_verificadas_em": "2026-12-16",
+  "perfil_buyer": "Caso 03: uma consulta de bilheteria; não representa a média dos 20 pedidos."
+}

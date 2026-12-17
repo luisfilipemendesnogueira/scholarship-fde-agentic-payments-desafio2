@@ -1,5 +1,7 @@
+import json
 from copy import deepcopy
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 
@@ -86,3 +88,34 @@ def test_rejeita_parametros_monetarios_invalidos(valor: str) -> None:
 def test_volume_zero_nao_cria_preco_equilibrio_invalido() -> None:
     with pytest.raises(ValueError):
         calcular_seller(0, carregar())
+
+
+def test_hospedagem_soma_armazenamento_e_trafego_sem_build_remoto() -> None:
+    p = carregar()
+    medicao = ler_medicao(p)
+    antes = calcular_buyer(100, p, medicao)
+    p["hipoteses_amplify"] = {
+        "gb_armazenados_mes": "0.1",
+        "usd_gb_armazenado_mes": "0.023",
+        "bytes_servidos_por_pedido": 2 * 1024**2,
+        "usd_gb_servido": "0.15",
+        "minutos_build_remoto_mes": "0",
+        "usd_minuto_build": "0.01",
+    }
+    depois = calcular_buyer(100, p, medicao)
+    assert depois["amplify_armazenamento_usd"] == Decimal("0.0023")
+    assert depois["amplify_transferencia_usd"] == Decimal("0.029296875")
+    assert depois["amplify_build_usd"] == 0
+    assert depois["custo_total_usd"] - antes["custo_total_usd"] == Decimal("0.031596875")
+    assert depois["custo_por_pedido_usd"] == depois["custo_total_usd"] / 100
+
+
+def test_medicao_aceita_exportacao_sem_envelope_tarefa(tmp_path: Path) -> None:
+    p = carregar()
+    fonte = Path(__file__).resolve().parents[2] / p["fonte_medicao_buyer"]
+    arquivo = tmp_path / "tarefa.json"
+    arquivo.write_text(json.dumps(json.loads(fonte.read_text())["tarefa"]))
+    p["fonte_medicao_buyer"] = str(arquivo)
+    medicao = ler_medicao(p)
+    assert medicao["input_tokens"] == 13450
+    assert medicao["gasto_confirmado_usdc_teste"] == Decimal("0.03")
