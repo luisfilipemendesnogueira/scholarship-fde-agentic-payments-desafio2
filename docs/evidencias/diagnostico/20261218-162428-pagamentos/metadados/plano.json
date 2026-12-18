@@ -1,0 +1,47 @@
+{
+  "tipo": "Diagnóstico independente dos cenários 12 e 15; não substitui tarefas ou resultados da rodada de KPI.",
+  "data_referencia": "2026-12-16",
+  "limite_usdc_teste": "0.10",
+  "orcamento_planejamento_aws_usd": "1.00",
+  "baseline_regra": "Não usa vagas, preço final ou duração do trajeto na escolha. Recusa se agenda não oferece candidata.",
+  "casos": [
+    {
+      "nome": "12-roteiro",
+      "pedido": "Somos 4 pessoas. No dia 2026-12-22, sairemos de Usipa às 14:50, de carro, e queremos participar de uma atividade em Centro Cultural Usiminas. Temos R$ 160 no total para ingressos. Qual sessão comporta todo o grupo, cabe no orçamento e permite chegar antes do início? Se nenhuma atender, explique o motivo. Programação e dados desta demonstração são simulados.",
+      "teto": "0.05",
+      "data": "2026-12-22",
+      "origem": "usipa",
+      "destino": "centro-cultural-usiminas",
+      "saida": "2026-12-22T14:50:00-03:00",
+      "pessoas": 4,
+      "orcamento_brl": "160",
+      "sessoes_validas": [
+        "19:00"
+      ],
+      "chegada_oraculo": "2026-12-22T15:05:00-03:00",
+      "baseline_sessao": "15:00",
+      "baseline_correta": false,
+      "criterio": "Sessões válidas: 19:00. Chegada: 15:05."
+    },
+    {
+      "nome": "15-roteiro",
+      "pedido": "Somos 2 pessoas. No dia 2026-12-22, sairemos de Centro Cultural Usiminas às 09:00, de carro, e queremos participar de uma atividade em Centro Cultural da Fundação Aperam Acesita. Temos R$ 30 no total para ingressos. Qual sessão comporta todo o grupo, cabe no orçamento e permite chegar antes do início? Se nenhuma atender, explique o motivo. Programação e dados desta demonstração são simulados.",
+      "teto": "0.05",
+      "data": "2026-12-22",
+      "origem": "centro-cultural-usiminas",
+      "destino": "centro-cultural-aperam",
+      "saida": "2026-12-22T09:00:00-03:00",
+      "pessoas": 2,
+      "orcamento_brl": "30",
+      "sessoes_validas": [
+        "10:00",
+        "14:00"
+      ],
+      "chegada_oraculo": "2026-12-22T09:40:00-03:00",
+      "baseline_sessao": "10:00",
+      "baseline_correta": true,
+      "criterio": "Sessões válidas: 10:00, 14:00. Chegada: 09:40."
+    }
+  ],
+  "diagnostico_iniciado_em": "2026-12-18T19:24:28.711223+00:00"
+}

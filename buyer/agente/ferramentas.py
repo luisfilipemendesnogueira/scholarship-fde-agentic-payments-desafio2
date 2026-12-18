@@ -10,6 +10,7 @@ import httpx
 from strands import tool
 from strands.tools.decorator import DecoratedFunctionTool
 
+from buyer.agente.escopo import pedido_vincula_trajeto_a_sessao
 from buyer.agente.horarios import FUSO, descrever_margem, diferenca_minutos, validar_instante
 from buyer.agente.planejamento import bilheteria_descarta_todas, restricoes
 from buyer.configuracao import url_do_seller
@@ -343,7 +344,7 @@ def criar_ferramentas(
         except ValueError as erro:
             return recusar(str(erro))
 
-        if finalidade == "sessao":
+        if finalidade == "sessao" or pedido_vincula_trajeto_a_sessao(pedido):
             data_visita = horario.astimezone(FUSO).date().isoformat()
             with lock:
                 bilheteria = cache.get((ServicoPago.BILHETERIA, (("data", data_visita),)))

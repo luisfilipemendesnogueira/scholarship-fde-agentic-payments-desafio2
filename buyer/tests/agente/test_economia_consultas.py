@@ -217,3 +217,123 @@ def test_agente_reordena_consultas_e_nao_compra_mobilidade_inutil() -> None:
         assert "Nenhuma das sessões consultadas atende" in resultado["resposta"]
         assert resultado["gasto_usdc_teste"] == "0.030000"
         assert resultado["reservado_usdc_teste"] == "0.000000"
+
+
+@pytest.mark.parametrize("finalidade", [None, "trajeto", "sessao"])
+def test_pedido_de_sessao_impede_contornar_descarte_com_finalidade(
+    finalidade: str | None,
+) -> None:
+    pedido = "Somos nove pessoas, limite R$ 300. Qual sessão devemos escolher?"
+    with ambiente(pedido) as (
+        ferramentas,
+        orcamento,
+        assinadores,
+        _,
+        _,
+        _,
+    ):
+        ferramentas["comprar_bilheteria"]("2026-12-14")
+        argumentos = {} if finalidade is None else {"finalidade": finalidade}
+        retorno = mobilidade(ferramentas, **argumentos)
+
+        assert retorno["status"] == "dados_ja_suficientes"
+        assert assinadores == [ServicoPago.BILHETERIA]
+        assert orcamento.estado()["gasto_confirmado_unidades"] == 30_000
+        assert orcamento.estado()["reservado_unidades"] == 0
+
+
+def test_finalidade_trajeto_nao_dispensa_bilheteria_em_pedido_de_sessao() -> None:
+    with ambiente("Somos quatro pessoas. Qual sessão devemos escolher?") as (
+        ferramentas,
+        orcamento,
+        assinadores,
+        _,
+        _,
+        _,
+    ):
+        retorno = mobilidade(ferramentas, finalidade="trajeto")
+        assert retorno["status"] == "consulta_previa_necessaria"
+        assert assinadores == []
+        assert orcamento.estado()["reservado_unidades"] == 0
+
+
+def test_pedido_de_sessao_preserva_trajeto_explicitamente_independente() -> None:
+    pedido = (
+        "Somos nove pessoas, limite R$ 300. Qual sessão devemos escolher? "
+        "Quero o trajeto mesmo sem vagas."
+    )
+    with ambiente(pedido) as (
+        ferramentas,
+        orcamento,
+        assinadores,
+        _,
+        _,
+        _,
+    ):
+        ferramentas["comprar_bilheteria"]("2026-12-14")
+        retorno = mobilidade(ferramentas, finalidade="trajeto")
+
+        assert retorno["status"] == "compra_confirmada"
+        assert assinadores == [ServicoPago.BILHETERIA, ServicoPago.MOBILIDADE]
+        assert orcamento.estado()["gasto_confirmado_unidades"] == 50_000
+
+
+@pytest.mark.parametrize("finalidade", [None, "trajeto", "sessao"])
+def test_programacao_vazia_nao_assina_mobilidade(
+    monkeypatch: pytest.MonkeyPatch,
+    finalidade: str | None,
+) -> None:
+    import sys
+
+    transporte_original = transporte_simulado
+
+    def transporte_sem_programacao(
+        requisicoes: list[httpx.Request],
+    ) -> httpx.MockTransport:
+        base = transporte_original(requisicoes)
+
+        def responder(request: httpx.Request) -> httpx.Response:
+            resposta = base.handle_request(request)
+            if request.url.path == "/bilheteria/cotacoes" and resposta.status_code == 200:
+                dados = resposta.json()
+                dados["sessoes"] = []
+                cabecalhos = {
+                    nome: valor
+                    for nome, valor in resposta.headers.items()
+                    if nome.lower() not in {"content-length", "content-encoding"}
+                }
+                return httpx.Response(
+                    200,
+                    headers=cabecalhos,
+                    json=dados,
+                    request=request,
+                )
+            return resposta
+
+        return httpx.MockTransport(responder)
+
+    monkeypatch.setattr(
+        sys.modules[__name__],
+        "transporte_simulado",
+        transporte_sem_programacao,
+    )
+
+    pedido = "Somos quatro pessoas, limite R$ 150. Qual sessão devemos escolher?"
+    with ambiente(pedido) as (
+        ferramentas,
+        orcamento,
+        assinadores,
+        _,
+        consultas,
+        _,
+    ):
+        ferramentas["comprar_bilheteria"]("2026-12-14")
+        assert consultas[0]["dados_recebidos"]["sessoes"] == []
+
+        argumentos = {} if finalidade is None else {"finalidade": finalidade}
+        retorno = mobilidade(ferramentas, **argumentos)
+
+        assert retorno["status"] == "dados_ja_suficientes"
+        assert assinadores == [ServicoPago.BILHETERIA]
+        assert orcamento.estado()["gasto_confirmado_unidades"] == 30_000
+        assert orcamento.estado()["reservado_unidades"] == 0

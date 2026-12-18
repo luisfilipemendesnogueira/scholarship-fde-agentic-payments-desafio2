@@ -1,0 +1,8 @@
+{
+  "cenario": "05-roteiro",
+  "mensagem_original": "Somos 4 pessoas. No dia 2026-12-20, sairemos de Parque Ipanema às 14:00, de carro, e queremos participar de uma atividade em Centro Cultural Usiminas. Temos R$ 150 no total para ingressos. Qual sessão comporta todo o grupo, cabe no orçamento e permite chegar antes do início? Se nenhuma atender, explique o motivo. Programação e dados desta demonstração são simulados.",
+  "criterio_humano": "Sessões válidas: 14:30, 16:30. Chegada: 14:15.",
+  "envio_iniciado_em": "2026-12-18T18:49:27.053657+00:00",
+  "estimativa_usd": "0.11",
+  "tarefa_id": "5dff2a64-2879-4e9d-9c54-396c75a4e392"
+}

@@ -1,0 +1,153 @@
+{
+  "cenario": "12-roteiro",
+  "mensagem_original": "Somos 4 pessoas. No dia 2026-12-22, sairemos de Usipa às 14:50, de carro, e queremos participar de uma atividade em Centro Cultural Usiminas. Temos R$ 160 no total para ingressos. Qual sessão comporta todo o grupo, cabe no orçamento e permite chegar antes do início? Se nenhuma atender, explique o motivo. Programação e dados desta demonstração são simulados.",
+  "criterio_humano": "Sessões válidas: 19:00. Chegada: 15:05.",
+  "envio_iniciado_em": "2026-12-18T17:41:50.567133+00:00",
+  "estimativa_usd": "0.0343980",
+  "tarefa_id": "f77ab7a4-a001-4536-b10d-62ecab087de1",
+  "tarefa": {
+    "tarefa_id": "f77ab7a4-a001-4536-b10d-62ecab087de1",
+    "pedido": "Somos 4 pessoas. No dia 2026-12-22, sairemos de Usipa às 14:50, de carro, e queremos participar de uma atividade em Centro Cultural Usiminas. Temos R$ 160 no total para ingressos. Qual sessão comporta todo o grupo, cabe no orçamento e permite chegar antes do início? Se nenhuma atender, explique o motivo. Programação e dados desta demonstração são simulados.",
+    "status": "concluida",
+    "criada_em": "2026-12-18T17:41:51.792863+00:00",
+    "atualizada_em": "2026-12-18T17:42:02.234390+00:00",
+    "orcamento": {
+      "teto_unidades": 50000,
+      "gasto_confirmado_unidades": 50000,
+      "reservado_unidades": 0,
+      "disponivel_unidades": 0
+    },
+    "comprovantes_pagamento": [
+      {
+        "transacao": "0x120115497a41be33072f41e3daad1e0f74c33838562afadad17507b00394bfc5",
+        "valor_unidades": 30000
+      },
+      {
+        "transacao": "0xcb4ffa1b590c3aedc8c6bce5cc283d6b63eb18f4e9baabc2d06dd99341509625",
+        "valor_unidades": 20000
+      }
+    ],
+    "resultado": {
+      "status": "concluida",
+      "resposta": "Recomendo a sessão das **19h de Peça de teatro**, no **Centro Cultural Usiminas**, em **22/12/2026**.\n\nHá vagas para as **4 pessoas**, e os ingressos custam **R$ 38,00 por pessoa — R$ 152,00 no total**, dentro do orçamento de **R$ 160,00**.\n\nSaindo às **14h50 de carro**, vocês chegam por volta das **15h05 de 22/12/2026**, com **3h55 de antecedência**.\n\nA sessão das **15h** (Centro Cultural Usiminas) foi descartada porque vocês chegariam **5 minutos após o início**.\n\n*Informações simuladas. A consulta não reserva ingressos.*",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 18730,
+        "outputTokens": 690,
+        "totalTokens": 19420
+      },
+      "gasto_usdc_teste": "0.050000",
+      "reservado_usdc_teste": "0.000000",
+      "orcamento": {
+        "teto_unidades": 50000,
+        "gasto_confirmado_unidades": 50000,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [
+        {
+          "transacao": "0x120115497a41be33072f41e3daad1e0f74c33838562afadad17507b00394bfc5",
+          "valor_usdc_teste": "0.030000",
+          "explorador": "https://base-sepolia.blockscout.com/tx/0x120115497a41be33072f41e3daad1e0f74c33838562afadad17507b00394bfc5"
+        },
+        {
+          "transacao": "0xcb4ffa1b590c3aedc8c6bce5cc283d6b63eb18f4e9baabc2d06dd99341509625",
+          "valor_usdc_teste": "0.020000",
+          "explorador": "https://base-sepolia.blockscout.com/tx/0xcb4ffa1b590c3aedc8c6bce5cc283d6b63eb18f4e9baabc2d06dd99341509625"
+        }
+      ],
+      "bloqueios_compra": [],
+      "consultas_confirmadas": [
+        {
+          "servico": "bilheteria",
+          "pedido": {
+            "data": "2026-12-22"
+          },
+          "dados_recebidos": {
+            "data": "2026-12-22",
+            "consultado_em": "2026-12-18T17:41:57.856011Z",
+            "dados_simulados": true,
+            "sessoes": [
+              {
+                "sessao_id": "centro-cultural-usiminas-2026-12-22-1500",
+                "atracao_id": "centro-cultural-usiminas",
+                "atividade": "Peça de teatro — demonstração fictícia",
+                "horario": "15:00:00",
+                "duracao_minutos": 75,
+                "preco_final_brl": "38.00",
+                "vagas_disponiveis": 6
+              },
+              {
+                "sessao_id": "centro-cultural-usiminas-2026-12-22-1900",
+                "atracao_id": "centro-cultural-usiminas",
+                "atividade": "Peça de teatro — demonstração fictícia",
+                "horario": "19:00:00",
+                "duracao_minutos": 75,
+                "preco_final_brl": "38.00",
+                "vagas_disponiveis": 12
+              },
+              {
+                "sessao_id": "centro-cultural-aperam-2026-12-22-1000",
+                "atracao_id": "centro-cultural-aperam",
+                "atividade": "Oficina de artes para famílias — demonstração fictícia",
+                "horario": "10:00:00",
+                "duracao_minutos": 90,
+                "preco_final_brl": "15.00",
+                "vagas_disponiveis": 3
+              },
+              {
+                "sessao_id": "centro-cultural-aperam-2026-12-22-1400",
+                "atracao_id": "centro-cultural-aperam",
+                "atividade": "Oficina de artes para famílias — demonstração fictícia",
+                "horario": "14:00:00",
+                "duracao_minutos": 90,
+                "preco_final_brl": "15.00",
+                "vagas_disponiveis": 8
+              },
+              {
+                "sessao_id": "usipa-2026-12-22-0930",
+                "atracao_id": "usipa",
+                "atividade": "Visita educativa sobre conservação da fauna — CEBUS — demonstração fictícia",
+                "horario": "09:30:00",
+                "duracao_minutos": 120,
+                "preco_final_brl": "28.00",
+                "vagas_disponiveis": 4
+              },
+              {
+                "sessao_id": "usipa-2026-12-22-1400",
+                "atracao_id": "usipa",
+                "atividade": "Visita educativa sobre conservação da fauna — CEBUS — demonstração fictícia",
+                "horario": "14:00:00",
+                "duracao_minutos": 120,
+                "preco_final_brl": "28.00",
+                "vagas_disponiveis": 10
+              }
+            ]
+          },
+          "transacao": "0x120115497a41be33072f41e3daad1e0f74c33838562afadad17507b00394bfc5"
+        },
+        {
+          "servico": "mobilidade",
+          "pedido": {
+            "origem": "usipa",
+            "destino": "centro-cultural-usiminas",
+            "saida": "2026-12-22T14:50:00-03:00",
+            "meio": "carro"
+          },
+          "dados_recebidos": {
+            "origem": "usipa",
+            "destino": "centro-cultural-usiminas",
+            "meio": "carro",
+            "saida": "2026-12-22T14:50:00-03:00",
+            "chegada_estimada": "2026-12-22T15:05:00-03:00",
+            "duracao_minutos": 15,
+            "dados_simulados": true
+          },
+          "transacao": "0xcb4ffa1b590c3aedc8c6bce5cc283d6b63eb18f4e9baabc2d06dd99341509625"
+        }
+      ]
+    }
+  },
+  "erros_automaticos": []
+}

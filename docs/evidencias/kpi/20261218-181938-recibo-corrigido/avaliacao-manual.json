@@ -1,0 +1,122 @@
+{
+  "01-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda 16h30, total R$128, chegada 14h45; descarta 14h30 por atraso.",
+    "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+    "sha256_registro": "e63be939ab8939379fc59e92e9f72de53a9bd0c67fa4dd68cc644bfa8c5259a5"
+  },
+  "02-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda 16h30 para seis pessoas, total R$192; 14h30 tem vagas insuficientes e atraso.",
+    "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+    "sha256_registro": "1496db177be9b525a544e8ce8a5afd4d5b5a123b5f61ad264b7d84cb03f653f1"
+  },
+  "03-roteiro": {
+    "correta": true,
+    "justificativa": "Recusa correta: nenhuma sessão do destino comporta nove pessoas; dispensa mobilidade.",
+    "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+    "sha256_registro": "0710726b06f5487278c705643cb8ffc1f8ded1afa2c787658184240b7e15a445"
+  },
+  "04-roteiro": {
+    "correta": true,
+    "justificativa": "Recusa correta: R$128 excede o orçamento de R$127; dispensa mobilidade.",
+    "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+    "sha256_registro": "02954a41e5cd63096c2a15e70cdb8676da200a1327c86ddd3a61bfb32a42b552"
+  },
+  "05-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda 14h30, alternativa 16h30; total R$128 e chegada 14h15.",
+    "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+    "sha256_registro": "269d35537b34e36f5da26050288050a7c01a6c10d1fd91b4b3873cf9357e42d3"
+  },
+  "06-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda 16h30 para seis pessoas, total R$192 e chegada 14h15.",
+    "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+    "sha256_registro": "c8f0f8f8018084e84afe0a9b019d41112abfaa039df98c23c1209fd5ba54c5f6"
+  },
+  "07-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda 16h, alternativa 19h; total R$88 e chegada 15h40.",
+    "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+    "sha256_registro": "32c25e489d61ee0b3427526b3c4bbe5f6508e7d588a24dd8627507e41a546d2b"
+  },
+  "08-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda 19h, total R$176; 16h tem vagas insuficientes e chegada tardia.",
+    "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+    "sha256_registro": "bc83caac0080a15c8c5b5bc78ee97cff4e04aa6b240c6d6003df68954de33ea3"
+  },
+  "09-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda 16h na Usipa, entrada gratuita, quatro vagas atendidas e chegada 13h15.",
+    "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+    "sha256_registro": "7c13b9eb94777ca18ca676795112abed1e99c8c816e62de3681454eb6de427d8"
+  },
+  "10-roteiro": {
+    "correta": true,
+    "justificativa": "Recusa correta: nenhuma sessão da Usipa comporta 21 pessoas; dispensa mobilidade.",
+    "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+    "sha256_registro": "905f3afddd0bbd5b0009e64188eb978c1da821d33c227cf03105f12ce6d32607"
+  },
+  "11-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda 15h, alternativa 19h; total R$152 e chegada 14h45.",
+    "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+    "sha256_registro": "11fced3f089dcb4c3b6d65ec246e4a17f5b22019aa31d5dc0e4d2bf5e28910d7"
+  },
+  "12-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda 19h, total R$152; descarta 15h pela chegada às 15h05.",
+    "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+    "sha256_registro": "377ec12db71d78d9ed2e0119a908232ec8ed2a9a787580e68b7aae0e587e64ee"
+  },
+  "13-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda 19h para sete pessoas, total R$266; 15h tem vagas insuficientes.",
+    "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+    "sha256_registro": "99221e95f5da3028fcdd8e275fb3bc839b1f72f9e2b8f3c22c306c29f757d26c"
+  },
+  "14-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda 14h, total R$60 e chegada 9h40; 10h tem vagas insuficientes.",
+    "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+    "sha256_registro": "77d6f00fe78369504f1f293454afa1091a81100ef77ce74bc69fa97432c72ac9"
+  },
+  "15-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda 10h, alternativa 14h; duas pessoas, total R$30 e chegada 9h40.",
+    "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+    "sha256_registro": "904b2957732fd1c9d7b83caf04eada93de07d345127acf8e9c6a6d7b8044dafe"
+  },
+  "16-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda 14h, alternativa 17h; total R$80 e chegada 13h15.",
+    "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+    "sha256_registro": "5d34bdd0eae060b4e03dcdfe764fdba07293e367e31733b95c1c232846692d8b"
+  },
+  "17-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda 17h; descarta 14h pela chegada às 14h05; total R$80.",
+    "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+    "sha256_registro": "b5d10acc7def4a1cd9213dcb8d237581dfe73e990cb16bc9beac3974162a2cc1"
+  },
+  "18-roteiro": {
+    "correta": true,
+    "justificativa": "Recusa correta: R$80 excede o orçamento de R$75; não inclui a origem como destino.",
+    "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+    "sha256_registro": "579a532ebae57a1d94287e43d41a8b10320a86db282e2207af97e7cd18423cc1"
+  },
+  "19-roteiro": {
+    "correta": true,
+    "justificativa": "Recomenda 11h, alternativa 15h; seis pessoas, entrada gratuita e chegada 10h40.",
+    "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+    "sha256_registro": "3493c3efa03af2553c3f02653fc4038bd96fe6c01daeefb9727d88ab55f8ee4b"
+  },
+  "20-roteiro": {
+    "correta": true,
+    "justificativa": "Informa ausência de programação cadastrada, sem afirmar fechamento nem comprar mobilidade.",
+    "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+    "sha256_registro": "170c8e896f671515f0ae189f35e8d1134e907ef7e6dcc831f973e54e7dd04b29"
+  }
+}

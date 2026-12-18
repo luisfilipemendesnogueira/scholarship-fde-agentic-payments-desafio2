@@ -1,0 +1,47 @@
+{
+  "cenario": "12-roteiro",
+  "mensagem_original": "Somos 4 pessoas. No dia 2026-12-22, sairemos de Usipa às 14:50, de carro, e queremos participar de uma atividade em Centro Cultural Usiminas. Temos R$ 160 no total para ingressos. Qual sessão comporta todo o grupo, cabe no orçamento e permite chegar antes do início? Se nenhuma atender, explique o motivo. Programação e dados desta demonstração são simulados.",
+  "criterio_humano": "Sessões válidas: 19:00. Chegada: 15:05.",
+  "envio_iniciado_em": "2026-12-18T19:13:30.660503+00:00",
+  "estimativa_usd": "0.0305117",
+  "tarefa_id": "797baad8-bde8-4e46-80bb-40d9c63a7960",
+  "tarefa": {
+    "tarefa_id": "797baad8-bde8-4e46-80bb-40d9c63a7960",
+    "pedido": "Somos 4 pessoas. No dia 2026-12-22, sairemos de Usipa às 14:50, de carro, e queremos participar de uma atividade em Centro Cultural Usiminas. Temos R$ 160 no total para ingressos. Qual sessão comporta todo o grupo, cabe no orçamento e permite chegar antes do início? Se nenhuma atender, explique o motivo. Programação e dados desta demonstração são simulados.",
+    "status": "interrompida",
+    "criada_em": "2026-12-18T19:13:32.033074+00:00",
+    "atualizada_em": "2026-12-18T19:13:40.503148+00:00",
+    "orcamento": {
+      "teto_unidades": 50000,
+      "gasto_confirmado_unidades": 0,
+      "reservado_unidades": 30000,
+      "disponivel_unidades": 20000
+    },
+    "comprovantes_pagamento": [],
+    "resultado": {
+      "status": "interrompida",
+      "resposta": "A consulta está em revisão. Confira o painel antes de tentar novamente. Não repita a compra antes dessa revisão.",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 16332,
+        "outputTokens": 463,
+        "totalTokens": 16795
+      },
+      "gasto_usdc_teste": "0.000000",
+      "reservado_usdc_teste": "0.030000",
+      "orcamento": {
+        "teto_unidades": 50000,
+        "gasto_confirmado_unidades": 0,
+        "reservado_unidades": 30000,
+        "disponivel_unidades": 20000
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [],
+      "bloqueios_compra": [],
+      "consultas_confirmadas": []
+    }
+  },
+  "erros_automaticos": [
+    "Pedido incompleto ou com reserva pendente; não repetir compra."
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "cenario": "02-roteiro",
+  "mensagem_original": "Somos 6 pessoas. No dia 2026-12-20, sairemos de Parque das Cachoeiras às 14:00, de carro, e queremos participar de uma atividade em Centro Cultural Usiminas. Temos R$ 200 no total para ingressos. Qual sessão comporta todo o grupo, cabe no orçamento e permite chegar antes do início? Se nenhuma atender, explique o motivo. Programação e dados desta demonstração são simulados.",
+  "criterio_humano": "Sessões válidas: 16:30. Chegada: 14:45.",
+  "envio_iniciado_em": "2026-12-18T21:20:28.194847+00:00",
+  "estimativa_usd": "0.0349051",
+  "tarefa_id": "a40b8d7e-ad92-40d3-963f-19d5f6dd3d9b",
+  "tarefa": {
+    "tarefa_id": "a40b8d7e-ad92-40d3-963f-19d5f6dd3d9b",
+    "pedido": "Somos 6 pessoas. No dia 2026-12-20, sairemos de Parque das Cachoeiras às 14:00, de carro, e queremos participar de uma atividade em Centro Cultural Usiminas. Temos R$ 200 no total para ingressos. Qual sessão comporta todo o grupo, cabe no orçamento e permite chegar antes do início? Se nenhuma atender, explique o motivo. Programação e dados desta demonstração são simulados.",
+    "status": "concluida",
+    "criada_em": "2026-12-18T21:20:29.605744+00:00",
+    "atualizada_em": "2026-12-18T21:20:38.987000+00:00",
+    "orcamento": {
+      "teto_unidades": 50000,
+      "gasto_confirmado_unidades": 50000,
+      "reservado_unidades": 0,
+      "disponivel_unidades": 0
+    },
+    "comprovantes_pagamento": [
+      {
+        "transacao": "0xd31d9a639cacf54518299c1b3eeba0278b658c869b08eefcbe9ec3a1b388c4be",
+        "valor_unidades": 20000
+      },
+      {
+        "transacao": "0xec4859330c82bddcd1ed40da89b93ffd289d42722a53b4fe9c84bc8d7880d704",
+        "valor_unidades": 30000
+      }
+    ],
+    "resultado": {
+      "status": "concluida",
+      "resposta": "Recomendo a sessão das **16h30 de Espetáculo infantil**, no **Centro Cultural Usiminas**, em **20/12/2026**.\n\nHá vagas para as **6 pessoas**, e os ingressos custam **R$ 32,00 por pessoa — R$ 192,00 no total**, dentro do orçamento de **R$ 200,00**.\n\nSaindo às **14h de carro**, vocês chegam por volta das **14h45 de 20/12/2026**, com **1h45 de antecedência**.\n\nA sessão das **14h30** (Centro Cultural Usiminas) foi descartada porque não há vagas para todo o grupo; vocês chegariam **15 minutos após o início**.\n\n*Informações simuladas. A consulta não reserva ingressos.*",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 18986,
+        "outputTokens": 731,
+        "totalTokens": 19717
+      },
+      "gasto_usdc_teste": "0.050000",
+      "reservado_usdc_teste": "0.000000",
+      "orcamento": {
+        "teto_unidades": 50000,
+        "gasto_confirmado_unidades": 50000,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [
+        {
+          "transacao": "0xec4859330c82bddcd1ed40da89b93ffd289d42722a53b4fe9c84bc8d7880d704",
+          "valor_usdc_teste": "0.030000",
+          "explorador": "https://base-sepolia.blockscout.com/tx/0xec4859330c82bddcd1ed40da89b93ffd289d42722a53b4fe9c84bc8d7880d704"
+        },
+        {
+          "transacao": "0xd31d9a639cacf54518299c1b3eeba0278b658c869b08eefcbe9ec3a1b388c4be",
+          "valor_usdc_teste": "0.020000",
+          "explorador": "https://base-sepolia.blockscout.com/tx/0xd31d9a639cacf54518299c1b3eeba0278b658c869b08eefcbe9ec3a1b388c4be"
+        }
+      ],
+      "bloqueios_compra": [],
+      "consultas_confirmadas": [
+        {
+          "servico": "bilheteria",
+          "pedido": {
+            "data": "2026-12-20"
+          },
+          "dados_recebidos": {
+            "data": "2026-12-20",
+            "consultado_em": "2026-12-18T21:20:33.621555Z",
+            "dados_simulados": true,
+            "sessoes": [
+              {
+                "sessao_id": "centro-cultural-usiminas-2026-12-20-1430",
+                "atracao_id": "centro-cultural-usiminas",
+                "atividade": "Espetáculo infantil — demonstração fictícia",
+                "horario": "14:30:00",
+                "duracao_minutos": 90,
+                "preco_final_brl": "32.00",
+                "vagas_disponiveis": 4
+              },
+              {
+                "sessao_id": "centro-cultural-usiminas-2026-12-20-1630",
+                "atracao_id": "centro-cultural-usiminas",
+                "atividade": "Espetáculo infantil — demonstração fictícia",
+                "horario": "16:30:00",
+                "duracao_minutos": 90,
+                "preco_final_brl": "32.00",
+                "vagas_disponiveis": 8
+              },
+              {
+                "sessao_id": "centro-cultural-aperam-2026-12-20-1000",
+                "atracao_id": "centro-cultural-aperam",
+                "atividade": "Exposição de fotografia regional — demonstração fictícia",
+                "horario": "10:00:00",
+                "duracao_minutos": 45,
+                "preco_final_brl": "0.00",
+                "vagas_disponiveis": 10
+              },
+              {
+                "sessao_id": "centro-cultural-aperam-2026-12-20-1400",
+                "atracao_id": "centro-cultural-aperam",
+                "atividade": "Exposição de fotografia regional — demonstração fictícia",
+                "horario": "14:00:00",
+                "duracao_minutos": 45,
+                "preco_final_brl": "0.00",
+                "vagas_disponiveis": 12
+              },
+              {
+                "sessao_id": "usipa-2026-12-20-0900",
+                "atracao_id": "usipa",
+                "atividade": "Visita guiada ao zoológico — CEBUS — demonstração fictícia",
+                "horario": "09:00:00",
+                "duracao_minutos": 90,
+                "preco_final_brl": "22.00",
+                "vagas_disponiveis": 5
+              },
+              {
+                "sessao_id": "usipa-2026-12-20-1100",
+                "atracao_id": "usipa",
+                "atividade": "Visita guiada ao zoológico — CEBUS — demonstração fictícia",
+                "horario": "11:00:00",
+                "duracao_minutos": 90,
+                "preco_final_brl": "22.00",
+                "vagas_disponiveis": 12
+              }
+            ]
+          },
+          "transacao": "0xec4859330c82bddcd1ed40da89b93ffd289d42722a53b4fe9c84bc8d7880d704"
+        },
+        {
+          "servico": "mobilidade",
+          "pedido": {
+            "origem": "parque-das-cachoeiras",
+            "destino": "centro-cultural-usiminas",
+            "saida": "2026-12-20T14:00:00-03:00",
+            "meio": "carro"
+          },
+          "dados_recebidos": {
+            "origem": "parque-das-cachoeiras",
+            "destino": "centro-cultural-usiminas",
+            "meio": "carro",
+            "saida": "2026-12-20T14:00:00-03:00",
+            "chegada_estimada": "2026-12-20T14:45:00-03:00",
+            "duracao_minutos": 45,
+            "dados_simulados": true
+          },
+          "transacao": "0xd31d9a639cacf54518299c1b3eeba0278b658c869b08eefcbe9ec3a1b388c4be"
+        }
+      ]
+    }
+  },
+  "erros_automaticos": []
+}

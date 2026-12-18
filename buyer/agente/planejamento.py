@@ -186,7 +186,10 @@ def bilheteria_descarta_todas(
     pessoas: int | None,
     limite: Decimal | None,
 ) -> bool:
-    """Verifica se vagas ou preço já eliminam todas as sessões."""
+    """Verifica se não há sessões ou se vagas/preço eliminam todas."""
+    if dados.get("sessoes") == []:
+        return True
+
     if pessoas is None or pessoas <= 0:
         return False
 

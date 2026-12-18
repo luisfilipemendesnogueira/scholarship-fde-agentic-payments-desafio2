@@ -25,6 +25,15 @@ def filtrar_consultas(
     termo distintivo do identificador; se não houver local explícito, mantém todos.
     """
     atual = texto_normalizado(mensagem_atual(pedido))
+    # O local de saída não é automaticamente um destino desejado.
+    # Só remove origens explícitas seguidas de um horário reconhecido.
+    atual = re.sub(
+        r"\b(?:sairemos|saimos|saindo|partiremos|partimos|partindo)\s+"
+        r"(?:de|do|da)\s+[^.!?;\n]+?\s+as\s+"
+        r"\d{1,2}(?::\d{2}|h(?:\d{2})?)?(?!\d)",
+        " ",
+        atual,
+    )
     locais = {
         s["atracao_id"]
         for c in consultas
@@ -74,3 +83,23 @@ def precisa_chegada(pedido: str) -> bool:
             atual,
         )
     )
+
+
+def pedido_vincula_trajeto_a_sessao(pedido: str) -> bool:
+    """Reconhece pedidos explícitos de sessão, preservando trajeto independente.
+
+    Reconhecimento conservador da mensagem atual, não interpretação universal
+    de linguagem natural. A finalidade fornecida pelo modelo não é suficiente
+    para dispensar a verificação de uma sessão pedida pelo viajante.
+    """
+    atual = texto_normalizado(mensagem_atual(pedido))
+    if not re.search(r"\b(?:sessao|sessoes|espetaculo|espetaculos)\b", atual):
+        return False
+
+    independente = re.search(
+        r"\b(?:trajeto|deslocamento)\b[^.!?\n]{0,120}"
+        r"\b(?:independente(?:mente)?|mesmo\s+sem\s+"
+        r"(?:vagas|sessoes|programacao))\b",
+        atual,
+    )
+    return independente is None
