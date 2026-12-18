@@ -69,3 +69,55 @@ Após a rodada inicial, veja as [correções e a rodada direcionada](../analises
 O argumento opcional `--cenario NOME...` permite selecionar casos; os contextos
 anteriores necessários são incluídos automaticamente. Sem `--executar`, mostra
 somente o plano, sem autenticar nem realizar chamadas AWS.
+
+
+## Verificações de destino e necessidade de mobilidade
+
+O buyer distingue a origem do destino em construções explícitas como
+“sairemos de Usipa às 13:00”. O local de saída não é incluído automaticamente
+como alternativa de passeio. Esse reconhecimento textual é conservador.
+
+Quando o pedido solicita uma sessão ou espetáculo, a ferramenta verifica
+a bilheteria da data antes de comprar mobilidade, mesmo se o modelo informar
+a finalidade como trajeto. Programação vazia ou sessões descartadas por vagas
+ou preço dispensam essa compra. Pedidos explícitos de trajeto independente,
+como “quero o trajeto mesmo sem vagas”, continuam permitidos.
+
+Essas verificações não resolvem pagamentos anteriormente incertos.
+Reservas existentes devem permanecer preservadas até reconciliação.
+Alterações locais só afetam o worker remoto após empacotamento, síntese
+e deploy manual. Novas execuções devem usar evidências próprias, sem
+reclassificar resultados históricos.
+
+
+## Diagnóstico das etapas de pagamento
+
+O buyer registra `pagamento_falha_etapa` com a etapa da compra e o tipo
+da exceção, sem mensagem completa, cabeçalhos ou assinatura.
+
+Quando recebe um hash válido na resposta de liquidação, registra
+`pagamento_transacao_observada` antes da conferência blockchain.
+Esse registro não é comprovante de pagamento confirmado: a transferência
+esperada ainda precisa ser verificada.
+
+Esses logs auxiliam a investigação de novas execuções após a publicação.
+Não recuperam causas de falhas históricas, não repetem pagamentos e não
+liberam reservas. A coleta de diagnósticos deve exibir somente os campos
+sanitizados, sem copiar mensagens completas dos provedores.
+
+
+## Recibo temporariamente indisponível
+
+Se o RPC responder `TransactionNotFound`, o buyer consulta o mesmo hash
+até quatro vezes, com um segundo entre tentativas. São novas leituras
+do recibo, sem nova assinatura ou envio de pagamento.
+
+Outros erros e recibos inválidos não acionam essa repetição.
+A confirmação continua exigindo status de sucesso e a transferência
+esperada de USDC, com origem, destinatário e valor corretos.
+Se o recibo permanecer indisponível, a reserva continua pendente.
+
+O limite de quatro leituras não é um prazo total de três segundos:
+cada chamada RPC também está sujeita ao timeout de transporte.
+Esse comportamento só entra em vigor na AWS após deploy manual e
+não modifica tarefas históricas.

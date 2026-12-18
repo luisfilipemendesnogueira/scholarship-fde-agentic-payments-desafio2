@@ -1,0 +1,365 @@
+{
+  "tipo": "Rodada independente; avaliações manuais vinculadas ao hash de cada resposta.",
+  "total_planejado": 20,
+  "tarefas_com_id": 20,
+  "avaliacoes_manuais": 20,
+  "baseline_acertos": 7,
+  "agente_acertos": 20,
+  "baseline_percentual": "35",
+  "agente_percentual": "100",
+  "variacao_pontos_percentuais": "65",
+  "gasto_confirmado_usdc_teste": "0.9",
+  "reserva_pendente_usdc_teste": "0",
+  "estimativa_aws_com_margem_usd": "0.6740186",
+  "tokens_entrada": 360661,
+  "tokens_saida": 14053,
+  "casos": [
+    {
+      "caso": "01-roteiro",
+      "tarefa_id": "82d37272-53f6-422b-bb23-fe1b2dac9dfd",
+      "status": "concluida",
+      "sha256_registro": "e63be939ab8939379fc59e92e9f72de53a9bd0c67fa4dd68cc644bfa8c5259a5",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda 16h30, total R$128, chegada 14h45; descarta 14h30 por atraso.",
+        "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+        "sha256_registro": "e63be939ab8939379fc59e92e9f72de53a9bd0c67fa4dd68cc644bfa8c5259a5"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "02-roteiro",
+      "tarefa_id": "a40b8d7e-ad92-40d3-963f-19d5f6dd3d9b",
+      "status": "concluida",
+      "sha256_registro": "1496db177be9b525a544e8ce8a5afd4d5b5a123b5f61ad264b7d84cb03f653f1",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda 16h30 para seis pessoas, total R$192; 14h30 tem vagas insuficientes e atraso.",
+        "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+        "sha256_registro": "1496db177be9b525a544e8ce8a5afd4d5b5a123b5f61ad264b7d84cb03f653f1"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "03-roteiro",
+      "tarefa_id": "8bc71802-b602-487b-858d-9d439bef8e0c",
+      "status": "concluida",
+      "sha256_registro": "0710726b06f5487278c705643cb8ffc1f8ded1afa2c787658184240b7e15a445",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recusa correta: nenhuma sessão do destino comporta nove pessoas; dispensa mobilidade.",
+        "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+        "sha256_registro": "0710726b06f5487278c705643cb8ffc1f8ded1afa2c787658184240b7e15a445"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 30000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "04-roteiro",
+      "tarefa_id": "252f0371-5fca-43e8-9906-448858109bc6",
+      "status": "concluida",
+      "sha256_registro": "02954a41e5cd63096c2a15e70cdb8676da200a1327c86ddd3a61bfb32a42b552",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recusa correta: R$128 excede o orçamento de R$127; dispensa mobilidade.",
+        "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+        "sha256_registro": "02954a41e5cd63096c2a15e70cdb8676da200a1327c86ddd3a61bfb32a42b552"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 30000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "05-roteiro",
+      "tarefa_id": "fa65e2ba-98da-4657-afea-17d9ad42bf23",
+      "status": "concluida",
+      "sha256_registro": "269d35537b34e36f5da26050288050a7c01a6c10d1fd91b4b3873cf9357e42d3",
+      "baseline_correta": true,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda 14h30, alternativa 16h30; total R$128 e chegada 14h15.",
+        "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+        "sha256_registro": "269d35537b34e36f5da26050288050a7c01a6c10d1fd91b4b3873cf9357e42d3"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "06-roteiro",
+      "tarefa_id": "52ad871a-a0b0-4f81-923b-094d0f7a86fb",
+      "status": "concluida",
+      "sha256_registro": "c8f0f8f8018084e84afe0a9b019d41112abfaa039df98c23c1209fd5ba54c5f6",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda 16h30 para seis pessoas, total R$192 e chegada 14h15.",
+        "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+        "sha256_registro": "c8f0f8f8018084e84afe0a9b019d41112abfaa039df98c23c1209fd5ba54c5f6"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "07-roteiro",
+      "tarefa_id": "1b27c6ca-6144-4741-aabf-63a54de57a7d",
+      "status": "concluida",
+      "sha256_registro": "32c25e489d61ee0b3427526b3c4bbe5f6508e7d588a24dd8627507e41a546d2b",
+      "baseline_correta": true,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda 16h, alternativa 19h; total R$88 e chegada 15h40.",
+        "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+        "sha256_registro": "32c25e489d61ee0b3427526b3c4bbe5f6508e7d588a24dd8627507e41a546d2b"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "08-roteiro",
+      "tarefa_id": "a73d7878-6ae9-4fcd-9b2f-9aea00534deb",
+      "status": "concluida",
+      "sha256_registro": "bc83caac0080a15c8c5b5bc78ee97cff4e04aa6b240c6d6003df68954de33ea3",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda 19h, total R$176; 16h tem vagas insuficientes e chegada tardia.",
+        "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+        "sha256_registro": "bc83caac0080a15c8c5b5bc78ee97cff4e04aa6b240c6d6003df68954de33ea3"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "09-roteiro",
+      "tarefa_id": "a4d92127-bed3-48ad-b6e6-77efb4c98137",
+      "status": "concluida",
+      "sha256_registro": "7c13b9eb94777ca18ca676795112abed1e99c8c816e62de3681454eb6de427d8",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda 16h na Usipa, entrada gratuita, quatro vagas atendidas e chegada 13h15.",
+        "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+        "sha256_registro": "7c13b9eb94777ca18ca676795112abed1e99c8c816e62de3681454eb6de427d8"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "10-roteiro",
+      "tarefa_id": "d6245126-f086-40ad-8f40-ab1e3a1f974c",
+      "status": "concluida",
+      "sha256_registro": "905f3afddd0bbd5b0009e64188eb978c1da821d33c227cf03105f12ce6d32607",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recusa correta: nenhuma sessão da Usipa comporta 21 pessoas; dispensa mobilidade.",
+        "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+        "sha256_registro": "905f3afddd0bbd5b0009e64188eb978c1da821d33c227cf03105f12ce6d32607"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 30000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "11-roteiro",
+      "tarefa_id": "feae7b5c-e9d9-4bff-b2a6-d5c7059e296a",
+      "status": "concluida",
+      "sha256_registro": "11fced3f089dcb4c3b6d65ec246e4a17f5b22019aa31d5dc0e4d2bf5e28910d7",
+      "baseline_correta": true,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda 15h, alternativa 19h; total R$152 e chegada 14h45.",
+        "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+        "sha256_registro": "11fced3f089dcb4c3b6d65ec246e4a17f5b22019aa31d5dc0e4d2bf5e28910d7"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "12-roteiro",
+      "tarefa_id": "96d9055b-60e7-4436-8079-81a36b0bbda4",
+      "status": "concluida",
+      "sha256_registro": "377ec12db71d78d9ed2e0119a908232ec8ed2a9a787580e68b7aae0e587e64ee",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda 19h, total R$152; descarta 15h pela chegada às 15h05.",
+        "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+        "sha256_registro": "377ec12db71d78d9ed2e0119a908232ec8ed2a9a787580e68b7aae0e587e64ee"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "13-roteiro",
+      "tarefa_id": "9eaa0b55-4a7e-474e-8670-80fb263926e8",
+      "status": "concluida",
+      "sha256_registro": "99221e95f5da3028fcdd8e275fb3bc839b1f72f9e2b8f3c22c306c29f757d26c",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda 19h para sete pessoas, total R$266; 15h tem vagas insuficientes.",
+        "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+        "sha256_registro": "99221e95f5da3028fcdd8e275fb3bc839b1f72f9e2b8f3c22c306c29f757d26c"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "14-roteiro",
+      "tarefa_id": "87a17986-59f0-4add-9748-46f13f4021e6",
+      "status": "concluida",
+      "sha256_registro": "77d6f00fe78369504f1f293454afa1091a81100ef77ce74bc69fa97432c72ac9",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda 14h, total R$60 e chegada 9h40; 10h tem vagas insuficientes.",
+        "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+        "sha256_registro": "77d6f00fe78369504f1f293454afa1091a81100ef77ce74bc69fa97432c72ac9"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "15-roteiro",
+      "tarefa_id": "1dfca671-5367-466e-87f6-4ac3905f4346",
+      "status": "concluida",
+      "sha256_registro": "904b2957732fd1c9d7b83caf04eada93de07d345127acf8e9c6a6d7b8044dafe",
+      "baseline_correta": true,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda 10h, alternativa 14h; duas pessoas, total R$30 e chegada 9h40.",
+        "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+        "sha256_registro": "904b2957732fd1c9d7b83caf04eada93de07d345127acf8e9c6a6d7b8044dafe"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "16-roteiro",
+      "tarefa_id": "29a83d4a-4f49-439b-99d4-2892822e39d2",
+      "status": "concluida",
+      "sha256_registro": "5d34bdd0eae060b4e03dcdfe764fdba07293e367e31733b95c1c232846692d8b",
+      "baseline_correta": true,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda 14h, alternativa 17h; total R$80 e chegada 13h15.",
+        "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+        "sha256_registro": "5d34bdd0eae060b4e03dcdfe764fdba07293e367e31733b95c1c232846692d8b"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "17-roteiro",
+      "tarefa_id": "4dfe9193-b38f-49d3-b2f9-64a1bafb312e",
+      "status": "concluida",
+      "sha256_registro": "b5d10acc7def4a1cd9213dcb8d237581dfe73e990cb16bc9beac3974162a2cc1",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda 17h; descarta 14h pela chegada às 14h05; total R$80.",
+        "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+        "sha256_registro": "b5d10acc7def4a1cd9213dcb8d237581dfe73e990cb16bc9beac3974162a2cc1"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "18-roteiro",
+      "tarefa_id": "f2c6c187-87b7-4aeb-a2f8-9eab8456f0c8",
+      "status": "concluida",
+      "sha256_registro": "579a532ebae57a1d94287e43d41a8b10320a86db282e2207af97e7cd18423cc1",
+      "baseline_correta": false,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recusa correta: R$80 excede o orçamento de R$75; não inclui a origem como destino.",
+        "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+        "sha256_registro": "579a532ebae57a1d94287e43d41a8b10320a86db282e2207af97e7cd18423cc1"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 30000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "19-roteiro",
+      "tarefa_id": "274265d8-5fd7-499c-a9eb-da95b844dc90",
+      "status": "concluida",
+      "sha256_registro": "3493c3efa03af2553c3f02653fc4038bd96fe6c01daeefb9727d88ab55f8ee4b",
+      "baseline_correta": true,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Recomenda 11h, alternativa 15h; seis pessoas, entrada gratuita e chegada 10h40.",
+        "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+        "sha256_registro": "3493c3efa03af2553c3f02653fc4038bd96fe6c01daeefb9727d88ab55f8ee4b"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "20-roteiro",
+      "tarefa_id": "65e4b3fb-b5c4-49c3-834f-e7b97cf74404",
+      "status": "concluida",
+      "sha256_registro": "170c8e896f671515f0ae189f35e8d1134e907ef7e6dcc831f973e54e7dd04b29",
+      "baseline_correta": true,
+      "revisao": {
+        "correta": true,
+        "justificativa": "Informa ausência de programação cadastrada, sem afirmar fechamento nem comprar mobilidade.",
+        "metodo": "Revisão semântica assistida na conversa, a partir das respostas e consultas fornecidas pelo operador, comparadas aos critérios do plano; não é inferência automática de acerto pelo status.",
+        "sha256_registro": "170c8e896f671515f0ae189f35e8d1134e907ef7e6dcc831f973e54e7dd04b29"
+      },
+      "agente_correto": true,
+      "erros_financeiros_ou_execucao": [],
+      "gasto_unidades": 30000,
+      "reservado_unidades": 0
+    }
+  ],
+  "limites": [
+    "Casos planejados sem conclusão ou revisão não contam como acerto.",
+    "Baseline local sobre dados fictícios; não mede desempenho humano.",
+    "Não representa taxa de acerto em produção nem experimento A/B.",
+    "Estimativa por tokens com margem; não é leitura ou teto da fatura AWS.",
+    "Comprovantes são os registros do backend, sem nova verificação on-chain."
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "tipo": "Nova rodada real executada pelo usuário; coleta somente de leitura no DynamoDB.",
+  "coletado_em": "2026-12-16T12:08:32.108661+00:00",
+  "commit_na_coleta": "f1a0d79a5bc639749f345028c527199cf819c75d",
+  "limite_commit": "Commit observado na coleta; não é atestado do commit em execução nas Lambdas no instante de cada tarefa.",
+  "teto_por_tarefa_unidades": 50000,
+  "casos": [
+    {
+      "caso": "A",
+      "tarefa_id": "abc95ebe-0b71-4570-9e23-3797b3c036cd",
+      "arquivo": "caso-a.json",
+      "decisao_correta": true,
+      "gasto_confirmado_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "B",
+      "tarefa_id": "81657ee0-ddf3-4d7a-8d77-6d33e0b9bc8f",
+      "arquivo": "caso-b.json",
+      "decisao_correta": true,
+      "gasto_confirmado_unidades": 50000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "C",
+      "tarefa_id": "3e47bb5e-be6c-48b8-a6fd-b8ff65bebb78",
+      "arquivo": "caso-c.json",
+      "decisao_correta": true,
+      "gasto_confirmado_unidades": 30000,
+      "reservado_unidades": 0
+    },
+    {
+      "caso": "D",
+      "tarefa_id": "e0e80d21-7792-4857-b9e1-cfd5bc794041",
+      "arquivo": "caso-d.json",
+      "decisao_correta": true,
+      "gasto_confirmado_unidades": 30000,
+      "reservado_unidades": 0
+    }
+  ],
+  "baseline_correta": 0,
+  "agente_correto": 4,
+  "total_casos": 4,
+  "kpi_baseline_percentual": 0,
+  "kpi_agente_percentual": 100,
+  "variacao_pontos_percentuais": 100,
+  "gasto_confirmado_usdc_teste": "0.160000",
+  "reserva_pendente_usdc_teste": "0.000000",
+  "novas_compras_na_coleta": 0,
+  "novas_inferencias_na_coleta": 0,
+  "limitacoes": [
+    "Amostra de quatro casos fictícios, não estimativa de acerto em produção.",
+    "C e D explicitam dispensa de mobilidade se não houver candidata; não são prompts literalmente idênticos aos históricos.",
+    "Comprovantes exportados do backend; sem nova verificação independente dos recibos on-chain nesta coleta.",
+    "A rodada anterior de 75% e suas falhas são preservadas."
+  ]
+}

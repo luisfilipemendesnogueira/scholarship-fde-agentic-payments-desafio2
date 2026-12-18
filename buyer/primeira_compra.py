@@ -4,11 +4,13 @@ import argparse
 import json
 from datetime import date
 from decimal import Decimal
+from time import sleep
 
 import httpx
 from eth_utils.crypto import keccak
 from hexbytes import HexBytes
 from web3 import Web3
+from web3.exceptions import TransactionNotFound
 
 from buyer.orcamento.memoria import Orcamento
 from buyer.pagamentos.assinatura import BUYER, SELLER, USDC, AssinadorKMS, ChaveKMS
@@ -28,7 +30,14 @@ ABI_SALDO = [
 
 
 def confirmar_transferencia(web3: Web3, transacao: str, valor: int) -> None:
-    recibo = web3.eth.get_transaction_receipt(HexBytes(transacao))
+    for tentativa in range(4):
+        try:
+            recibo = web3.eth.get_transaction_receipt(HexBytes(transacao))
+            break
+        except TransactionNotFound:
+            if tentativa == 3:
+                raise
+            sleep(1)
 
     if recibo["status"] != 1:
         raise ValueError("A transação falhou na blockchain.")

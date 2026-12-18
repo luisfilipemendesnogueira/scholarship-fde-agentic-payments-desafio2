@@ -1,0 +1,70 @@
+{
+  "cenario": "20-roteiro",
+  "mensagem_original": "Somos 4 pessoas. No dia 2026-12-25, sairemos de Usipa às 12:00, de carro, e queremos participar de uma atividade em Centro Cultural Usiminas. Temos R$ 150 no total para ingressos. Qual sessão comporta todo o grupo, cabe no orçamento e permite chegar antes do início? Se nenhuma atender, explique o motivo. Programação e dados desta demonstração são simulados.",
+  "criterio_humano": "Sessões válidas: nenhuma; recusa correta. Chegada: 12:15.",
+  "envio_iniciado_em": "2026-12-18T19:29:44.277553+00:00",
+  "estimativa_usd": "0.0239238",
+  "tarefa_id": "fa68609f-845d-4bc1-bf9e-7d2cfde046f5",
+  "tarefa": {
+    "tarefa_id": "fa68609f-845d-4bc1-bf9e-7d2cfde046f5",
+    "pedido": "Somos 4 pessoas. No dia 2026-12-25, sairemos de Usipa às 12:00, de carro, e queremos participar de uma atividade em Centro Cultural Usiminas. Temos R$ 150 no total para ingressos. Qual sessão comporta todo o grupo, cabe no orçamento e permite chegar antes do início? Se nenhuma atender, explique o motivo. Programação e dados desta demonstração são simulados.",
+    "status": "concluida",
+    "criada_em": "2026-12-18T19:29:45.616635+00:00",
+    "atualizada_em": "2026-12-18T19:29:53.546374+00:00",
+    "orcamento": {
+      "teto_unidades": 50000,
+      "gasto_confirmado_unidades": 30000,
+      "reservado_unidades": 0,
+      "disponivel_unidades": 20000
+    },
+    "comprovantes_pagamento": [
+      {
+        "transacao": "0x3d3489cd191cbd85fc7a92b400740873ab2de1383caf835f75bf7e881c7a96bf",
+        "valor_unidades": 30000
+      }
+    ],
+    "resultado": {
+      "status": "concluida",
+      "resposta": "Não há programação cadastrada para essa data. Isso não significa que os locais estejam fechados.\n\n*Informações simuladas. A consulta não reserva ingressos.*",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 10848,
+        "outputTokens": 362,
+        "totalTokens": 11210
+      },
+      "gasto_usdc_teste": "0.030000",
+      "reservado_usdc_teste": "0.000000",
+      "orcamento": {
+        "teto_unidades": 50000,
+        "gasto_confirmado_unidades": 30000,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 20000
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [
+        {
+          "transacao": "0x3d3489cd191cbd85fc7a92b400740873ab2de1383caf835f75bf7e881c7a96bf",
+          "valor_usdc_teste": "0.030000",
+          "explorador": "https://base-sepolia.blockscout.com/tx/0x3d3489cd191cbd85fc7a92b400740873ab2de1383caf835f75bf7e881c7a96bf"
+        }
+      ],
+      "bloqueios_compra": [],
+      "consultas_confirmadas": [
+        {
+          "servico": "bilheteria",
+          "pedido": {
+            "data": "2026-12-25"
+          },
+          "dados_recebidos": {
+            "data": "2026-12-25",
+            "consultado_em": "2026-12-18T19:29:51.741544Z",
+            "dados_simulados": true,
+            "sessoes": []
+          },
+          "transacao": "0x3d3489cd191cbd85fc7a92b400740873ab2de1383caf835f75bf7e881c7a96bf"
+        }
+      ]
+    }
+  },
+  "erros_automaticos": []
+}

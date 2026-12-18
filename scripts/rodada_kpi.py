@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 from collections.abc import Callable
+from contextlib import closing
 from decimal import Decimal
 from getpass import getpass
 from pathlib import Path
@@ -81,10 +82,12 @@ def executar_com_login(plano: dict[str, Any], pasta: Path, email: str) -> None:
     from botocore import UNSIGNED
     from botocore.config import Config
 
-    with boto3.client(
-        "cognito-idp",
-        region_name="us-east-1",
-        config=Config(signature_version=UNSIGNED, retries={"total_max_attempts": 1}),
+    with closing(
+        boto3.client(
+            "cognito-idp",
+            region_name="us-east-1",
+            config=Config(signature_version=UNSIGNED, retries={"total_max_attempts": 1}),
+        )
     ) as cognito:
         auth = cognito.initiate_auth(
             ClientId=CLIENTE,

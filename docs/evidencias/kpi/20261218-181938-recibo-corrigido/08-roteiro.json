@@ -1,0 +1,153 @@
+{
+  "cenario": "08-roteiro",
+  "mensagem_original": "Somos 8 pessoas. No dia 2026-12-21, sairemos de Centro Cultural Usiminas às 15:40, de carro, e queremos participar de uma atividade em Centro Cultural da Fundação Aperam Acesita. Temos R$ 200 no total para ingressos. Qual sessão comporta todo o grupo, cabe no orçamento e permite chegar antes do início? Se nenhuma atender, explique o motivo. Programação e dados desta demonstração são simulados.",
+  "criterio_humano": "Sessões válidas: 19:00. Chegada: 16:20.",
+  "envio_iniciado_em": "2026-12-18T21:21:36.257550+00:00",
+  "estimativa_usd": "0.0419924",
+  "tarefa_id": "a73d7878-6ae9-4fcd-9b2f-9aea00534deb",
+  "tarefa": {
+    "tarefa_id": "a73d7878-6ae9-4fcd-9b2f-9aea00534deb",
+    "pedido": "Somos 8 pessoas. No dia 2026-12-21, sairemos de Centro Cultural Usiminas às 15:40, de carro, e queremos participar de uma atividade em Centro Cultural da Fundação Aperam Acesita. Temos R$ 200 no total para ingressos. Qual sessão comporta todo o grupo, cabe no orçamento e permite chegar antes do início? Se nenhuma atender, explique o motivo. Programação e dados desta demonstração são simulados.",
+    "status": "concluida",
+    "criada_em": "2026-12-18T21:21:37.693172+00:00",
+    "atualizada_em": "2026-12-18T21:21:47.728372+00:00",
+    "orcamento": {
+      "teto_unidades": 50000,
+      "gasto_confirmado_unidades": 50000,
+      "reservado_unidades": 0,
+      "disponivel_unidades": 0
+    },
+    "comprovantes_pagamento": [
+      {
+        "transacao": "0xd87b43c36b30401207ce21e48e4d760736dcc035628fc96618f25868ea5e07c2",
+        "valor_unidades": 20000
+      },
+      {
+        "transacao": "0xe23f271b312033357c961c51ac15a08abcab6aa1f9ce32b04bcf8f6b06028c70",
+        "valor_unidades": 30000
+      }
+    ],
+    "resultado": {
+      "status": "concluida",
+      "resposta": "Recomendo a sessão das **19h de Espetáculo de dança**, no **Centro Cultural Aperam**, em **21/12/2026**.\n\nHá vagas para as **8 pessoas**, e os ingressos custam **R$ 22,00 por pessoa — R$ 176,00 no total**, dentro do orçamento de **R$ 200,00**.\n\nSaindo às **15h40 de carro**, vocês chegam por volta das **16h20 de 21/12/2026**, com **2h40 de antecedência**.\n\nA sessão das **16h** (Centro Cultural Aperam) foi descartada porque não há vagas para todo o grupo; vocês chegariam **20 minutos após o início**.\n\n*Informações simuladas. A consulta não reserva ingressos.*",
+      "motivo_encerramento": "end_turn",
+      "uso_modelo": {
+        "inputTokens": 25219,
+        "outputTokens": 773,
+        "totalTokens": 25992
+      },
+      "gasto_usdc_teste": "0.050000",
+      "reservado_usdc_teste": "0.000000",
+      "orcamento": {
+        "teto_unidades": 50000,
+        "gasto_confirmado_unidades": 50000,
+        "reservado_unidades": 0,
+        "disponivel_unidades": 0
+      },
+      "modelo": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "compras_confirmadas": [
+        {
+          "transacao": "0xe23f271b312033357c961c51ac15a08abcab6aa1f9ce32b04bcf8f6b06028c70",
+          "valor_usdc_teste": "0.030000",
+          "explorador": "https://base-sepolia.blockscout.com/tx/0xe23f271b312033357c961c51ac15a08abcab6aa1f9ce32b04bcf8f6b06028c70"
+        },
+        {
+          "transacao": "0xd87b43c36b30401207ce21e48e4d760736dcc035628fc96618f25868ea5e07c2",
+          "valor_usdc_teste": "0.020000",
+          "explorador": "https://base-sepolia.blockscout.com/tx/0xd87b43c36b30401207ce21e48e4d760736dcc035628fc96618f25868ea5e07c2"
+        }
+      ],
+      "bloqueios_compra": [],
+      "consultas_confirmadas": [
+        {
+          "servico": "bilheteria",
+          "pedido": {
+            "data": "2026-12-21"
+          },
+          "dados_recebidos": {
+            "data": "2026-12-21",
+            "consultado_em": "2026-12-18T21:21:40.907479Z",
+            "dados_simulados": true,
+            "sessoes": [
+              {
+                "sessao_id": "centro-cultural-usiminas-2026-12-21-1800",
+                "atracao_id": "centro-cultural-usiminas",
+                "atividade": "Apresentação de música brasileira — demonstração fictícia",
+                "horario": "18:00:00",
+                "duracao_minutos": 120,
+                "preco_final_brl": "48.00",
+                "vagas_disponiveis": 0
+              },
+              {
+                "sessao_id": "centro-cultural-usiminas-2026-12-21-2000",
+                "atracao_id": "centro-cultural-usiminas",
+                "atividade": "Apresentação de música brasileira — demonstração fictícia",
+                "horario": "20:00:00",
+                "duracao_minutos": 120,
+                "preco_final_brl": "48.00",
+                "vagas_disponiveis": 10
+              },
+              {
+                "sessao_id": "centro-cultural-aperam-2026-12-21-1600",
+                "atracao_id": "centro-cultural-aperam",
+                "atividade": "Espetáculo de dança — demonstração fictícia",
+                "horario": "16:00:00",
+                "duracao_minutos": 60,
+                "preco_final_brl": "22.00",
+                "vagas_disponiveis": 6
+              },
+              {
+                "sessao_id": "centro-cultural-aperam-2026-12-21-1900",
+                "atracao_id": "centro-cultural-aperam",
+                "atividade": "Espetáculo de dança — demonstração fictícia",
+                "horario": "19:00:00",
+                "duracao_minutos": 60,
+                "preco_final_brl": "22.00",
+                "vagas_disponiveis": 12
+              },
+              {
+                "sessao_id": "usipa-2026-12-21-1400",
+                "atracao_id": "usipa",
+                "atividade": "Mostra de tecnologia e inovação — inspirada na Expo Usipa — demonstração fictícia",
+                "horario": "14:00:00",
+                "duracao_minutos": 90,
+                "preco_final_brl": "0.00",
+                "vagas_disponiveis": 0
+              },
+              {
+                "sessao_id": "usipa-2026-12-21-1600",
+                "atracao_id": "usipa",
+                "atividade": "Mostra de tecnologia e inovação — inspirada na Expo Usipa — demonstração fictícia",
+                "horario": "16:00:00",
+                "duracao_minutos": 90,
+                "preco_final_brl": "0.00",
+                "vagas_disponiveis": 20
+              }
+            ]
+          },
+          "transacao": "0xe23f271b312033357c961c51ac15a08abcab6aa1f9ce32b04bcf8f6b06028c70"
+        },
+        {
+          "servico": "mobilidade",
+          "pedido": {
+            "origem": "centro-cultural-usiminas",
+            "destino": "centro-cultural-aperam",
+            "saida": "2026-12-21T15:40:00-03:00",
+            "meio": "carro"
+          },
+          "dados_recebidos": {
+            "origem": "centro-cultural-usiminas",
+            "destino": "centro-cultural-aperam",
+            "meio": "carro",
+            "saida": "2026-12-21T15:40:00-03:00",
+            "chegada_estimada": "2026-12-21T16:20:00-03:00",
+            "duracao_minutos": 40,
+            "dados_simulados": true
+          },
+          "transacao": "0xd87b43c36b30401207ce21e48e4d760736dcc035628fc96618f25868ea5e07c2"
+        }
+      ]
+    }
+  },
+  "erros_automaticos": []
+}

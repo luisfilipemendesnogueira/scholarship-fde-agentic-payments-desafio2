@@ -206,7 +206,7 @@ referência mantida no frontend, não uma consulta de vagas.
 | Dados gratuitos suficientes | [Teto 0,05 disponível e gasto zero](docs/evidencias/baterias/entrega-final/01-gratuito.json). |
 | Quando a agenda basta | [Horários e preços de referência por 0,01](docs/evidencias/baterias/inicial/07-agenda.json). |
 | Carteira e assinatura KMS | [Primeira compra](docs/evidencias/pagamentos/primeira-compra.md) e [permissões](infra/stacks/carteira.py). |
-| KPI e viabilidade econômica | [Nova bateria: 7/20 versus 13/20](docs/analises/kpi.md); [simulação Mainnet atualizada](docs/analises/viabilidade-2026-12-16.md), com seller, buyer e Amplify separados. |
+| KPI e viabilidade econômica | [Rodada final: 7/20 versus 20/20](docs/analises/kpi.md); [simulação Mainnet atualizada](docs/analises/viabilidade-2026-12-16.md), com seller, buyer e Amplify separados. |
 
 As execuções vêm de rodadas identificadas. Falhas e reservas incertas foram
 preservadas; as capturas recuperam tarefas existentes, sem refazer as compras.
@@ -214,32 +214,35 @@ Veja a [revisão de entrega e seus limites](docs/guias/entrega.md).
 
 <!-- inicio-kpi-20-casos -->
 
-## KPI atualizado — bateria de 20 pedidos
+## KPI final — 20 pedidos na AWS
 
 | Indicador | Resultado |
 |---|---:|
 | Baseline: escolher pela agenda | 7/20 — 35% |
-| Agente: decisão considerando as restrições | 13/20 — 65% |
-| Melhora | +30 pontos percentuais |
-| Execuções interrompidas, mantidas no denominador | 7 |
-| Gasto confirmado | 0,62 USDC de teste |
-| Reserva pendente, preservada | 0,20 USDC de teste |
+| Agente: decisões corretas | 20/20 — 100% |
+| Melhora | +65 pontos percentuais |
+| Interrupções nesta rodada | 0 |
+| Gasto confirmado nesta rodada | 0,90 USDC de teste |
+| Reserva pendente nesta rodada | 0,00 USDC de teste |
 
-O indicador mede decisões corretas: recomendar uma sessão com vagas,
-preço final e chegada viáveis, ou recusar corretamente quando nenhuma atende.
+Decisão correta significa recomendar uma sessão com vagas, preço final
+e chegada viáveis, ou recusar corretamente quando nenhuma atende.
 Recusa correta não significa passeio realizado.
 
-A baseline escolhe a primeira sessão anunciada após a saída que cabe pelo
-preço de referência, sem usar vagas, preço final ou duração do trajeto.
+A baseline escolhe a primeira sessão após a saída que cabe pelo preço
+de referência, sem conferir vagas, preço final ou deslocamento.
 Os mesmos 20 pedidos foram executados pelo agente na AWS.
 
-A amostra usa dados turísticos simulados e casos escolhidos para testar
-restrições; não estima o desempenho geral em produção. Falhas não foram
-excluídas nem repetidas para melhorar o resultado. Reservas pendentes
-não foram liberadas e não representam gasto confirmado.
+Esta rodada final de 18/12/2026 ocorreu após correções e novas execuções
+durante o desenvolvimento. Os casos também orientaram os ajustes:
+não são uma amostra independente de avaliação.
+Os 100% descrevem somente estes 20 casos simulados, sem garantia em produção.
 
-Veja a [metodologia e as evidências](docs/analises/kpi.md) e a
-[viabilidade econômica atualizada](docs/analises/viabilidade-2026-12-16.md).
+As rodadas anteriores e suas falhas permanecem preservadas.
+Reserva zero nesta rodada não significa reconciliação de reservas antigas.
+O gasto não inclui AWS nem outras rodadas.
+
+Metodologia e evidências · Rodada final
 
 <!-- fim-kpi-20-casos -->
 

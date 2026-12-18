@@ -4,7 +4,23 @@ Revisão em 15/12/2026, horário de Brasília. O [README](../../README.md) reún
 de implementação e evidências. Este documento separa o que já foi observado
 do que ainda precisa ser conferido antes de entregar e apresentar.
 
-## Estado atual
+## Atualização — 18/12/2026
+
+A rodada final registrou
+20/20 decisões corretas, contra 7/20 da baseline: +65 pontos percentuais.
+Gasto confirmado de 0,90 USDC de teste e zero reservado nesta rodada.
+
+A publicação foi manual. O operador registrou 412 testes locais aprovados,
+Ruff, formatação, Mypy e hooks aprovados, além de empacotamento,
+síntese e revisão do diff antes do deploy.
+Isso não constitui uma nova aprovação da CI.
+
+O resultado se limita à amostra simulada após correções.
+As evidências históricas de acesso e comparação de tetos abaixo permanecem
+válidas para suas próprias rodadas; não foram substituídas ou reclassificadas.
+Reservas antigas continuam exigindo reconciliação.
+
+## Estado registrado em 15/12
 
 - Interface de login e chat implementada; integração com backend AWS e testes
   manuais pelo usuário. Há [testes automatizados no Docker](../evidencias/docker.md).
@@ -51,7 +67,7 @@ evidência pendente ou reenviar uma tarefa incerta para forçar uma nova compra.
 
 ## Compra útil e escolha entre fornecedores
 
-A [compra útil mais recente](../evidencias/baterias/entrega-final/02-compra.json)
+A [compra útil histórica da rodada de entrega](../evidencias/baterias/entrega-final/02-compra.json)
 usou bilheteria e mobilidade: vagas e preço final atendem ao grupo, mas o trajeto
 de 45 minutos elimina a sessão de 14h30. A chegada às 14h45 torna viável 16h30.
 
